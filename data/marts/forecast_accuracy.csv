@@ -50,7 +50,7 @@ item_code,item,model,horizon,mape,n,is_best
 1110,"Eggs, grade B (30)",holt_winters,5,9.63,52,False
 1110,"Eggs, grade B (30)",holt_winters,6,10.8,52,False
 1110,"Eggs, grade B (30)",holt_winters,7,11.44,52,False
-1110,"Eggs, grade B (30)",holt_winters,8,12.05,52,False
+1110,"Eggs, grade B (30)",holt_winters,8,12.06,52,False
 1110,"Eggs, grade B (30)",naive,1,2.47,52,False
 1110,"Eggs, grade B (30)",naive,2,4.68,52,False
 1110,"Eggs, grade B (30)",naive,3,6.78,52,False
@@ -58,7 +58,7 @@ item_code,item,model,horizon,mape,n,is_best
 1110,"Eggs, grade B (30)",naive,5,10.37,52,False
 1110,"Eggs, grade B (30)",naive,6,11.37,52,False
 1110,"Eggs, grade B (30)",naive,7,12.27,52,False
-1110,"Eggs, grade B (30)",naive,8,12.84,52,False
+1110,"Eggs, grade B (30)",naive,8,12.85,52,False
 1110,"Eggs, grade B (30)",seasonal_naive,1,6.39,52,True
 1110,"Eggs, grade B (30)",seasonal_naive,2,6.29,52,True
 1110,"Eggs, grade B (30)",seasonal_naive,3,6.27,52,True
@@ -66,7 +66,7 @@ item_code,item,model,horizon,mape,n,is_best
 1110,"Eggs, grade B (30)",seasonal_naive,5,6.67,52,True
 1110,"Eggs, grade B (30)",seasonal_naive,6,6.86,52,True
 1110,"Eggs, grade B (30)",seasonal_naive,7,6.99,52,True
-1110,"Eggs, grade B (30)",seasonal_naive,8,7.08,52,True
+1110,"Eggs, grade B (30)",seasonal_naive,8,7.07,52,True
 1110,"Eggs, grade B (30)",ets,1-8,9.24,416,False
 1110,"Eggs, grade B (30)",holt_winters,1-8,8.26,416,False
 1110,"Eggs, grade B (30)",naive,1-8,8.68,416,False
