@@ -165,9 +165,8 @@ item_code,item,week_start,kind,model,price,low_80,high_80,is_best
 1110,"Eggs, grade B (30)",2026-12-21,forecast,holt_winters,12.52,10.88,14.25,False
 1110,"Eggs, grade B (30)",2026-12-28,forecast,holt_winters,12.35,10.47,14.8,False
 1110,"Eggs, grade B (30)",2027-01-04,forecast,holt_winters,12.23,10.35,14.98,False
-1110,"Eggs, grade B (30)",2027-01-11,forecast,holt_winters,12.15,10.3,15.09,False
+1110,"Eggs, grade B (30)",2027-01-11,forecast,holt_winters,12.15,10.3,15.08,False
 1110,"Eggs, grade B (30)",2027-01-18,forecast,holt_winters,11.99,9.96,15.04,False
-904,"Rice, Cap Rambutan 5% (10 kg)",2025-11-24,actual,,35.99,,,
 904,"Rice, Cap Rambutan 5% (10 kg)",2025-12-01,actual,,36.5,,,
 904,"Rice, Cap Rambutan 5% (10 kg)",2025-12-08,actual,,36.0,,,
 904,"Rice, Cap Rambutan 5% (10 kg)",2025-12-15,actual,,36.5,,,
@@ -219,15 +218,15 @@ item_code,item,week_start,kind,model,price,low_80,high_80,is_best
 904,"Rice, Cap Rambutan 5% (10 kg)",2026-11-02,actual,,35.99,,,
 904,"Rice, Cap Rambutan 5% (10 kg)",2026-11-09,actual,,35.99,,,
 904,"Rice, Cap Rambutan 5% (10 kg)",2026-11-16,actual,,35.99,,,
-904,"Rice, Cap Rambutan 5% (10 kg)",2026-11-23,forecast,naive,35.99,35.5,36.5,True
-904,"Rice, Cap Rambutan 5% (10 kg)",2026-11-30,forecast,naive,35.99,35.5,36.49,True
-904,"Rice, Cap Rambutan 5% (10 kg)",2026-12-07,forecast,naive,35.99,35.5,36.48,True
-904,"Rice, Cap Rambutan 5% (10 kg)",2026-12-14,forecast,naive,35.99,35.49,36.49,True
+904,"Rice, Cap Rambutan 5% (10 kg)",2026-11-23,actual,,35.99,,,
+904,"Rice, Cap Rambutan 5% (10 kg)",2026-11-30,forecast,naive,35.99,35.5,36.5,True
+904,"Rice, Cap Rambutan 5% (10 kg)",2026-12-07,forecast,naive,35.99,35.5,36.49,True
+904,"Rice, Cap Rambutan 5% (10 kg)",2026-12-14,forecast,naive,35.99,35.5,36.49,True
 904,"Rice, Cap Rambutan 5% (10 kg)",2026-12-21,forecast,naive,35.99,35.49,36.49,True
 904,"Rice, Cap Rambutan 5% (10 kg)",2026-12-28,forecast,naive,35.99,35.49,36.49,True
-904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-04,forecast,naive,35.99,35.49,36.5,True
+904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-04,forecast,naive,35.99,35.49,36.49,True
 904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-11,forecast,naive,35.99,35.49,36.5,True
-904,"Rice, Cap Rambutan 5% (10 kg)",2026-11-23,forecast,seasonal_naive,35.99,32.62,35.49,False
+904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-18,forecast,naive,35.99,35.49,36.5,True
 904,"Rice, Cap Rambutan 5% (10 kg)",2026-11-30,forecast,seasonal_naive,36.5,33.27,35.99,False
 904,"Rice, Cap Rambutan 5% (10 kg)",2026-12-07,forecast,seasonal_naive,36.0,32.86,35.77,False
 904,"Rice, Cap Rambutan 5% (10 kg)",2026-12-14,forecast,seasonal_naive,36.5,33.32,36.34,False
@@ -235,22 +234,23 @@ item_code,item,week_start,kind,model,price,low_80,high_80,is_best
 904,"Rice, Cap Rambutan 5% (10 kg)",2026-12-28,forecast,seasonal_naive,36.25,33.35,36.19,False
 904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-04,forecast,seasonal_naive,36.5,33.69,36.49,False
 904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-11,forecast,seasonal_naive,36.5,33.69,36.49,False
-904,"Rice, Cap Rambutan 5% (10 kg)",2026-11-23,forecast,ets,35.98,35.46,36.5,False
-904,"Rice, Cap Rambutan 5% (10 kg)",2026-11-30,forecast,ets,35.97,35.44,36.5,False
-904,"Rice, Cap Rambutan 5% (10 kg)",2026-12-07,forecast,ets,35.96,35.4,36.52,False
-904,"Rice, Cap Rambutan 5% (10 kg)",2026-12-14,forecast,ets,35.96,35.4,36.5,False
-904,"Rice, Cap Rambutan 5% (10 kg)",2026-12-21,forecast,ets,35.95,35.37,36.52,False
-904,"Rice, Cap Rambutan 5% (10 kg)",2026-12-28,forecast,ets,35.95,35.35,36.52,False
-904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-04,forecast,ets,35.94,35.34,36.56,False
-904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-11,forecast,ets,35.94,35.31,36.5,False
-904,"Rice, Cap Rambutan 5% (10 kg)",2026-11-23,forecast,holt_winters,35.89,35.4,36.4,False
-904,"Rice, Cap Rambutan 5% (10 kg)",2026-11-30,forecast,holt_winters,35.88,35.28,36.38,False
-904,"Rice, Cap Rambutan 5% (10 kg)",2026-12-07,forecast,holt_winters,35.55,34.87,36.31,False
-904,"Rice, Cap Rambutan 5% (10 kg)",2026-12-14,forecast,holt_winters,35.97,35.14,37.08,False
-904,"Rice, Cap Rambutan 5% (10 kg)",2026-12-21,forecast,holt_winters,35.78,34.72,36.85,False
-904,"Rice, Cap Rambutan 5% (10 kg)",2026-12-28,forecast,holt_winters,35.4,34.44,36.57,False
-904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-04,forecast,holt_winters,35.07,34.04,36.26,False
-904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-11,forecast,holt_winters,35.18,33.81,36.77,False
+904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-18,forecast,seasonal_naive,36.39,33.59,36.39,False
+904,"Rice, Cap Rambutan 5% (10 kg)",2026-11-30,forecast,ets,35.98,35.46,36.5,False
+904,"Rice, Cap Rambutan 5% (10 kg)",2026-12-07,forecast,ets,35.98,35.44,36.5,False
+904,"Rice, Cap Rambutan 5% (10 kg)",2026-12-14,forecast,ets,35.97,35.41,36.52,False
+904,"Rice, Cap Rambutan 5% (10 kg)",2026-12-21,forecast,ets,35.96,35.41,36.51,False
+904,"Rice, Cap Rambutan 5% (10 kg)",2026-12-28,forecast,ets,35.96,35.37,36.52,False
+904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-04,forecast,ets,35.96,35.36,36.53,False
+904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-11,forecast,ets,35.95,35.35,36.55,False
+904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-18,forecast,ets,35.95,35.32,36.51,False
+904,"Rice, Cap Rambutan 5% (10 kg)",2026-11-30,forecast,holt_winters,35.98,35.48,36.49,False
+904,"Rice, Cap Rambutan 5% (10 kg)",2026-12-07,forecast,holt_winters,35.65,35.06,36.15,False
+904,"Rice, Cap Rambutan 5% (10 kg)",2026-12-14,forecast,holt_winters,36.09,35.4,36.81,False
+904,"Rice, Cap Rambutan 5% (10 kg)",2026-12-21,forecast,holt_winters,35.9,35.07,36.89,False
+904,"Rice, Cap Rambutan 5% (10 kg)",2026-12-28,forecast,holt_winters,35.52,34.47,36.54,False
+904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-04,forecast,holt_winters,35.2,34.24,36.22,False
+904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-11,forecast,holt_winters,35.31,34.27,36.37,False
+904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-18,forecast,holt_winters,35.24,33.87,36.69,False
 1440,"Big onion, India (1 kg)",2025-12-01,actual,,3.2,,,
 1440,"Big onion, India (1 kg)",2025-12-08,actual,,3.2,,,
 1440,"Big onion, India (1 kg)",2025-12-15,actual,,3.29,,,
