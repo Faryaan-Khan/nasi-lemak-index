@@ -49,8 +49,8 @@ item_code,item,model,horizon,mape,n,is_best
 1110,"Eggs, grade B (30)",holt_winters,4,8.51,52,False
 1110,"Eggs, grade B (30)",holt_winters,5,9.63,52,False
 1110,"Eggs, grade B (30)",holt_winters,6,10.8,52,False
-1110,"Eggs, grade B (30)",holt_winters,7,11.43,52,False
-1110,"Eggs, grade B (30)",holt_winters,8,12.05,52,False
+1110,"Eggs, grade B (30)",holt_winters,7,11.44,52,False
+1110,"Eggs, grade B (30)",holt_winters,8,12.06,52,False
 1110,"Eggs, grade B (30)",naive,1,2.47,52,False
 1110,"Eggs, grade B (30)",naive,2,4.68,52,False
 1110,"Eggs, grade B (30)",naive,3,6.78,52,False
