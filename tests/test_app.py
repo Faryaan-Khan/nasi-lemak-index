@@ -1,0 +1,100 @@
+"""Tests for the Streamlit web app (app/).
+
+1. The basket SQL in app/sql/ must give exactly the same costs as the published insight tables
+   (sql/04_insights.sql), so the app and docs/insights.md never disagree.
+2. Every tab of the app must render without an error (Streamlit's built-in AppTest runs the
+   script headless, like a browser visit would).
+"""
+
+import sys
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+APP_DIR = ROOT / "app"
+sys.path.insert(0, str(APP_DIR))
+
+# The nightly data job doesn't install the web-app libraries, so these tests skip there.
+pytest.importorskip("streamlit")
+pytest.importorskip("plotly")
+
+import app_data  # noqa: E402
+
+def _parquet_available() -> bool:
+    """The big tables come from the GitHub release (or a local build if offline)."""
+    try:
+        for table in app_data.PARQUET_TABLES:
+            app_data.parquet_path(table)
+        return True
+    except Exception:
+        return False
+
+
+needs_parquet = pytest.mark.skipif(not _parquet_available(), reason="big parquet marts unavailable")
+
+
+def preset(name: str) -> tuple[tuple, tuple]:
+    b = pd.read_csv(ROOT / "data/reference/baskets.csv")
+    b = b[b["basket"] == name]
+    return tuple(int(c) for c in b["item_code"]), tuple(float(q) for q in b["quantity"])
+
+
+@needs_parquet
+@pytest.mark.parametrize("level", ["state", "district"])
+@pytest.mark.parametrize("basket", ["Nasi Lemak", "Student weekly", "Family weekly"])
+def test_app_basket_matches_insight_tables(level, basket):
+    codes, qty = preset(basket)
+    costs = app_data.basket_costs(level, codes, qty, 13)
+    ranking = app_data.basket_ranking(costs, level)
+
+    expected = pd.read_csv(ROOT / f"data/marts/insight_basket_{level}_quarter.csv")
+    expected = expected[expected["basket"] == basket]
+    keys = ["state", "district"] if level == "district" else ["state"]
+    merged = expected.merge(ranking, on=keys, how="outer", suffixes=("_sql", "_app"), indicator=True)
+
+    assert (merged["_merge"] == "both").all(), "app and insight table cover different places"
+    assert (merged["basket_cost_sql"].round(2) == merged["basket_cost_app"].round(2)).all()
+
+
+@needs_parquet
+def test_basket_only_costed_where_every_item_is_priced():
+    codes, qty = preset("Family weekly")
+    costs = app_data.basket_costs("district", codes, qty, 13)
+    items_per_place = costs.groupby(["state", "district"])["item_code"].nunique()
+    assert (items_per_place == len(codes)).all()
+
+
+def test_state_names_match_the_map():
+    import json
+    geo = json.loads((ROOT / "data/reference/malaysia_states.geojson").read_text(encoding="utf-8"))
+    map_states = {f["properties"]["state"] for f in geo["features"]}
+    data_states = set(pd.read_csv(ROOT / "data/marts/dim_district.csv")["state"])
+    assert data_states <= map_states
+
+
+def test_app_data_is_small_enough_for_free_hosting():
+    files = list((ROOT / "data/marts").glob("*.csv")) + [ROOT / "data/reference/malaysia_states.geojson"]
+    if _parquet_available():
+        files += [app_data.parquet_path(t) for t in app_data.PARQUET_TABLES]
+    total_mb = sum(p.stat().st_size for p in files) / 1e6
+    assert total_mb < 100, f"app data is {total_mb:.0f} MB"
+
+
+@needs_parquet
+def test_every_tab_renders_without_errors():
+    from streamlit.testing.v1 import AppTest
+
+    at = AppTest.from_file(str(APP_DIR / "streamlit_app.py"), default_timeout=120)
+    at.run()
+    assert not at.exception, at.exception
+    assert len(at.tabs) == 6
+
+    # Switch every control that changes a query or a chart, and re-run.
+    at.radio(key="bb_preset").set_value("Family weekly").run()
+    at.radio(key="bb_region").set_value("East Malaysia").run()
+    at.radio(key="fs_festival").set_value("Chinese New Year").run()
+    at.selectbox(key="st_state").set_value("W.P. Kuala Lumpur").run()
+    at.selectbox(key="fc_item").set_value(at.selectbox(key="fc_item").options[1]).run()
+    assert not at.exception, at.exception

@@ -316,3 +316,45 @@ like-for-like, which showed wet markets are about 11% dearer than supermarkets, 
 "I backtested ETS and Holt-Winters against naive and seasonal-naive baselines over 52 forecast
 origins, and reported honestly that the fancy models didn't win: prices are sticky, and the only
 real signal was a yearly pattern in eggs and chillies."
+
+## Phase 7 (alternative): Streamlit web dashboard
+
+**Why:** Power BI needs Windows and a licence to publish a public link. A recruiter should be able
+to click one link and use the dashboard, so the same views were also built as a free web app.
+Brief written first: `docs/handover-phase7-alternative.md`.
+
+**What I did**
+- `app/streamlit_app.py`: six tabs. Overview (KPI cards, caveat, basket trend since 2022 with
+  festival lines, headline findings), Basket Builder, Festive Spikes, Store Types, East vs West,
+  Forecast. Source and licence footer on every page.
+- **Basket Builder** is the centrepiece: start from a preset basket or an empty one, add any of the
+  ~340 currently priced items with any quantity, and the app prices it in every state (map +
+  ranking) and district (10 cheapest and 10 dearest), then compares two districts item by item.
+- The custom basket is real **SQL at click time**: `app/sql/basket_by_district.sql` runs in DuckDB
+  over `item_district_week` (2.2M rows) in well under a second. Same rules as the insights:
+  median of weekly medians, enough weeks, and only places that price every item.
+- Headline findings on the Overview are **recomputed from the nightly tables**, not typed in, so
+  the page never goes out of date.
+- `app/app_data.py` loads data: small CSVs from git, the 3 big parquet tables from the nightly
+  GitHub release (re-downloaded when over 12 hours old). About 20 MB in total.
+- Map: state boundaries from DOSM's open geodata, simplified to 260 KB
+  (`data/reference/malaysia_states.geojson`). There's no district map on purpose: 39 of the 169
+  PriceCatcher "districts" aren't official districts (KL is split by parliamentary seat), so a
+  district map would be wrong or patchy. Districts get a ranked bar chart instead.
+- `tests/test_app.py` (10 tests): the app's basket costs match `insight_basket_*_quarter.csv`
+  to the cent for all 3 baskets at state and district level; baskets are only costed where every
+  item is priced; state names match the map; data stays under 100 MB; every tab renders without
+  an error (Streamlit's AppTest). They skip in the nightly job, which doesn't install Streamlit.
+
+**A bug the tests caught:** the first version summed basket costs in pandas (floating point) and
+one state came out 1 sen off the insight table. Summing as DECIMAL inside the SQL fixed it. A
+second one: the app first preferred my laptop's parquet files, which were 10 days older than the
+committed CSVs, so pages disagreed. Now it always uses the release copy from the same nightly run.
+
+**How to run:** `.\.venv\Scripts\streamlit.exe run app\streamlit_app.py`, then open
+http://localhost:8501.
+
+**Interview one-liner**
+"Alongside Power BI I shipped a public Streamlit version where you build any basket and DuckDB
+prices it across 169 districts from 2.2 million weekly rows at click time, with a test that pins
+the app's numbers to the published analysis to the cent."

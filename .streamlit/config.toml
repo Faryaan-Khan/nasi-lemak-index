@@ -1,0 +1,15 @@
+# Streamlit settings for the web app (app/streamlit_app.py).
+# Colours: warm "banana leaf and sambal" theme, used consistently by every chart.
+
+[theme]
+base = "light"
+primaryColor = "#C8102E"            # sambal red: buttons, sliders, highlights
+backgroundColor = "#FFFDF8"         # rice white
+secondaryBackgroundColor = "#F1F5EC" # pale banana leaf
+textColor = "#1F2A1F"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false

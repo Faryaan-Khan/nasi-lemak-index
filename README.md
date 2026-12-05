@@ -167,7 +167,11 @@ python -m venv .venv
 .\.venv\Scripts\python.exe src\checks.py         # data-quality checks
 .\.venv\Scripts\python.exe src\build.py          # run sql/ files: clean 130M rows and build tables (~7 min)
 .\.venv\Scripts\python.exe -m pytest             # tests
+.\.venv\Scripts\streamlit.exe run app\streamlit_app.py  # the web dashboard on http://localhost:8501
 ```
+
+The web app only needs `data/marts/` (and downloads the three big tables from the nightly
+release), so you can run it without downloading or building anything.
 
 On macOS or Linux, use `.venv/bin/python` and forward slashes instead.
 
@@ -183,7 +187,7 @@ On macOS or Linux, use `.venv/bin/python` and forward slashes instead.
 | 5 | Analysis: cheapest regions, festive spikes, store-type premium, East vs West Malaysia | ✅ Done |
 | 6 | Forecast for 3–5 key items, ETS vs seasonal-naive baseline, holdout MAPE reported honestly | ✅ Done |
 | 7 | Power BI dashboard: Overview, Basket Builder, Festive Spikes, Store-Type Premium, Forecast | ⏳ Planned |
-| 8 | Streamlit web version with a free public link | ⏳ Planned |
+| 8 | Streamlit web version with a free public link ([`app/`](app/)) | ✅ Built, deploy next |
 | 9 | Polish: screenshots, headline insights, write-up | ⏳ Planned |
 
 ## Project layout
@@ -197,7 +201,7 @@ sql/                 numbered DuckDB SQL files, run in order
 src/                 download, checks, build, forecast
 notebooks/           exploration and profiling
 dashboard/           Power BI file and screenshots
-app/                 Streamlit app
+app/                 Streamlit web dashboard (app/sql/ holds its DuckDB queries)
 docs/                notes.md (how and why, per phase), schema.md (data quirks), insights.md
 tests/               pytest tests
 ```
