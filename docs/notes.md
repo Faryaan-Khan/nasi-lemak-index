@@ -358,3 +358,36 @@ http://localhost:8501.
 "Alongside Power BI I shipped a public Streamlit version where you build any basket and DuckDB
 prices it across 169 districts from 2.2 million weekly rows at click time, with a test that pins
 the app's numbers to the published analysis to the cent."
+
+## Repo polish and security hardening
+
+**What changed.** The GitHub repo now has the files a professional project is expected to have
+(`SECURITY.md`, `CONTRIBUTING.md`, issue and pull-request templates, `CODEOWNERS`, Dependabot),
+a second workflow that runs the tests on every pull request, and several layers of protection.
+
+**Why, in plain language.**
+- *GitHub Actions are code that runs with access to the repo.* So each workflow gets no
+  permissions by default, and only the nightly job can write. Actions are pinned to an exact
+  commit hash instead of a tag like `v4`, because a tag can be moved to point at different code;
+  a hash can't. Dependabot bumps the pins weekly.
+- *Pinned library versions* (`==` instead of `>=`) mean the nightly job, my laptop and the web
+  app all run the same code, and an update only arrives through a Dependabot PR that the tests
+  check first.
+- *SQL injection.* The app never builds SQL from visitor input: the queries are fixed `.sql`
+  files and the visitor's choices go in as parameters (`$item_codes`), which DuckDB treats as
+  values, never as SQL. The data layer also re-validates inputs (allowed periods, whole-number
+  item codes, sane quantities, a basket-size cap) as a second check.
+- *Sandboxed database.* After loading, the app's DuckDB can only read the summary-table folder,
+  can't reach the internet, has a 1 GB memory and 2-thread cap, and its settings are locked.
+  Even a bug that let odd SQL through couldn't read other files or exhaust the server.
+- *Denial of service.* The free Streamlit host handles network floods; I can't put a firewall
+  in front of it. What I can control is cost per request: small pre-aggregated tables, cached
+  answers (with a cap on cache size so memory can't balloon), and capped DuckDB resources.
+- *GitHub settings* (done in the web UI/API, not files): secret scanning with push protection,
+  Dependabot alerts, private vulnerability reporting, CodeQL, and a rule that stops `main`
+  being force-pushed or deleted. Requiring pull requests on `main` was left off on purpose,
+  because the nightly job pushes the updated tables straight to `main`.
+
+**Interview line:** "I treated the pipeline like production: least-privilege CI, pinned
+dependencies, parameterised SQL and a sandboxed query engine, and I can explain which risks the
+hosting platform covers and which ones I had to."

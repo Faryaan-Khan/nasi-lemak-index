@@ -1,0 +1,28 @@
+name: Data looks wrong
+description: A price, ranking or festive spike that doesn't look right.
+labels: [data]
+body:
+  - type: input
+    id: item
+    attributes:
+      label: Item
+      placeholder: e.g. CILI MERAH (1kg)
+    validations:
+      required: true
+  - type: input
+    id: place
+    attributes:
+      label: Place and store type
+      placeholder: e.g. Segambut, W.P. Kuala Lumpur, wet market
+  - type: input
+    id: when
+    attributes:
+      label: Date or week
+      placeholder: e.g. week of 2026-11-16
+  - type: textarea
+    id: what
+    attributes:
+      label: What looks wrong?
+      description: What the app or tables show, and what you'd expect (with a source if you have one).
+    validations:
+      required: true

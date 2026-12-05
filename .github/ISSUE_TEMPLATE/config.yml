@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/Faryaan-Khan/nasi-lemak-index/security/advisories/new
+    about: Please report security problems privately, not as a public issue.
+  - name: Problem with the source data itself
+    url: https://open.dosm.gov.my/data-catalogue/pricecatcher
+    about: PriceCatcher is published by KPDN and DOSM; raw-data issues belong with them.

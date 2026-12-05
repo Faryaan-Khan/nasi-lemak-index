@@ -14,12 +14,14 @@ the files in app/sql/, so the SQL stays readable and separate from the Python.
 
 from __future__ import annotations
 
+import math
 import tempfile
 import time
 from datetime import date, timedelta
 from pathlib import Path
 
 import duckdb
+import numpy as np
 import pandas as pd
 import requests
 import streamlit as st
@@ -35,6 +37,16 @@ MAX_AGE_SECONDS = 12 * 60 * 60  # re-download release files older than this
 
 # The big tables the app queries with SQL. DuckDB reads them straight from parquet.
 PARQUET_TABLES = ["item_state_week", "item_district_week", "item_premisetype_district_month"]
+
+# Limits on what a visitor can ask for. The app's widgets already stay inside these, but the
+# data layer checks again, so a bug or a hand-made request can't run an unbounded query.
+LEVELS = ("state", "district")
+PERIOD_WEEKS = (4, 13, 26)
+MAX_BASKET_ITEMS = 200     # the item list has ~350 items; nobody needs more in one basket
+MAX_QUANTITY = 10_000.0    # per item, after duplicate rows are added together
+CACHE_ENTRIES = 500          # most distinct answers each cached function keeps in memory
+DUCKDB_MEMORY_LIMIT = "1GB"  # Streamlit Community Cloud gives the whole app a few GB
+DUCKDB_THREADS = 2
 
 # English labels for the Malay names in the government data.
 ITEM_GROUPS = {
@@ -87,16 +99,36 @@ def parquet_path(table: str) -> Path:
 
 @st.cache_resource(ttl=MAX_AGE_SECONDS, show_spinner="Loading price tables...")
 def connection() -> duckdb.DuckDBPyConnection:
-    """One in-memory DuckDB database with a view per big table (shared by all visitors)."""
+    """One in-memory DuckDB database with a view per big table (shared by all visitors).
+
+    After the views exist, the database is locked down: it may only read the folders holding
+    those parquet files (no other files, no internet), memory and threads are capped, and the
+    settings can't be changed again. Visitors never type SQL (every query is a fixed .sql file
+    with parameters), so this is a second line of defence, not the first.
+    """
     con = duckdb.connect()
+    folders = set()
     for table in PARQUET_TABLES:
-        path = parquet_path(table).as_posix()
-        con.execute(f"CREATE VIEW {table} AS SELECT * FROM read_parquet('{path}')")
+        path = parquet_path(table)
+        folders.add(path.parent.as_posix() + "/")
+        # The table name and path come from this file, never from a visitor.
+        con.execute(f"CREATE VIEW {table} AS SELECT * FROM read_parquet('{path.as_posix()}')")
+    con.execute("SET allowed_directories = $1", [sorted(folders)])
+    con.execute("SET enable_external_access = false")
+    con.execute(f"SET memory_limit = '{DUCKDB_MEMORY_LIMIT}'")
+    con.execute(f"SET threads = {DUCKDB_THREADS}")
+    con.execute("SET lock_configuration = true")
     return con
 
 
 def run_sql(sql_file: str, params: dict) -> pd.DataFrame:
-    """Run one of the .sql files in app/sql/ with named parameters ($name in the SQL)."""
+    """Run one of the .sql files in app/sql/ with named parameters ($name in the SQL).
+
+    Values are always passed as parameters, never pasted into the SQL text, so they can't change
+    what the query does (no SQL injection).
+    """
+    if sql_file not in {f.name for f in SQL_DIR.glob("*.sql")}:
+        raise ValueError(f"unknown query file: {sql_file!r}")
     sql = (SQL_DIR / sql_file).read_text(encoding="utf-8")
     # cursor() gives each call its own handle on the shared database, which is thread-safe.
     return connection().cursor().execute(sql, params).df()
@@ -144,6 +176,20 @@ def recent_items(weeks: int = 13) -> pd.DataFrame:
 
 # --- Basket builder --------------------------------------------------------------------------
 
+def validate_basket(level: str, item_codes: tuple, quantities: tuple, weeks: int) -> None:
+    """Reject a basket request outside the limits above (raises ValueError)."""
+    if level not in LEVELS:
+        raise ValueError(f"level must be one of {LEVELS}")
+    if weeks not in PERIOD_WEEKS:
+        raise ValueError(f"weeks must be one of {PERIOD_WEEKS}")
+    if not 1 <= len(item_codes) <= MAX_BASKET_ITEMS or len(item_codes) != len(quantities):
+        raise ValueError(f"a basket needs 1 to {MAX_BASKET_ITEMS} items, each with a quantity")
+    if not all(isinstance(c, (int, np.integer)) and not isinstance(c, bool) for c in item_codes):
+        raise ValueError("item codes must be whole numbers")
+    if not all(math.isfinite(float(q)) and 0 < float(q) <= MAX_QUANTITY for q in quantities):
+        raise ValueError(f"quantities must be above 0 and at most {MAX_QUANTITY:g}")
+
+
 def period(weeks: int) -> dict:
     """SQL parameters for the last `weeks` complete weeks."""
     last = latest_complete_week()
@@ -155,13 +201,15 @@ def period(weeks: int) -> dict:
     }
 
 
-@st.cache_data(ttl=3600, show_spinner="Pricing your basket in every state and district...")
+@st.cache_data(ttl=3600, max_entries=CACHE_ENTRIES,
+               show_spinner="Pricing your basket in every state and district...")
 def basket_costs(level: str, item_codes: tuple, quantities: tuple, weeks: int) -> pd.DataFrame:
     """Item-level prices for every state or district that prices the whole basket.
 
     level: "state" or "district". Returns one row per place x item; basket_cost is the place's
     total (summed exactly in SQL).
     """
+    validate_basket(level, item_codes, quantities, weeks)
     params = {"item_codes": list(item_codes), "quantities": [float(q) for q in quantities], **period(weeks)}
     df = run_sql(f"basket_by_{level}.sql", params)
     if df.empty:
@@ -171,9 +219,10 @@ def basket_costs(level: str, item_codes: tuple, quantities: tuple, weeks: int) -
     return df
 
 
-@st.cache_data(ttl=3600)
+@st.cache_data(ttl=3600, max_entries=CACHE_ENTRIES)
 def item_coverage(item_codes: tuple, weeks: int) -> pd.DataFrame:
     """Districts per region that price each basket item (explains an empty basket result)."""
+    validate_basket("district", item_codes, (1.0,) * len(item_codes), weeks)
     return run_sql("item_coverage.sql", {"item_codes": list(item_codes), **period(weeks)})
 
 
@@ -193,12 +242,12 @@ def basket_ranking(costs: pd.DataFrame, level: str) -> pd.DataFrame:
 
 # --- Store types -----------------------------------------------------------------------------
 
-@st.cache_data(ttl=3600)
+@st.cache_data(ttl=3600, max_entries=CACHE_ENTRIES)
 def storetype_items(state: str, district: str) -> pd.DataFrame:
     return run_sql("storetype_items.sql", {"state": state, "district": district})
 
 
-@st.cache_data(ttl=3600)
+@st.cache_data(ttl=3600, max_entries=CACHE_ENTRIES)
 def storetype_prices(item_code: int, state: str, district: str) -> pd.DataFrame:
     df = run_sql("storetype_prices.sql",
                  {"item_code": int(item_code), "state": state, "district": district})

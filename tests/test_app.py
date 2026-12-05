@@ -9,6 +9,7 @@
 import sys
 from pathlib import Path
 
+import duckdb
 import pandas as pd
 import pytest
 
@@ -98,3 +99,37 @@ def test_every_tab_renders_without_errors():
     at.selectbox(key="st_state").set_value("W.P. Kuala Lumpur").run()
     at.selectbox(key="fc_item").set_value(at.selectbox(key="fc_item").options[1]).run()
     assert not at.exception, at.exception
+
+
+# --- Input limits and the locked-down database --------------------------------------------------
+
+@pytest.mark.parametrize("args", [
+    ("county", (1,), (1.0,), 13),                 # unknown level (it also picks the SQL file)
+    ("state", (1,), (1.0,), 7),                   # period not offered by the app
+    ("state", (), (), 13),                        # empty basket
+    ("state", (1, 2), (1.0,), 13),                # codes and quantities don't line up
+    ("state", ("1; DROP TABLE x",), (1.0,), 13),  # text where an item code belongs
+    ("state", (1,), (0.0,), 13),                  # zero quantity
+    ("state", (1,), (float("nan"),), 13),         # not a number
+    ("state", (1,), (1e9,), 13),                  # absurd quantity
+    ("state", tuple(range(app_data.MAX_BASKET_ITEMS + 1)), (1.0,) * (app_data.MAX_BASKET_ITEMS + 1), 13),
+])
+def test_basket_input_is_validated(args):
+    with pytest.raises(ValueError):
+        app_data.validate_basket(*args)
+
+
+def test_only_app_sql_files_can_run():
+    with pytest.raises(ValueError):
+        app_data.run_sql("../../sql/01_clean.sql", {})
+
+
+@needs_parquet
+def test_database_cannot_reach_other_files_or_be_unlocked():
+    con = app_data.connection().cursor()
+    assert con.execute("SELECT COUNT(*) FROM item_state_week").fetchone()[0] > 0
+    for sql in ["SELECT * FROM read_csv('README.md')",
+                "SELECT * FROM read_parquet('https://example.com/x.parquet')",
+                "SET enable_external_access = true"]:
+        with pytest.raises(duckdb.Error):
+            con.execute(sql)

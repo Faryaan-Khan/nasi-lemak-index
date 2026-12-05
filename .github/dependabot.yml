@@ -1,0 +1,26 @@
+# Dependabot checks every week for newer versions of the Python libraries and the GitHub Actions
+# used here, and opens a pull request for each update. The Tests workflow runs on every one.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directories: ["/", "/app"]
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Kuala_Lumpur
+    groups:
+      python-libraries:
+        patterns: ["*"]
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Kuala_Lumpur
+    groups:
+      github-actions:
+        patterns: ["*"]

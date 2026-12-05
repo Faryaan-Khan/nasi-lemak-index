@@ -79,6 +79,8 @@ built = pytest.mark.skipif(not (MARTS / "festive_window.csv").exists(), reason="
 @pytest.mark.parametrize("name", ["basket_cost_national_week.csv", "basket_cost_state_week.csv",
                                   "basket_cost_district_week.parquet"])
 def test_basket_costs_only_for_complete_baskets(name):
+    if not (MARTS / name).exists():  # parquet marts are git-ignored, so absent in a fresh clone
+        pytest.skip(f"{name} not built locally")
     incomplete = rows(
         f"""SELECT COUNT(*) FROM '{p(MARTS / name)}' c
             JOIN (SELECT basket, COUNT(*) n FROM read_csv('{p(REF / 'baskets.csv')}', header = true) GROUP BY 1) s

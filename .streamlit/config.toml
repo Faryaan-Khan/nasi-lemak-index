@@ -13,3 +13,7 @@ headless = true
 
 [browser]
 gatherUsageStats = false
+
+[client]
+# Visitors see only the type of an error, not the code or file paths behind it.
+showErrorDetails = "type"

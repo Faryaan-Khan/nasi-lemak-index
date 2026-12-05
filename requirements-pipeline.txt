@@ -1,0 +1,7 @@
+# The few libraries the nightly data job (.github/workflows/daily-update.yml) needs: download,
+# clean, build the summary tables, forecast and test. Pinned exactly; Dependabot keeps them current.
+duckdb==2.0.1
+pandas==3.1.1
+requests==2.34.2
+statsmodels==0.15.0
+pytest==9.2.0

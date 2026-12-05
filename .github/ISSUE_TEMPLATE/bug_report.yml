@@ -1,0 +1,37 @@
+name: Bug report
+description: The app, the pipeline or a test is broken.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options:
+        - Live web app
+        - Running the app locally
+        - Data pipeline (download / build / forecast)
+        - Nightly GitHub Actions job
+        - Power BI dashboard
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: For the app, the tab and the choices you made (basket items, state, district...).
+      placeholder: |
+        1. Open the Basket Builder tab
+        2. ...
+  - type: textarea
+    id: logs
+    attributes:
+      label: Error message or logs
+      render: text

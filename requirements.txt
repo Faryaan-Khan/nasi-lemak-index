@@ -1,21 +1,28 @@
+# Everything for working on the project locally (pipeline, notebooks, tests and the web app).
+# Versions are pinned exactly, so every machine gets the same results. Dependabot opens a pull
+# request each week when a newer version is out; the tests run on it before anything is merged.
+#
+# The nightly GitHub Actions job installs only requirements-pipeline.txt, and Streamlit Cloud
+# installs only app/requirements.txt. Keep shared versions the same in all three files.
+
 # Core data work
-duckdb>=1.1
-pandas>=2.2
-pyarrow>=17.0
+duckdb==2.0.1
+pandas==3.1.1
+pyarrow==26.0.1
 
 # Downloads
-requests>=2.32
+requests==2.34.2
 
 # Forecasting (Phase 6)
-statsmodels>=0.14
+statsmodels==0.15.0
 
 # Exploration notebooks (Phase 2)
-jupyter>=1.0
-matplotlib>=3.9
+jupyter==1.1.1
+matplotlib==3.11.2
 
 # Data-quality tests
-pytest>=8.0
+pytest==9.2.0
 
-# Web app (app/streamlit_app.py). The hosted app installs only app/requirements.txt.
-streamlit>=1.50
-plotly>=6.0
+# Web app (app/streamlit_app.py)
+streamlit==1.68.0
+plotly==7.2.0

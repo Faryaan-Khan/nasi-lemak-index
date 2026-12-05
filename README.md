@@ -1,6 +1,7 @@
 # 🍛 Nasi Lemak Index: Malaysia's grocery prices, decoded
 
 [![Daily data update](https://github.com/Faryaan-Khan/nasi-lemak-index/actions/workflows/daily-update.yml/badge.svg)](https://github.com/Faryaan-Khan/nasi-lemak-index/actions/workflows/daily-update.yml)
+[![Tests](https://github.com/Faryaan-Khan/nasi-lemak-index/actions/workflows/ci.yml/badge.svg)](https://github.com/Faryaan-Khan/nasi-lemak-index/actions/workflows/ci.yml)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white)
 ![DuckDB](https://img.shields.io/badge/SQL-DuckDB-FFF000?logo=duckdb&logoColor=black)
 ![Power BI](https://img.shields.io/badge/dashboard-Power%20BI-F2C811?logo=powerbi&logoColor=black)
@@ -197,7 +198,7 @@ On macOS or Linux, use `.venv/bin/python` and forward slashes instead.
 ## Project layout
 
 ```
-.github/workflows/   daily refresh (GitHub Actions)
+.github/             workflows (nightly refresh, tests), Dependabot, issue and PR templates
 data/raw, staging/   downloaded and cleaned parquet (git-ignored, too big for git)
 data/marts/          small aggregated tables for Power BI / Streamlit
 data/reference/      festive calendar, basket definitions
@@ -228,6 +229,14 @@ measuring inflation. The Consumer Price Index (CPI) is Malaysia's official infla
   have item codes the government lookup doesn't name, so they're excluded from item-level results.
 
 More detail in [`docs/schema.md`](docs/schema.md) and [`docs/notes.md`](docs/notes.md).
+
+## Security
+
+The repo and app are hardened end to end: least-privilege, SHA-pinned GitHub Actions, pinned
+library versions with Dependabot updates, secret scanning with push protection, a protected
+`main` branch, and an app whose SQL is always parameterised and whose database is sandboxed.
+Details, and how to report a problem privately, are in [SECURITY.md](SECURITY.md).
+Contributions and data corrections are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Data source and licence
 
