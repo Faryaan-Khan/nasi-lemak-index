@@ -35,6 +35,7 @@ BASKET_COLOURS = {"Nasi Lemak": RED, "Student weekly": TEAL, "Family weekly": GR
 MAP_SCALE = [[0, "#F1F5EC"], [0.5, AMBER], [1, RED]]  # cheap (pale) to dear (red), map and state bars
 FESTIVAL_SHORT = {"Hari Raya Aidilfitri": "Raya", "Chinese New Year": "CNY", "Deepavali": "Deepavali"}
 CHART = dict(template="plotly_white", margin=dict(l=10, r=10, t=40, b=10))
+PLOTLY_CONFIG = {"displayModeBar": False}  # no toolbar: cleaner, and kinder on phones
 
 CAVEAT = (
     "PriceCatcher tracks the prices of specific items in specific shops for price surveillance. "
@@ -151,7 +152,7 @@ def page_overview() -> None:
             fig.add_annotation(x=row.date, y=1, yref="paper", text=FESTIVAL_SHORT[row.festival],
                                showarrow=False, textangle=-90, font=dict(size=9, color=GREY), xanchor="right")
         fig.update_layout(height=380, **CHART)
-        st.plotly_chart(fig, width="stretch")
+        st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
         first, last = series.iloc[0], series.iloc[-1]
         st.caption(
             f"{basket}: {rm(first.basket_cost)} in the week of {first.week_start:%d %b %Y}, "
@@ -282,8 +283,18 @@ def page_basket_builder() -> None:
         states = states[states["region"] == region]
         districts = districts[districts["region"] == region]
     if districts.empty and states.empty:
-        st.warning("No state or district prices every item in this basket over this period. "
-                   "Try removing a rarely sold item or choosing a longer period.")
+        st.warning(f"No {'place' if region == 'All Malaysia' else region + ' district'} prices every "
+                   "item in this basket over this period. These items are the hardest to find:")
+        cov = data.item_coverage(codes, weeks)
+        if region != "All Malaysia":  # rank by availability in the region being looked at
+            col = "east_districts" if region == "East Malaysia" else "peninsular_districts"
+            cov = cov.sort_values(col)
+        cov.insert(0, "Item", cov["item_code"].map(data.item_label))
+        st.dataframe(cov.drop(columns="item_code").head(5), hide_index=True,
+                     column_config={"peninsular_districts": "Peninsular districts selling it",
+                                    "east_districts": "East Malaysia districts selling it"})
+        st.caption("Remove or swap those items (e.g. a local rice brand for Sabah and Sarawak), "
+                   "or choose a longer period.")
         return
 
     total_districts = len(data.csv("dim_district"))
@@ -303,10 +314,10 @@ def page_basket_builder() -> None:
         s_rank = data.basket_ranking(states, "state")
         with map_col:
             st.markdown("**By state** (grey = not every item is sold there)")
-            st.plotly_chart(state_map(s_rank), width="stretch")
+            st.plotly_chart(state_map(s_rank), width="stretch", config=PLOTLY_CONFIG)
         with state_col:
             st.markdown(f"**State ranking** ({len(s_rank)} of 16 states price every item)")
-            st.plotly_chart(ranking_bar(s_rank, "state", n=8), width="stretch")
+            st.plotly_chart(ranking_bar(s_rank, "state", n=8), width="stretch", config=PLOTLY_CONFIG)
     else:
         map_col.info("No state prices every item; see the district ranking below.")
 
@@ -315,7 +326,7 @@ def page_basket_builder() -> None:
         return
 
     st.markdown("**District ranking: the 10 cheapest (green) and 10 dearest (red)**")
-    st.plotly_chart(ranking_bar(d_rank, "place", n=10), width="stretch")
+    st.plotly_chart(ranking_bar(d_rank, "place", n=10), width="stretch", config=PLOTLY_CONFIG)
     st.caption("Kuala Lumpur appears by area (e.g. Segambut, Cheras), as in the government data.")
 
     st.markdown("**Compare two districts item by item**")
@@ -392,7 +403,7 @@ def page_festive() -> None:
     fig.add_vline(x=0, line_color="black", line_width=1)
     fig.update_layout(height=max(320, 30 * len(f)), xaxis_title="% change", legend=dict(orientation="h", y=1.08),
                       **CHART)
-    st.plotly_chart(fig, width="stretch")
+    st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
     st.caption(f"Up to {years_total} festivals since 2022 is a small sample; CNY also falls in the monsoon.")
 
     st.markdown("**Look at one item, year by year**")
@@ -411,7 +422,7 @@ def page_festive() -> None:
     fig2.add_hline(y=100, line_dash="dot", line_color=GREY)
     fig2.add_vline(x=0, line_color="black", line_width=1)
     fig2.update_layout(height=380, **CHART)
-    st.plotly_chart(fig2, width="stretch")
+    st.plotly_chart(fig2, width="stretch", config=PLOTLY_CONFIG)
 
 
 # =============================================================================================
@@ -445,7 +456,7 @@ def page_store_types() -> None:
                                     "dearer in %{customdata[1]:.0f}%<extra></extra>")
     fig.add_vline(x=0, line_color=GREEN, annotation_text="Supermarket price", annotation_position="bottom right")
     fig.update_layout(height=440, legend=dict(orientation="h", y=1.12, title=""), **CHART)
-    st.plotly_chart(fig, width="stretch")
+    st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
     months = pd.to_datetime(pd.concat([p["first_month"], p["last_month"]]))
     st.caption(f"Months {months.min():%b %Y} to {months.max():%b %Y}. Bigger dots = more comparisons.")
 
@@ -468,7 +479,7 @@ def page_store_types() -> None:
                    labels={"month": "", "median_price": "Median price (RM)", "store_type": "Store type"})
     fig2.update_traces(hovertemplate="%{x|%b %Y}: RM %{y:.2f} (%{customdata[0]} shops)<extra></extra>")
     fig2.update_layout(height=360, **CHART)
-    st.plotly_chart(fig2, width="stretch")
+    st.plotly_chart(fig2, width="stretch", config=PLOTLY_CONFIG)
 
 
 # =============================================================================================
@@ -505,7 +516,7 @@ def page_east_west() -> None:
                       "<br>%{x:+.1f}% (%{customdata[2]})<extra></extra>"))
     fig.add_vline(x=0, line_color="black", line_width=1)
     fig.update_layout(height=max(360, 24 * len(show)), xaxis_title="East Malaysia vs Peninsular (%)", **CHART)
-    st.plotly_chart(fig, width="stretch")
+    st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
     st.caption("Teal = cheaper in East Malaysia, red = dearer. Price-controlled goods (sugar, cooking oil) cost the same.")
 
 
@@ -531,7 +542,8 @@ def page_forecast() -> None:
     c1, c2 = st.columns([1, 1])
     item = c1.selectbox("Item", fc["item"].unique().tolist(), key="fc_item")
     f_item = fc[fc["item"] == item]
-    best = f_item[(f_item["kind"] == "forecast") & (f_item["is_best"] == True)]["model"].iloc[0]  # noqa: E712
+    best_rows = f_item[(f_item["kind"] == "forecast") & (f_item["is_best"] == True)]["model"]  # noqa: E712
+    best = best_rows.iloc[0] if not best_rows.empty else "naive"
     models = list(MODEL_NAMES)
     model = c2.selectbox("Method", models, index=models.index(best),
                          format_func=lambda m: MODEL_NAMES[m] + ("  ✓ best" if m == best else ""), key="fc_model")
@@ -551,7 +563,7 @@ def page_forecast() -> None:
                              hovertemplate="%{x|%d %b %Y}: RM %{y:.2f}<br>80%: RM %{customdata[0]:.2f}"
                                            " to %{customdata[1]:.2f}<extra></extra>"))
     fig.update_layout(height=400, yaxis_title="RM", legend=dict(orientation="h", y=1.1), **CHART)
-    st.plotly_chart(fig, width="stretch")
+    st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG)
 
     a = acc[acc["item"] == item]
     overall = a[a["horizon"] == "1-8"].copy()
@@ -579,7 +591,7 @@ def page_forecast() -> None:
                        labels={"horizon": "Weeks ahead", "mape": "Error (MAPE, %)"},
                        color_discrete_sequence=[GREY, TEAL, AMBER, PURPLE])
         fig2.update_layout(height=300, legend=dict(orientation="h", y=-0.3, title=""), **CHART)
-        st.plotly_chart(fig2, width="stretch")
+        st.plotly_chart(fig2, width="stretch", config=PLOTLY_CONFIG)
 
 
 # =============================================================================================
@@ -601,6 +613,7 @@ tabs = st.tabs(["Overview", "Basket Builder", "Festive Spikes", "Store Types", "
 pages = [page_overview, page_basket_builder, page_festive, page_store_types, page_east_west, page_forecast]
 for tab, page in zip(tabs, pages):
     with tab:
-        page()
+        # A fragment re-runs only its own tab when you click something in it, so the app stays fast.
+        st.fragment(page)()
 
 footer()

@@ -144,27 +144,37 @@ def recent_items(weeks: int = 13) -> pd.DataFrame:
 
 # --- Basket builder --------------------------------------------------------------------------
 
-@st.cache_data(ttl=3600, show_spinner="Pricing your basket in every state and district...")
-def basket_costs(level: str, item_codes: tuple, quantities: tuple, weeks: int) -> pd.DataFrame:
-    """Item-level prices for every state or district that prices the whole basket.
-
-    level: "state" or "district". Returns one row per place x item; basket_cost is the place's total (summed exactly in SQL).
-    """
+def period(weeks: int) -> dict:
+    """SQL parameters for the last `weeks` complete weeks."""
     last = latest_complete_week()
-    params = {
-        "item_codes": list(item_codes),
-        "quantities": [float(q) for q in quantities],
+    return {
         "first_week": last - timedelta(weeks=weeks - 1),
         "last_week": last,
         # same rule as the insights: at least 4 of 13 weeks (scaled for other periods)
         "min_weeks": max(1, round(weeks * 4 / 13)),
     }
+
+
+@st.cache_data(ttl=3600, show_spinner="Pricing your basket in every state and district...")
+def basket_costs(level: str, item_codes: tuple, quantities: tuple, weeks: int) -> pd.DataFrame:
+    """Item-level prices for every state or district that prices the whole basket.
+
+    level: "state" or "district". Returns one row per place x item; basket_cost is the place's
+    total (summed exactly in SQL).
+    """
+    params = {"item_codes": list(item_codes), "quantities": [float(q) for q in quantities], **period(weeks)}
     df = run_sql(f"basket_by_{level}.sql", params)
     if df.empty:
         return df
     df["line_cost"] = df["line_cost"].astype(float)
     df["basket_cost"] = df["basket_cost"].astype(float)
     return df
+
+
+@st.cache_data(ttl=3600)
+def item_coverage(item_codes: tuple, weeks: int) -> pd.DataFrame:
+    """Districts per region that price each basket item (explains an empty basket result)."""
+    return run_sql("item_coverage.sql", {"item_codes": list(item_codes), **period(weeks)})
 
 
 def basket_ranking(costs: pd.DataFrame, level: str) -> pd.DataFrame:
