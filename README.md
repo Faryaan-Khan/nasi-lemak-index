@@ -7,6 +7,7 @@
 [![Code licence: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)](https://creativecommons.org/licenses/by/4.0/)
 ![Last commit](https://img.shields.io/github/last-commit/Faryaan-Khan/nasi-lemak-index)
+[![Open the live app](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://nasi-lemak-index.streamlit.app)
 
 **How much does a plate of nasi lemak cost to make in Kota Bharu compared with Kuala Lumpur? Do
 chicken and chilli prices jump before Hari Raya? Does the hypermarket really charge more than the
@@ -16,6 +17,9 @@ This project answers those questions with the Malaysian government's own price d
 price records** since January 2022 from nearly 4,000 shops in every state, collected by KPDN field officers and published
 by DOSM. Build a shopping basket and see where in Malaysia it's cheapest, which items spike before
 festive seasons, and which store types charge more for the same item.
+
+**▶ Try it live: [nasi-lemak-index.streamlit.app](https://nasi-lemak-index.streamlit.app)**: build any
+basket and see it priced across every state and district, updated every night.
 
 > **Status (Nov 2026):** the data pipeline is live and refreshes itself every night, and the
 > 130M rows since 2022 are profiled, cleaned (Phase 2), aggregated into dashboard-ready tables
@@ -187,7 +191,7 @@ On macOS or Linux, use `.venv/bin/python` and forward slashes instead.
 | 5 | Analysis: cheapest regions, festive spikes, store-type premium, East vs West Malaysia | ✅ Done |
 | 6 | Forecast for 3–5 key items, ETS vs seasonal-naive baseline, holdout MAPE reported honestly | ✅ Done |
 | 7 | Power BI dashboard: Overview, Basket Builder, Festive Spikes, Store-Type Premium, Forecast | ⏳ Planned |
-| 8 | Streamlit web version with a free public link ([`app/`](app/)) | ✅ Built, deploy next |
+| 8 | Streamlit web version with a free public link ([live](https://nasi-lemak-index.streamlit.app), code in [`app/`](app/)) | ✅ Done |
 | 9 | Polish: screenshots, headline insights, write-up | ⏳ Planned |
 
 ## Project layout
