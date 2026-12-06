@@ -1,22 +1,23 @@
 # Streamlit settings for the web app (app/streamlit_app.py).
-# Look: clean, light "product site" style (Geist type, soft greys, one orange accent),
+# Look: clean "product site" style (Geist type) in a muted nasi lemak palette: banana leaf green
+# accent on coconut-rice cream, sambal red and egg yolk in charts. Easy on the eyes,
 # with frosted-glass buttons. Extra styling lives in app/style.css.
 
 [theme]
 base = "light"
-primaryColor = "#F97316"             # orange accent: sliders, toggles, focus rings
-backgroundColor = "#F9FAFB"          # page: near-white grey
-secondaryBackgroundColor = "#F3F4F6" # inputs and table headers
-textColor = "#111827"
-borderColor = "#E5E7EB"
-linkColor = "#EA580C"
+primaryColor = "#3D7A57"             # banana leaf green: sliders, toggles, radios
+backgroundColor = "#F7F3EA"          # page: coconut-rice cream (less glare than white)
+secondaryBackgroundColor = "#EFE9DC" # inputs and table headers
+textColor = "#22302A"
+borderColor = "#E6DFD0"
+linkColor = "#2C5B40"
 font = "Geist:https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"
 codeFont = "'Geist Mono':https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap"
 headingFontWeights = [600, 600, 600, 600, 600, 600]
 baseRadius = "10px"
 buttonRadius = "999px"
 showSidebarBorder = false
-chartCategoricalColors = ["#F97316", "#111827", "#0EA5E9", "#10B981", "#8B5CF6", "#F59E0B", "#64748B"]
+chartCategoricalColors = ["#3D7A57", "#C4553D", "#E0A43A", "#A97C50", "#8DBB96", "#22302A", "#A3ABA4"]
 
 [server]
 headless = true

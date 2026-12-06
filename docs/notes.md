@@ -409,3 +409,14 @@ orange accent), with frosted-glass buttons in the style of iOS instead of solid 
   straight to one page. The hero buttons switch tabs by setting the tab's value in session state.
 - *Charts* use one Plotly template that matches the page (same font, faint grid, no background),
   so they sit inside the cards instead of looking pasted in.
+
+### Colour palette: nasi lemak, not orange
+
+The bright orange accent was tiring to look at, so the whole app now uses a muted palette taken
+from a plate of nasi lemak: banana leaf green (`#3D7A57`) as the main accent, sambal red
+(`#C4553D`), egg yolk (`#E0A43A`), kacang brown (`#A97C50`) and timun green (`#8DBB96`), on a
+coconut-rice cream page (`#F7F3EA`) with warm-white cards. Text is a dark leaf-charcoal instead
+of pure black, which lowers the contrast glare without hurting readability.
+Colours carry meaning consistently: **green = cheaper, sambal red = dearer or rising** (maps,
+rankings, East vs West, festive rises). Long item names are shortened on chart axes (the full
+name is in the hover box), so the bars get most of the width.

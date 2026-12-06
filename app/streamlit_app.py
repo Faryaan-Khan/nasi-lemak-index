@@ -31,32 +31,33 @@ st.set_page_config(page_title="Nasi Lemak Index", page_icon="🍛", layout="wide
 # the colours and font are in .streamlit/config.toml.
 st.html(Path(__file__).parent / "style.css")
 
-# One colour scheme for every chart: a single orange accent, ink for "the main line", and a few
-# calm colours for categories.
-ORANGE, INK, SKY, EMERALD, VIOLET, AMBER, SLATE = (
-    "#F97316", "#111827", "#0EA5E9", "#10B981", "#8B5CF6", "#F59E0B", "#94A3B8")
+# One "nasi lemak" colour scheme for every chart, muted so it's easy on the eyes:
+# banana leaf green (main accent), sambal red, egg yolk, kacang (peanut) brown, timun (cucumber)
+# green, and a dark leaf-charcoal ink. Green always means cheaper, sambal always means dearer.
+LEAF, SAMBAL, EGG, KACANG, TIMUN, INK, GREY = (
+    "#3D7A57", "#C4553D", "#E0A43A", "#A97C50", "#8DBB96", "#22302A", "#A3ABA4")
 STORE_COLOURS = {
     "Supermarket": INK,
-    "Hypermarket": SKY,
-    "Minimarket (pasar mini)": EMERALD,
-    "Sundry shop (kedai runcit)": VIOLET,
-    "Wet market (pasar basah)": ORANGE,
+    "Hypermarket": LEAF,
+    "Minimarket (pasar mini)": EGG,
+    "Sundry shop (kedai runcit)": KACANG,
+    "Wet market (pasar basah)": SAMBAL,
 }
-BASKET_COLOURS = {"Nasi Lemak": ORANGE, "Student weekly": SKY, "Family weekly": EMERALD}
-CHEAP, DEAR = EMERALD, ORANGE
-MAP_SCALE = [[0, "#FFF7ED"], [0.5, "#FDBA74"], [1, "#EA580C"]]  # cheap (pale) to dear (deep orange)
+BASKET_COLOURS = {"Nasi Lemak": LEAF, "Student weekly": EGG, "Family weekly": SAMBAL}
+CHEAP, DEAR = LEAF, SAMBAL
+MAP_SCALE = [[0, "#F3EEDC"], [0.5, "#E8C27A"], [1, "#C4553D"]]  # cheap (rice) to dear (sambal)
 FESTIVAL_SHORT = {"Hari Raya Aidilfitri": "Raya", "Chinese New Year": "CNY", "Deepavali": "Deepavali"}
 PLOTLY_CONFIG = {"displayModeBar": False}  # no toolbar: cleaner, and kinder on phones
 
 # A Plotly template that matches the page: Geist font, hairline grid, no chart background.
 pio.templates["nli"] = go.layout.Template(pio.templates["plotly_white"])
 pio.templates["nli"].layout.update(
-    font=dict(family="Geist, Inter, system-ui, sans-serif", size=13, color="#374151"),
+    font=dict(family="Geist, Inter, system-ui, sans-serif", size=13, color="#3E4A43"),
     paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-    colorway=[ORANGE, INK, SKY, EMERALD, VIOLET, AMBER, SLATE],
-    xaxis=dict(gridcolor="#F3F4F6", linecolor="#E5E7EB", zerolinecolor="#E5E7EB", tickcolor="#E5E7EB"),
-    yaxis=dict(gridcolor="#F3F4F6", linecolor="#E5E7EB", zerolinecolor="#E5E7EB", tickcolor="#E5E7EB"),
-    hoverlabel=dict(bgcolor="#FFFFFF", bordercolor="#E5E7EB", font=dict(color="#111827")),
+    colorway=[LEAF, SAMBAL, EGG, KACANG, TIMUN, INK, GREY],
+    xaxis=dict(gridcolor="#EFEAE0", linecolor="#E3DCCD", zerolinecolor="#E3DCCD", tickcolor="#E3DCCD"),
+    yaxis=dict(gridcolor="#EFEAE0", linecolor="#E3DCCD", zerolinecolor="#E3DCCD", tickcolor="#E3DCCD"),
+    hoverlabel=dict(bgcolor="#FFFDF8", bordercolor="#E3DCCD", font=dict(color="#22302A")),
     legend=dict(bgcolor="rgba(0,0,0,0)"),
 )
 CHART = dict(template="nli", margin=dict(l=10, r=10, t=40, b=10))
@@ -74,6 +75,18 @@ def rm(x: float) -> str:
     return f"RM {x:,.2f}"
 
 
+def short(text: str, n: int = 30) -> str:
+    """Cut long item names for chart axes (the full name stays in the hover box)."""
+    text = str(text)
+    return text if len(text) <= n else text[: n - 1].rstrip(" (/,-") + "…"
+
+
+def short_labels(full: pd.Series) -> pd.Series:
+    """Shortened axis labels; any that would clash after cutting keep their full name."""
+    cut = full.map(short)
+    return cut.where(~cut.duplicated(keep=False), full)
+
+
 def pretty(name: str) -> str:
     """'LIMAU NIPIS' -> 'Limau Nipis' for headlines (tables keep the official names)."""
     return str(name).title()
@@ -85,7 +98,7 @@ def md_to_html(text: str) -> str:
 
 
 def section(eyebrow: str, title: str, desc: str = "") -> None:
-    """A page heading in the Solar style: small orange label, big tight title, grey intro."""
+    """A page heading in the Solar style: small green label, big tight title, grey intro."""
     st.html(f'<div class="nli-section"><span class="nli-eyebrow">{eyebrow}</span>'
             f"<h2>{title}</h2>{f'<p>{md_to_html(desc)}</p>' if desc else ''}</div>")
 
@@ -243,9 +256,9 @@ def page_overview() -> None:
         cal = data.csv("festive_calendar", folder="reference")
         cal["date"] = pd.to_datetime(cal["date"])
         for row in cal[cal["date"].between(series["week_start"].min(), series["week_start"].max())].itertuples():
-            fig.add_vline(x=row.date, line_width=1, line_dash="dot", line_color=SLATE)
+            fig.add_vline(x=row.date, line_width=1, line_dash="dot", line_color=GREY)
             fig.add_annotation(x=row.date, y=1, yref="paper", text=FESTIVAL_SHORT[row.festival],
-                               showarrow=False, textangle=-90, font=dict(size=10, color="#6B7280"),
+                               showarrow=False, textangle=-90, font=dict(size=10, color="#6F7A72"),
                                xanchor="right")
         fig.update_layout(height=380, **CHART)
         st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG, theme=None)
@@ -309,7 +322,7 @@ def state_map(ranking: pd.DataFrame) -> go.Figure:
     # Grey base layer, so states without a full basket still show (as "not priced").
     fig.add_trace(go.Choropleth(
         geojson=geo, featureidkey="properties.state", locations=all_states, z=[0] * len(all_states),
-        colorscale=[[0, "#E5E7EB"], [1, "#E5E7EB"]], showscale=False, marker_line_color="white",
+        colorscale=[[0, "#E6E1D4"], [1, "#E6E1D4"]], showscale=False, marker_line_color="#FFFDF8",
         hovertemplate="%{location}<br>Not every item is priced here<extra></extra>"))
     fig.add_trace(go.Choropleth(
         geojson=geo, featureidkey="properties.state", locations=ranking["state"], z=ranking["basket_cost"],
@@ -326,11 +339,11 @@ def state_map(ranking: pd.DataFrame) -> go.Figure:
 
 
 def ranking_bar(ranking: pd.DataFrame, label_col: str, n: int) -> go.Figure:
-    """Cheapest n (green) and dearest n (orange) places as one horizontal bar chart.
+    """Cheapest n (green) and dearest n (red) places as one horizontal bar chart.
     When every place fits, bars are shaded on the same scale as the map instead."""
     if len(ranking) <= 2 * n:
         show = ranking.iloc[::-1]  # cheapest at the top
-        marker = dict(color=show["basket_cost"], colorscale=MAP_SCALE, line=dict(color="#FDBA74", width=0.5))
+        marker = dict(color=show["basket_cost"], colorscale=MAP_SCALE, line=dict(color="#E3DCCD", width=0.5))
     else:
         show = pd.concat([ranking.head(n), ranking.tail(n)]).iloc[::-1]
         marker = dict(color=[CHEAP if r <= n else DEAR for r in show["rank"]])
@@ -416,7 +429,7 @@ def page_basket_builder() -> None:
         return
 
     with st.container(key="card_districts"):
-        card_title("District ranking", "The 10 cheapest (green) and 10 dearest (orange). Kuala Lumpur "
+        card_title("District ranking", "The 10 cheapest (green) and 10 dearest (red). Kuala Lumpur "
                    "appears by area (e.g. Segambut, Cheras), as in the government data.")
         st.plotly_chart(ranking_bar(d_rank, "place", n=10), width="stretch", config=PLOTLY_CONFIG, theme=None)
 
@@ -473,7 +486,8 @@ def page_festive() -> None:
     if only_festive:
         f = f[f["placebo_rise_pct"] < f["avg_rise_pct"] / 2]
     f = f.nlargest(int(top_n), "avg_rise_pct").iloc[::-1]
-    f["label"] = f["item"].map(pretty) + " (" + f["unit"] + ")"
+    f["full"] = f["item"].map(pretty) + " (" + f["unit"] + ")"
+    f["label"] = short_labels(f["full"])
 
     years_total = rise[rise["festival"] == festival]["years"].max()
     card = st.container(key="card_festive")
@@ -484,17 +498,22 @@ def page_festive() -> None:
 
     fig = go.Figure()
     fig.add_trace(go.Bar(
-        x=f["avg_rise_pct"], y=f["label"], orientation="h", name="Rise before festival", marker_color=ORANGE,
-        customdata=f[["years_up_5pct", "years", "median_peak_week"]],
-        hovertemplate="%{y}<br>Avg rise %{x:+.1f}%<br>Up 5%+ in %{customdata[0]} of %{customdata[1]} years"
-                      "<br>Peak week %{customdata[2]} (0 = festival week)<extra></extra>"))
+        x=f["avg_rise_pct"], y=f["label"], orientation="h", name="Rise before the festival",
+        marker=dict(color=SAMBAL, cornerradius=4),
+        text=[f"{v:+.0f}%" for v in f["avg_rise_pct"]], textposition="outside", cliponaxis=False,
+        textfont=dict(size=12, color=INK),
+        customdata=f[["full", "years_up_5pct", "years", "median_peak_week"]],
+        hovertemplate="<b>%{customdata[0]}</b><br>Avg rise %{x:+.1f}%<br>Up 5%+ in %{customdata[1]} of "
+                      "%{customdata[2]} years<br>Peak week %{customdata[3]} (0 = festival week)<extra></extra>"))
     fig.add_trace(go.Scatter(
-        x=f["placebo_rise_pct"], y=f["label"], mode="markers", name="Placebo (13 weeks later)",
-        marker=dict(symbol="diamond", size=10, color=INK),
-        hovertemplate="%{y}<br>Placebo %{x:+.1f}%<extra></extra>"))
-    fig.add_vline(x=0, line_color="#9CA3AF", line_width=1)
-    fig.update_layout(height=max(320, 30 * len(f)), xaxis_title="% change", legend=dict(orientation="h", y=1.08),
-                      **CHART)
+        x=f["placebo_rise_pct"], y=f["label"], mode="markers", name="Same check 13 weeks later (placebo)",
+        marker=dict(symbol="circle-open", size=9, color=INK, line=dict(width=2)),
+        customdata=f[["full"]],
+        hovertemplate="<b>%{customdata[0]}</b><br>Placebo %{x:+.1f}%<extra></extra>"))
+    fig.add_vline(x=0, line_color="#A3ABA4", line_width=1)
+    fig.update_layout(height=max(340, 34 * len(f)), xaxis_title="Average price change (%)", bargap=0.35,
+                      legend=dict(orientation="h", x=0, y=1.0, yanchor="bottom", title=""),
+                      **{**CHART, "margin": dict(l=10, r=40, t=50, b=10)})
     card.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG, theme=None)
     card.caption(f"Up to {years_total} festivals since 2022 is a small sample; CNY also falls in the monsoon.")
 
@@ -510,11 +529,11 @@ def page_festive() -> None:
                    labels={"week_offset": "Weeks from festival (0 = festival week)",
                            "price_index": "Price index (weeks -12 to -9 = 100)", "color": "Year"},
                    custom_data=["median_price", "n_shops"],
-                   color_discrete_sequence=[SLATE, SKY, VIOLET, EMERALD, AMBER, ORANGE])
+                   color_discrete_sequence=[GREY, TIMUN, KACANG, EGG, LEAF, SAMBAL])
     fig2.update_traces(hovertemplate="Week %{x}: index %{y:.1f}<br>RM %{customdata[0]:.2f}, "
                                      "%{customdata[1]} shops<extra></extra>")
-    fig2.add_hline(y=100, line_dash="dot", line_color=SLATE)
-    fig2.add_vline(x=0, line_color="#9CA3AF", line_width=1)
+    fig2.add_hline(y=100, line_dash="dot", line_color=GREY)
+    fig2.add_vline(x=0, line_color="#A3ABA4", line_width=1)
     fig2.update_layout(height=380, **CHART)
     card2.plotly_chart(fig2, width="stretch", config=PLOTLY_CONFIG, theme=None)
 
@@ -602,17 +621,18 @@ def page_east_west() -> None:
     sub = e[e["group"].isin(groups)]
     show = pd.concat([sub.nsmallest(n, "east_gap_pct"), sub.nlargest(n, "east_gap_pct")]).drop_duplicates("item_code")
     show = show.sort_values("east_gap_pct")
-    show["label"] = show["item"].map(pretty) + " (" + show["unit"] + ")"
+    show["full"] = show["item"].map(pretty) + " (" + show["unit"] + ")"
+    show["label"] = short_labels(show["full"])
     fig = go.Figure(go.Bar(
-        x=show["east_gap_pct"], y=show["label"], orientation="h",
-        marker_color=[SKY if v < 0 else ORANGE for v in show["east_gap_pct"]],
-        customdata=show[["east_price", "peninsular_price", "group"]],
-        hovertemplate="%{y}<br>East RM %{customdata[0]:.2f} vs Peninsular RM %{customdata[1]:.2f}"
-                      "<br>%{x:+.1f}% (%{customdata[2]})<extra></extra>"))
-    fig.add_vline(x=0, line_color="#9CA3AF", line_width=1)
+        x=show["east_gap_pct"], y=show["label"], orientation="h", marker_cornerradius=4,
+        marker_color=[CHEAP if v < 0 else DEAR for v in show["east_gap_pct"]],
+        customdata=show[["east_price", "peninsular_price", "group", "full"]],
+        hovertemplate="<b>%{customdata[3]}</b><br>East RM %{customdata[0]:.2f} vs Peninsular RM "
+                      "%{customdata[1]:.2f}<br>%{x:+.1f}% (%{customdata[2]})<extra></extra>"))
+    fig.add_vline(x=0, line_color="#A3ABA4", line_width=1)
     fig.update_layout(height=max(360, 24 * len(show)), xaxis_title="East Malaysia vs Peninsular (%)", **CHART)
     card.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG, theme=None)
-    card.caption("Blue = cheaper in East Malaysia, orange = dearer. Price-controlled goods (sugar, cooking oil) cost the same.")
+    card.caption("Green = cheaper in East Malaysia, red = dearer. Price-controlled goods (sugar, cooking oil) cost the same.")
 
 
 # =============================================================================================
@@ -647,12 +667,12 @@ def page_forecast() -> None:
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=pd.concat([pred["week_start"], pred["week_start"][::-1]]),
                              y=pd.concat([pred["high_80"], pred["low_80"][::-1]]),
-                             fill="toself", fillcolor="rgba(249,115,22,0.14)", mode="lines", line=dict(width=0),
+                             fill="toself", fillcolor="rgba(61,122,87,0.14)", mode="lines", line=dict(width=0),
                              name="80% range", hoverinfo="skip"))
     fig.add_trace(go.Scatter(x=actual["week_start"], y=actual["price"], name="Actual", line=dict(color=INK, width=2),
                              hovertemplate="%{x|%d %b %Y}: RM %{y:.2f}<extra></extra>"))
     fig.add_trace(go.Scatter(x=pred["week_start"], y=pred["price"], name="Forecast",
-                             line=dict(color=ORANGE, dash="dash", width=2.5),
+                             line=dict(color=LEAF, dash="dash", width=2.5),
                              customdata=pred[["low_80", "high_80"]],
                              hovertemplate="%{x|%d %b %Y}: RM %{y:.2f}<br>80%: RM %{customdata[0]:.2f}"
                                            " to %{customdata[1]:.2f}<extra></extra>"))
@@ -683,7 +703,7 @@ def page_forecast() -> None:
         card_title("Error by how far ahead")
         fig2 = px.line(by_h.sort_values("horizon"), x="horizon", y="mape", color="Method", markers=True,
                        labels={"horizon": "Weeks ahead", "mape": "Error (MAPE, %)"},
-                       color_discrete_sequence=[SLATE, SKY, ORANGE, VIOLET])
+                       color_discrete_sequence=[GREY, LEAF, SAMBAL, EGG])
         fig2.update_layout(height=300, legend=dict(orientation="h", y=-0.3, title=""), **CHART)
         st.plotly_chart(fig2, width="stretch", config=PLOTLY_CONFIG, theme=None)
 
