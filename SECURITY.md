@@ -8,7 +8,7 @@ Please **don't open a public issue** for a security problem. Report it privately
 
 Helpful details: what you found, where (file, page of the app or workflow), how to reproduce it,
 and what an attacker could do with it. I aim to reply within 7 days. This is a one-person
-portfolio project, so there is no bug bounty, but valid reports are credited in the fix with
+project, so there is no bug bounty, but valid reports are credited in the fix with
 your permission.
 
 ## Supported versions
@@ -66,7 +66,7 @@ web app. These measures address them:
 The app runs on Streamlit Community Cloud's free tier, which sits behind the platform's own
 network protection and restarts apps that use too much memory. I can't add a firewall, rate
 limiting or a CDN in front of it, and putting it behind Cloudflare would mean moving to paid
-hosting. For a read-only portfolio app the honest answer is: keep each request cheap (small
+hosting. For a read-only app like this the honest answer is: keep each request cheap (small
 pre-aggregated tables, cached answers, capped DuckDB resources) so the app stays responsive
 under normal traffic, and rely on the platform for floods. The worst case of an attack is the
 app being slow or asleep for a while; no data can be changed or leaked through it.

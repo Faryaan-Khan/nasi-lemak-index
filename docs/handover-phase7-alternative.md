@@ -17,7 +17,7 @@ Phase 8 (Streamlit version) early.
 "Nasi Lemak Index" turns the government's PriceCatcher data (130.5M daily shop prices since Jan
 2022) into answers anyone in Malaysia gets immediately: where my grocery basket is cheapest, which
 items spike before Raya / CNY / Deepavali, which store types charge more for the same item, and what
-prices do next. It's a portfolio piece for data analyst / BI roles, so it must show SQL on millions
+prices do next. It's aimed at data analyst / BI roles, so it must show SQL on millions
 of rows, a simple honest forecast, clear written insights and a dashboard.
 
 ## 3. Data sources

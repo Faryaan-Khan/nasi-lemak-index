@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for taking a look! This is a personal portfolio project, but issues and suggestions are
+Thanks for taking a look! This is a personal project, but issues and suggestions are
 welcome, especially about the data: odd prices, items that look mislabelled, or a festive date
 that seems wrong.
 
