@@ -163,7 +163,7 @@ item_code,item,week_start,kind,model,price,low_80,high_80,is_best
 1110,"Eggs, grade B (30)",2026-12-14,forecast,holt_winters,12.09,11.39,13.07,False
 1110,"Eggs, grade B (30)",2026-12-21,forecast,holt_winters,11.92,10.75,13.37,False
 1110,"Eggs, grade B (30)",2026-12-28,forecast,holt_winters,11.68,10.4,13.29,False
-1110,"Eggs, grade B (30)",2027-01-04,forecast,holt_winters,11.5,9.83,13.79,False
+1110,"Eggs, grade B (30)",2027-01-04,forecast,holt_winters,11.5,9.83,13.78,False
 1110,"Eggs, grade B (30)",2027-01-11,forecast,holt_winters,11.38,9.66,13.93,False
 1110,"Eggs, grade B (30)",2027-01-18,forecast,holt_winters,11.18,9.51,13.87,False
 1110,"Eggs, grade B (30)",2027-01-25,forecast,holt_winters,11.04,9.29,13.85,False
@@ -248,7 +248,7 @@ item_code,item,week_start,kind,model,price,low_80,high_80,is_best
 904,"Rice, Cap Rambutan 5% (10 kg)",2026-12-14,forecast,holt_winters,36.09,35.4,36.81,False
 904,"Rice, Cap Rambutan 5% (10 kg)",2026-12-21,forecast,holt_winters,35.9,35.07,36.89,False
 904,"Rice, Cap Rambutan 5% (10 kg)",2026-12-28,forecast,holt_winters,35.52,34.47,36.54,False
-904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-04,forecast,holt_winters,35.2,34.24,36.22,False
+904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-04,forecast,holt_winters,35.2,34.24,36.23,False
 904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-11,forecast,holt_winters,35.31,34.27,36.37,False
 904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-18,forecast,holt_winters,35.24,33.87,36.69,False
 1440,"Big onion, India (1 kg)",2025-12-08,actual,,3.2,,,
@@ -329,7 +329,7 @@ item_code,item,week_start,kind,model,price,low_80,high_80,is_best
 1440,"Big onion, India (1 kg)",2027-01-25,forecast,ets,4.63,4.0,5.95,False
 1440,"Big onion, India (1 kg)",2026-12-07,forecast,holt_winters,4.63,4.5,4.89,False
 1440,"Big onion, India (1 kg)",2026-12-14,forecast,holt_winters,4.64,4.38,5.16,False
-1440,"Big onion, India (1 kg)",2026-12-21,forecast,holt_winters,4.47,4.18,5.16,False
+1440,"Big onion, India (1 kg)",2026-12-21,forecast,holt_winters,4.47,4.18,5.17,False
 1440,"Big onion, India (1 kg)",2026-12-28,forecast,holt_winters,4.97,4.66,5.91,False
 1440,"Big onion, India (1 kg)",2027-01-04,forecast,holt_winters,4.97,4.66,5.91,False
 1440,"Big onion, India (1 kg)",2027-01-11,forecast,holt_winters,4.97,4.56,5.98,False
