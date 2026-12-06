@@ -21,7 +21,8 @@ p, li { color: var(--body); }
 [data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p { color: var(--muted); }
 
 /* ---- Top bar --------------------------------------------------------------------------- */
-.nli-bar { display: flex; align-items: center; gap: 12px; padding: 6px 0 14px; }
+/* right padding keeps clear of the Fork / GitHub icons Streamlit Cloud adds top-right */
+.nli-bar { display: flex; align-items: center; gap: 12px; padding: 6px 110px 14px 0; }
 .nli-logo { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px;
   color: var(--ink); letter-spacing: -0.01em; }
 .nli-mark { width: 26px; height: 26px; border-radius: 50%; background: var(--accent);
