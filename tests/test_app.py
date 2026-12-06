@@ -92,11 +92,23 @@ def test_every_tab_renders_without_errors():
     assert not at.exception, at.exception
     assert len(at.tabs) == 6
 
-    # Switch every control that changes a query or a chart, and re-run.
+    # Tabs are lazy (only the open page runs), so open each page, then switch its controls.
+    def open_page(name):
+        at.session_state["page"] = name
+        at.query_params["page"] = name  # the page is also kept in the URL
+        at.run()
+        assert not at.exception, (name, at.exception)
+
+    at.button(key="cta_basket").click().run()  # the hero button opens the Basket Builder
+    assert at.session_state["page"] == "Basket Builder"
     at.radio(key="bb_preset").set_value("Family weekly").run()
     at.radio(key="bb_region").set_value("East Malaysia").run()
+    open_page("Festive Spikes")
     at.radio(key="fs_festival").set_value("Chinese New Year").run()
+    open_page("Store Types")
     at.selectbox(key="st_state").set_value("W.P. Kuala Lumpur").run()
+    open_page("East vs West")
+    open_page("Forecast")
     at.selectbox(key="fc_item").set_value(at.selectbox(key="fc_item").options[1]).run()
     assert not at.exception, at.exception
 

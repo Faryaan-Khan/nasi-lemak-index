@@ -391,3 +391,21 @@ a second workflow that runs the tests on every pull request, and several layers 
 **Interview line:** "I treated the pipeline like production: least-privilege CI, pinned
 dependencies, parameterised SQL and a sandboxed query engine, and I can explain which risks the
 hosting platform covers and which ones I had to."
+
+### Redesign: a cleaner, product-style look
+
+The first version looked like a default Streamlit app. The redesign follows a modern SaaS
+landing-page style (light grey page, white cards with hairline borders, big tight headings, one
+orange accent), with frosted-glass buttons in the style of iOS instead of solid orange ones.
+
+- *Where the styling lives.* Colours and the Geist font are in `.streamlit/config.toml` (the
+  official theme options). Everything Streamlit has no option for (cards, the pill navigation,
+  glass buttons, the hero) is in `app/style.css`. Streamlit gives any element with a `key` the
+  CSS class `st-key-<key>`, so `st.container(key="card_map")` becomes a styled card without
+  hacks. One gotcha: the CSS is sanitised before it's added to the page, and a `<` anywhere in
+  it (even in a comment) makes the whole stylesheet silently disappear.
+- *Lazy tabs.* The tabs now only run the page you have open (`on_change="rerun"`), so the first
+  load is quicker, and the open page is kept in the URL (`?page=Forecast`), so a link can go
+  straight to one page. The hero buttons switch tabs by setting the tab's value in session state.
+- *Charts* use one Plotly template that matches the page (same font, faint grid, no background),
+  so they sit inside the cards instead of looking pasted in.

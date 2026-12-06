@@ -1,12 +1,22 @@
 # Streamlit settings for the web app (app/streamlit_app.py).
-# Colours: warm "banana leaf and sambal" theme, used consistently by every chart.
+# Look: clean, light "product site" style (Geist type, soft greys, one orange accent),
+# with frosted-glass buttons. Extra styling lives in app/style.css.
 
 [theme]
 base = "light"
-primaryColor = "#C8102E"            # sambal red: buttons, sliders, highlights
-backgroundColor = "#FFFDF8"         # rice white
-secondaryBackgroundColor = "#F1F5EC" # pale banana leaf
-textColor = "#1F2A1F"
+primaryColor = "#F97316"             # orange accent: sliders, toggles, focus rings
+backgroundColor = "#F9FAFB"          # page: near-white grey
+secondaryBackgroundColor = "#F3F4F6" # inputs and table headers
+textColor = "#111827"
+borderColor = "#E5E7EB"
+linkColor = "#EA580C"
+font = "Geist:https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"
+codeFont = "'Geist Mono':https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap"
+headingFontWeights = [600, 600, 600, 600, 600, 600]
+baseRadius = "10px"
+buttonRadius = "999px"
+showSidebarBorder = false
+chartCategoricalColors = ["#F97316", "#111827", "#0EA5E9", "#10B981", "#8B5CF6", "#F59E0B", "#64748B"]
 
 [server]
 headless = true
@@ -15,5 +25,7 @@ headless = true
 gatherUsageStats = false
 
 [client]
+# Only the links menu in the top-right corner, no developer options.
+toolbarMode = "minimal"
 # Visitors see only the type of an error, not the code or file paths behind it.
 showErrorDetails = "type"

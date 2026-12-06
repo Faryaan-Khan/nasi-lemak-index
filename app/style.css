@@ -1,0 +1,182 @@
+/* Nasi Lemak Index: page styling on top of the theme in .streamlit/config.toml.
+   Look: light grey page, white cards with hairline borders, big tight headings,
+   one orange accent, and frosted-glass buttons (like iOS).
+   Streamlit gives every element with a `key` the class ".st-key-" plus the key, which is how
+   the sections below are targeted. */
+
+:root {
+  --ink: #111827;      /* headings */
+  --body: #374151;     /* paragraphs */
+  --muted: #6B7280;    /* captions, labels */
+  --line: #E5E7EB;     /* hairlines */
+  --accent: #F97316;   /* orange */
+  --accent-ink: #C2410C;
+}
+
+/* ---- Page frame ---------------------------------------------------------------------- */
+header[data-testid="stHeader"] { background: transparent; }
+.block-container { max-width: 1200px; padding-top: 1.25rem; padding-bottom: 2rem; }
+h1, h2, h3 { letter-spacing: -0.025em; color: var(--ink); }
+p, li { color: var(--body); }
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p { color: var(--muted); }
+
+/* ---- Top bar --------------------------------------------------------------------------- */
+.nli-bar { display: flex; align-items: center; gap: 12px; padding: 6px 0 14px; }
+.nli-logo { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px;
+  color: var(--ink); letter-spacing: -0.01em; }
+.nli-mark { width: 26px; height: 26px; border-radius: 50%; background: var(--accent);
+  box-shadow: inset 0 0 0 5px #FFEDD5; }
+.nli-bar .nli-updated { margin-left: auto; font-size: 13px; color: var(--muted); }
+
+/* ---- Navigation: the tabs become a frosted pill bar that sticks to the top --------------- */
+.st-key-page [role="tablist"] {
+  position: sticky; top: 0.5rem; z-index: 20;
+  gap: 4px; padding: 5px; width: fit-content; max-width: 100%; overflow-x: auto; scrollbar-width: none;
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(18px) saturate(180%); -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.8); border-radius: 999px;
+  box-shadow: 0 0 0 1px rgba(17, 24, 39, 0.06), 0 8px 24px rgba(17, 24, 39, 0.06);
+  margin-bottom: 18px;
+}
+.st-key-page [role="tablist"]::after { display: none; }          /* the grey baseline */
+.st-key-page .react-aria-SelectionIndicator { display: none; }    /* the orange underline */
+.st-key-page [data-testid="stTab"] {
+  height: 36px; padding: 0 16px; border-radius: 999px; background: transparent; margin: 0;
+  color: var(--muted); white-space: nowrap; transition: background 120ms ease, color 120ms ease;
+}
+.st-key-page [data-testid="stTab"] p { font-size: 14px; font-weight: 500; color: inherit; }
+.st-key-page [data-testid="stTab"]:hover { color: var(--ink); background: rgba(17, 24, 39, 0.04); }
+.st-key-page [data-testid="stTab"][aria-selected="true"] {
+  color: var(--ink); background: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.08), 0 0 0 1px rgba(17, 24, 39, 0.06);
+}
+
+/* ---- Hero (Overview) -------------------------------------------------------------------- */
+.st-key-hero {
+  position: relative; overflow: hidden; border-radius: 20px; padding: 64px 24px 56px;
+  background-color: #FFFFFF;
+  background-image: radial-gradient(rgba(17, 24, 39, 0.13) 1px, transparent 1.4px);
+  background-size: 18px 18px;
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+}
+/* a soft orange glow behind the buttons, so the glass has something to blur */
+.st-key-hero::before {
+  content: ""; position: absolute; left: 50%; bottom: -140px; width: 620px; height: 320px;
+  transform: translateX(-50%); border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(249, 115, 22, 0.30), rgba(249, 115, 22, 0));
+  pointer-events: none;
+}
+.nli-hero { text-align: center; position: relative; }
+.nli-pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px;
+  border-radius: 999px; background: rgba(255, 255, 255, 0.8); font-size: 13px; color: var(--body);
+  box-shadow: 0 0 0 1px rgba(17, 24, 39, 0.08), 0 2px 8px rgba(249, 115, 22, 0.12); }
+.nli-pill b { font-weight: 500; padding: 2px 8px; border-radius: 999px; background: #FFF7ED;
+  color: var(--accent-ink); }
+.nli-hero h1 { font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.02; font-weight: 600;
+  letter-spacing: -0.05em; margin: 22px auto 14px; max-width: 900px; padding: 0; }
+.nli-hero p { font-size: clamp(1rem, 1.6vw, 1.2rem); color: var(--body); max-width: 640px;
+  margin: 0 auto; line-height: 1.55; }
+.st-key-hero_ctas { justify-content: center; gap: 12px; margin-top: 20px; position: relative; }
+
+/* ---- Frosted-glass buttons (every button in the app) ------------------------------------ */
+.stButton > button, .stLinkButton > a, .stDownloadButton > button {
+  min-height: 44px; padding: 0 22px; border-radius: 999px !important;
+  color: var(--ink) !important; font-weight: 500; letter-spacing: 0.01em;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.42)) !important;
+  backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(17, 24, 39, 0.04),
+    0 0 0 1px rgba(17, 24, 39, 0.08),
+    0 6px 20px rgba(17, 24, 39, 0.08);
+  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+.stButton > button:hover, .stLinkButton > a:hover, .stDownloadButton > button:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.6)) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 0 0 1px rgba(17, 24, 39, 0.1),
+    0 10px 28px rgba(17, 24, 39, 0.12);
+  transform: translateY(-1px);
+}
+.stButton > button:active { transform: translateY(0); }
+.stButton > button:focus-visible, .stLinkButton > a:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+/* the main call to action: same glass, tinted warm */
+.stButton > button[kind="primary"] {
+  background: linear-gradient(180deg, rgba(255, 247, 237, 0.92), rgba(255, 237, 213, 0.55)) !important;
+  color: var(--accent-ink) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 0 0 1px rgba(234, 88, 12, 0.22),
+    0 8px 24px rgba(249, 115, 22, 0.18);
+}
+
+/* ---- Section headings: orange eyebrow with a bar, then a big tight title ---------------- */
+.nli-section { margin: 8px 0 6px; }
+.nli-eyebrow { display: inline-block; font-size: 14px; font-weight: 600; color: var(--accent-ink);
+  border-left: 2px solid var(--accent); padding-left: 10px; }
+.nli-section h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.1; font-weight: 600;
+  letter-spacing: -0.035em; margin: 10px 0 8px; padding: 0; }
+.nli-section p { color: var(--muted); font-size: 15px; max-width: 760px; margin: 0; }
+
+/* ---- Cards: any container whose key starts with "card" ----------------------------------- */
+[class*="st-key-card"] {
+  background: #FFFFFF; border: 1px solid var(--line) !important; border-radius: 14px;
+  padding: 18px 20px 14px; box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+}
+.nli-card-title { font-size: 15px; font-weight: 600; color: var(--ink); margin: 0 0 2px; }
+.nli-card-sub { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+
+/* ---- KPI tiles ----------------------------------------------------------------------- */
+[class*="st-key-kpis"] [data-testid="stMetric"] {
+  background: #FFFFFF; border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px;
+  box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+}
+[data-testid="stMetricLabel"] p { color: var(--muted); font-size: 13px; font-weight: 500; }
+[data-testid="stMetricValue"] { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 600; letter-spacing: -0.03em; color: var(--ink);
+  font-variant-numeric: tabular-nums; }
+
+/* ---- Findings list on the overview ----------------------------------------------------- */
+.nli-findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.nli-finding { background: #FFFFFF; border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+.nli-finding .n { font-size: 26px; font-weight: 600; letter-spacing: -0.03em; color: var(--ink); }
+.nli-finding .n em { font-style: normal; color: var(--accent-ink); }
+.nli-finding p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: var(--body); }
+
+/* ---- Notes and the caveat ------------------------------------------------------------- */
+.nli-note { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--body);
+  background: #FFFFFF; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.nli-note::before { content: ""; flex: 0 0 6px; height: 6px; margin-top: 8px; border-radius: 50%;
+  background: var(--accent); }
+
+/* ---- Multiselect chips: soft orange instead of solid ------------------------------------ */
+[data-testid="stMultiSelect"] [data-tag] { background: #FFF7ED !important; color: var(--accent-ink) !important;
+  box-shadow: inset 0 0 0 1px rgba(234, 88, 12, 0.18); }
+[data-testid="stMultiSelect"] [data-tag] * { color: var(--accent-ink) !important; }
+
+/* ---- Tables ------------------------------------------------------------------------- */
+[data-testid="stDataFrame"], [data-testid="stDataEditor"] { border-radius: 12px; overflow: hidden; }
+
+/* ---- Footer --------------------------------------------------------------------------- */
+.nli-footer { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line);
+  display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 28px; font-size: 14px; }
+.nli-footer h4 { font-size: 13px; font-weight: 600; color: var(--ink); margin: 0 0 8px; padding: 0; }
+.nli-footer p, .nli-footer a { color: var(--muted); line-height: 1.7; margin: 0; text-decoration: none; }
+.nli-footer a:hover { color: var(--accent-ink); }
+.nli-footer .legal { grid-column: 1 / -1; font-size: 12px; border-top: 1px solid var(--line); padding-top: 14px; }
+
+/* ---- Phones ---------------------------------------------------------------------------- */
+@media (max-width: 640px) {
+  .st-key-hero { padding: 40px 16px 36px; border-radius: 16px; }
+  .nli-bar .nli-updated { display: none; }
+  .nli-footer { grid-template-columns: 1fr; }
+  /* KPI tiles two per row instead of one long stack */
+  [class*="st-key-kpis"] [data-testid="stHorizontalBlock"] { flex-direction: row !important; flex-wrap: wrap; gap: 10px; }
+  [class*="st-key-kpis"] [data-testid="stColumn"] { flex: 1 1 calc(50% - 5px) !important;
+    width: calc(50% - 5px) !important; min-width: calc(50% - 5px) !important; }
+  [class*="st-key-kpis"] [data-testid="stMetric"] { padding: 12px 14px; }
+}
