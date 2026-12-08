@@ -1,136 +1,136 @@
 basket,state,district,region,basket_cost,rank_cheapest,rm_above_cheapest
-Family weekly,Kedah,Kuala Muda,Peninsular Malaysia,139.85,1,0.00
-Family weekly,Perak,Kinta,Peninsular Malaysia,141.45,2,1.60
-Family weekly,Perak,Kerian,Peninsular Malaysia,141.84,3,1.99
-Family weekly,Pulau Pinang,Seberang Perai Tengah,Peninsular Malaysia,143.65,4,3.80
-Family weekly,Kedah,Kulim,Peninsular Malaysia,144.12,5,4.27
-Family weekly,Pulau Pinang,Seberang Perai Utara,Peninsular Malaysia,145.61,6,5.76
-Family weekly,Johor,Segamat,Peninsular Malaysia,146.01,7,6.16
-Family weekly,Negeri Sembilan,Seremban,Peninsular Malaysia,147.35,8,7.50
-Family weekly,Johor,Kluang,Peninsular Malaysia,147.48,9,7.63
-Family weekly,Johor,Johor Bahru,Peninsular Malaysia,148.89,10,9.04
-Family weekly,Pulau Pinang,Barat Daya,Peninsular Malaysia,149.60,11,9.75
-Family weekly,Terengganu,Kuala Terengganu,Peninsular Malaysia,149.70,12,9.85
-Family weekly,Terengganu,Kuala Nerus,Peninsular Malaysia,150.16,13,10.31
-Family weekly,W.P. Kuala Lumpur,Bandar Tun Razak,Peninsular Malaysia,151.28,14,11.43
-Family weekly,W.P. Kuala Lumpur,Bukit Bintang,Peninsular Malaysia,152.33,15,12.48
-Family weekly,Pahang,Temerloh,Peninsular Malaysia,152.93,16,13.08
-Family weekly,Pulau Pinang,Timur Laut,Peninsular Malaysia,152.94,17,13.09
-Family weekly,Johor,Batu Pahat,Peninsular Malaysia,153.65,18,13.80
-Family weekly,Selangor,Petaling,Peninsular Malaysia,153.96,19,14.11
-Family weekly,W.P. Kuala Lumpur,Wangsa Maju,Peninsular Malaysia,154.48,20,14.63
-Family weekly,W.P. Kuala Lumpur,Setiawangsa,Peninsular Malaysia,155.67,21,15.82
-Family weekly,W.P. Kuala Lumpur,Cheras,Peninsular Malaysia,157.21,22,17.36
-Family weekly,W.P. Putrajaya,Wp Putrajaya,Peninsular Malaysia,159.48,23,19.63
-Family weekly,W.P. Kuala Lumpur,Lembah Pantai,Peninsular Malaysia,162.98,24,23.13
-Family weekly,W.P. Kuala Lumpur,Segambut,Peninsular Malaysia,165.56,25,25.71
-Nasi Lemak,Kedah,Kuala Muda,Peninsular Malaysia,20.90,1,0.00
-Nasi Lemak,Johor,Segamat,Peninsular Malaysia,20.95,2,0.05
-Nasi Lemak,Kedah,Kulim,Peninsular Malaysia,21.02,3,0.12
-Nasi Lemak,Kedah,Kota Setar,Peninsular Malaysia,21.25,4,0.35
-Nasi Lemak,Pulau Pinang,Seberang Perai Utara,Peninsular Malaysia,21.28,5,0.38
-Nasi Lemak,Kedah,Yan,Peninsular Malaysia,21.34,6,0.44
-Nasi Lemak,Perlis,Kangar,Peninsular Malaysia,21.41,7,0.51
-Nasi Lemak,Johor,Kluang,Peninsular Malaysia,21.43,8,0.53
-Nasi Lemak,Johor,Tangkak,Peninsular Malaysia,21.43,9,0.53
-Nasi Lemak,Selangor,Klang,Peninsular Malaysia,21.44,10,0.54
-Nasi Lemak,Johor,Muar,Peninsular Malaysia,21.47,11,0.57
-Nasi Lemak,Johor,Johor Bahru,Peninsular Malaysia,21.55,12,0.65
-Nasi Lemak,Kedah,Kubang Pasu,Peninsular Malaysia,21.57,13,0.67
-Nasi Lemak,Melaka,Melaka Tengah,Peninsular Malaysia,21.59,14,0.69
-Nasi Lemak,Perak,Hulu Perak,Peninsular Malaysia,21.73,15,0.83
-Nasi Lemak,Pulau Pinang,Seberang Perai Tengah,Peninsular Malaysia,21.75,16,0.85
-Nasi Lemak,Selangor,Gombak,Peninsular Malaysia,21.77,17,0.87
-Nasi Lemak,Perak,Kerian,Peninsular Malaysia,21.78,18,0.88
-Nasi Lemak,Perak,Kinta,Peninsular Malaysia,21.78,19,0.88
-Nasi Lemak,Perak,Kuala Kangsar,Peninsular Malaysia,21.78,20,0.88
-Nasi Lemak,Terengganu,Kemaman,Peninsular Malaysia,21.80,21,0.90
-Nasi Lemak,Perak,Manjung,Peninsular Malaysia,21.84,22,0.94
-Nasi Lemak,Perlis,Arau,Peninsular Malaysia,21.91,23,1.01
-Nasi Lemak,Negeri Sembilan,Seremban,Peninsular Malaysia,21.98,24,1.08
-Nasi Lemak,Pulau Pinang,Barat Daya,Peninsular Malaysia,22.15,25,1.25
-Nasi Lemak,Selangor,Hulu Langat,Peninsular Malaysia,22.15,26,1.25
-Nasi Lemak,Terengganu,Kuala Terengganu,Peninsular Malaysia,22.28,27,1.38
-Nasi Lemak,Perak,"Larut, Matang & Selama",Peninsular Malaysia,22.31,28,1.41
-Nasi Lemak,Pulau Pinang,Seberang Perai Selatan,Peninsular Malaysia,22.31,29,1.41
-Nasi Lemak,W.P. Kuala Lumpur,Bandar Tun Razak,Peninsular Malaysia,22.31,30,1.41
-Nasi Lemak,Selangor,Kuala Selangor,Peninsular Malaysia,22.32,31,1.42
-Nasi Lemak,Pahang,Temerloh,Peninsular Malaysia,22.36,32,1.46
-Nasi Lemak,Pahang,Pekan,Peninsular Malaysia,22.40,33,1.50
-Nasi Lemak,Terengganu,Dungun,Peninsular Malaysia,22.47,34,1.57
-Nasi Lemak,Selangor,Petaling Jaya,Peninsular Malaysia,22.52,35,1.62
-Nasi Lemak,Pahang,Bentong,Peninsular Malaysia,22.53,36,1.63
-Nasi Lemak,Selangor,Petaling,Peninsular Malaysia,22.55,37,1.65
-Nasi Lemak,Kelantan,Kota Bharu,Peninsular Malaysia,22.56,38,1.66
-Nasi Lemak,Perak,Hilir Perak,Peninsular Malaysia,22.58,39,1.68
-Nasi Lemak,Melaka,Alor Gajah,Peninsular Malaysia,22.62,40,1.72
-Nasi Lemak,Pahang,Kuantan,Peninsular Malaysia,22.63,41,1.73
-Nasi Lemak,Selangor,Sabak Bernam,Peninsular Malaysia,22.76,42,1.86
-Nasi Lemak,W.P. Kuala Lumpur,Setiawangsa,Peninsular Malaysia,22.76,43,1.86
-Nasi Lemak,Terengganu,Kuala Nerus,Peninsular Malaysia,22.85,44,1.95
-Nasi Lemak,Kelantan,Tumpat,Peninsular Malaysia,22.91,45,2.01
-Nasi Lemak,Johor,Batu Pahat,Peninsular Malaysia,22.98,46,2.08
-Nasi Lemak,W.P. Kuala Lumpur,Bukit Bintang,Peninsular Malaysia,23.21,47,2.31
-Nasi Lemak,Pulau Pinang,Timur Laut,Peninsular Malaysia,23.30,48,2.40
-Nasi Lemak,W.P. Kuala Lumpur,Wangsa Maju,Peninsular Malaysia,23.41,49,2.51
-Nasi Lemak,W.P. Kuala Lumpur,Kepong,Peninsular Malaysia,23.69,50,2.79
-Nasi Lemak,W.P. Putrajaya,Wp Putrajaya,Peninsular Malaysia,23.72,51,2.82
-Nasi Lemak,Kedah,Langkawi,Peninsular Malaysia,23.86,52,2.96
-Nasi Lemak,W.P. Kuala Lumpur,Cheras,Peninsular Malaysia,24.07,53,3.17
-Nasi Lemak,W.P. Kuala Lumpur,Batu,Peninsular Malaysia,24.99,54,4.09
-Nasi Lemak,W.P. Kuala Lumpur,Lembah Pantai,Peninsular Malaysia,25.34,55,4.44
-Nasi Lemak,W.P. Kuala Lumpur,Segambut,Peninsular Malaysia,25.61,56,4.71
-Student weekly,Kedah,Kuala Muda,Peninsular Malaysia,55.99,1,0.00
-Student weekly,Johor,Tangkak,Peninsular Malaysia,56.04,2,0.05
-Student weekly,Perak,Kerian,Peninsular Malaysia,56.19,3,0.20
-Student weekly,Perak,Hulu Perak,Peninsular Malaysia,56.26,4,0.27
-Student weekly,Johor,Muar,Peninsular Malaysia,56.53,5,0.54
-Student weekly,Melaka,Melaka Tengah,Peninsular Malaysia,56.65,6,0.66
-Student weekly,Johor,Segamat,Peninsular Malaysia,56.92,7,0.93
-Student weekly,Pulau Pinang,Seberang Perai Tengah,Peninsular Malaysia,57.06,8,1.07
-Student weekly,Perak,Kuala Kangsar,Peninsular Malaysia,57.08,9,1.09
-Student weekly,Pulau Pinang,Seberang Perai Utara,Peninsular Malaysia,57.35,10,1.36
-Student weekly,Perak,Kinta,Peninsular Malaysia,57.39,11,1.40
-Student weekly,Johor,Johor Bahru,Peninsular Malaysia,57.59,12,1.60
-Student weekly,Kedah,Kulim,Peninsular Malaysia,57.70,13,1.71
-Student weekly,Kedah,Kota Setar,Peninsular Malaysia,57.74,14,1.75
-Student weekly,Perak,Manjung,Peninsular Malaysia,57.78,15,1.79
-Student weekly,Negeri Sembilan,Seremban,Peninsular Malaysia,57.84,16,1.85
-Student weekly,Pulau Pinang,Seberang Perai Selatan,Peninsular Malaysia,57.85,17,1.86
-Student weekly,Johor,Kluang,Peninsular Malaysia,57.90,18,1.91
-Student weekly,Selangor,Petaling Jaya,Peninsular Malaysia,57.99,19,2.00
-Student weekly,W.P. Kuala Lumpur,Kepong,Peninsular Malaysia,58.02,20,2.03
-Student weekly,Perak,Hilir Perak,Peninsular Malaysia,58.16,21,2.17
-Student weekly,Kedah,Kubang Pasu,Peninsular Malaysia,58.24,22,2.25
-Student weekly,Selangor,Kuala Selangor,Peninsular Malaysia,58.36,23,2.37
-Student weekly,Perak,"Larut, Matang & Selama",Peninsular Malaysia,58.38,24,2.39
-Student weekly,Selangor,Hulu Langat,Peninsular Malaysia,58.44,25,2.45
-Student weekly,Selangor,Klang,Peninsular Malaysia,58.50,26,2.51
-Student weekly,Selangor,Gombak,Peninsular Malaysia,58.52,27,2.53
-Student weekly,Selangor,Petaling,Peninsular Malaysia,58.69,28,2.70
-Student weekly,W.P. Kuala Lumpur,Bandar Tun Razak,Peninsular Malaysia,58.73,29,2.74
-Student weekly,W.P. Kuala Lumpur,Setiawangsa,Peninsular Malaysia,58.88,30,2.89
-Student weekly,Pahang,Kuantan,Peninsular Malaysia,59.01,31,3.02
-Student weekly,Melaka,Alor Gajah,Peninsular Malaysia,59.04,32,3.05
-Student weekly,Terengganu,Kuala Terengganu,Peninsular Malaysia,59.30,33,3.31
-Student weekly,Perlis,Kangar,Peninsular Malaysia,59.35,34,3.36
-Student weekly,Kelantan,Kota Bharu,Peninsular Malaysia,59.44,35,3.45
-Student weekly,Kelantan,Tumpat,Peninsular Malaysia,59.48,36,3.49
-Student weekly,W.P. Putrajaya,Wp Putrajaya,Peninsular Malaysia,59.50,37,3.51
-Student weekly,Terengganu,Kemaman,Peninsular Malaysia,59.51,38,3.52
-Student weekly,Selangor,Sabak Bernam,Peninsular Malaysia,59.53,39,3.54
-Student weekly,Johor,Batu Pahat,Peninsular Malaysia,59.55,40,3.56
-Student weekly,W.P. Kuala Lumpur,Wangsa Maju,Peninsular Malaysia,59.58,41,3.59
-Student weekly,Pahang,Temerloh,Peninsular Malaysia,59.60,42,3.61
-Student weekly,Johor,Kota Tinggi,Peninsular Malaysia,59.73,43,3.74
-Student weekly,Pulau Pinang,Barat Daya,Peninsular Malaysia,59.81,44,3.82
-Student weekly,Pahang,Pekan,Peninsular Malaysia,60.15,45,4.16
-Student weekly,Pulau Pinang,Timur Laut,Peninsular Malaysia,60.28,46,4.29
-Student weekly,Terengganu,Dungun,Peninsular Malaysia,60.40,47,4.41
-Student weekly,W.P. Kuala Lumpur,Cheras,Peninsular Malaysia,60.53,48,4.54
-Student weekly,Terengganu,Kuala Nerus,Peninsular Malaysia,60.58,49,4.59
-Student weekly,W.P. Kuala Lumpur,Bukit Bintang,Peninsular Malaysia,61.23,50,5.24
-Student weekly,W.P. Kuala Lumpur,Segambut,Peninsular Malaysia,61.77,51,5.78
-Student weekly,W.P. Kuala Lumpur,Batu,Peninsular Malaysia,61.97,52,5.98
-Student weekly,W.P. Kuala Lumpur,Lembah Pantai,Peninsular Malaysia,63.04,53,7.05
-Student weekly,Kedah,Langkawi,Peninsular Malaysia,63.26,54,7.27
+Family weekly,Kedah,Kuala Muda,Peninsular Malaysia,140.05,1,0.00
+Family weekly,Perak,Kinta,Peninsular Malaysia,140.99,2,0.94
+Family weekly,Perak,Kerian,Peninsular Malaysia,142.15,3,2.10
+Family weekly,Pulau Pinang,Seberang Perai Tengah,Peninsular Malaysia,143.17,4,3.12
+Family weekly,Kedah,Kulim,Peninsular Malaysia,145.00,5,4.95
+Family weekly,Johor,Segamat,Peninsular Malaysia,145.77,6,5.72
+Family weekly,Pulau Pinang,Seberang Perai Utara,Peninsular Malaysia,145.93,7,5.88
+Family weekly,Johor,Kluang,Peninsular Malaysia,147.21,8,7.16
+Family weekly,Negeri Sembilan,Seremban,Peninsular Malaysia,147.52,9,7.47
+Family weekly,Johor,Johor Bahru,Peninsular Malaysia,148.98,10,8.93
+Family weekly,Terengganu,Kuala Nerus,Peninsular Malaysia,149.30,11,9.25
+Family weekly,Terengganu,Kuala Terengganu,Peninsular Malaysia,149.85,12,9.80
+Family weekly,Pulau Pinang,Barat Daya,Peninsular Malaysia,150.33,13,10.28
+Family weekly,W.P. Kuala Lumpur,Bandar Tun Razak,Peninsular Malaysia,151.27,14,11.22
+Family weekly,W.P. Kuala Lumpur,Bukit Bintang,Peninsular Malaysia,151.92,15,11.87
+Family weekly,Pahang,Temerloh,Peninsular Malaysia,152.35,16,12.30
+Family weekly,Pulau Pinang,Timur Laut,Peninsular Malaysia,152.43,17,12.38
+Family weekly,W.P. Kuala Lumpur,Wangsa Maju,Peninsular Malaysia,153.47,18,13.42
+Family weekly,Johor,Batu Pahat,Peninsular Malaysia,153.61,19,13.56
+Family weekly,Selangor,Petaling,Peninsular Malaysia,153.91,20,13.86
+Family weekly,W.P. Kuala Lumpur,Setiawangsa,Peninsular Malaysia,156.03,21,15.98
+Family weekly,W.P. Kuala Lumpur,Cheras,Peninsular Malaysia,157.54,22,17.49
+Family weekly,W.P. Putrajaya,Wp Putrajaya,Peninsular Malaysia,160.90,23,20.85
+Family weekly,W.P. Kuala Lumpur,Lembah Pantai,Peninsular Malaysia,162.51,24,22.46
+Family weekly,W.P. Kuala Lumpur,Segambut,Peninsular Malaysia,164.42,25,24.37
+Nasi Lemak,Kedah,Kuala Muda,Peninsular Malaysia,20.87,1,0.00
+Nasi Lemak,Kedah,Kulim,Peninsular Malaysia,21.01,2,0.14
+Nasi Lemak,Johor,Segamat,Peninsular Malaysia,21.08,3,0.21
+Nasi Lemak,Pulau Pinang,Seberang Perai Utara,Peninsular Malaysia,21.28,4,0.41
+Nasi Lemak,Kedah,Kota Setar,Peninsular Malaysia,21.30,5,0.43
+Nasi Lemak,Johor,Tangkak,Peninsular Malaysia,21.42,6,0.55
+Nasi Lemak,Johor,Muar,Peninsular Malaysia,21.45,7,0.58
+Nasi Lemak,Johor,Kluang,Peninsular Malaysia,21.49,8,0.62
+Nasi Lemak,Selangor,Klang,Peninsular Malaysia,21.53,9,0.66
+Nasi Lemak,Perlis,Kangar,Peninsular Malaysia,21.54,10,0.67
+Nasi Lemak,Kedah,Kubang Pasu,Peninsular Malaysia,21.57,11,0.70
+Nasi Lemak,Kedah,Yan,Peninsular Malaysia,21.58,12,0.71
+Nasi Lemak,Johor,Johor Bahru,Peninsular Malaysia,21.74,13,0.87
+Nasi Lemak,Melaka,Melaka Tengah,Peninsular Malaysia,21.74,14,0.87
+Nasi Lemak,Pulau Pinang,Seberang Perai Tengah,Peninsular Malaysia,21.74,15,0.87
+Nasi Lemak,Perak,Kuala Kangsar,Peninsular Malaysia,21.75,16,0.88
+Nasi Lemak,Perak,Kerian,Peninsular Malaysia,21.78,17,0.91
+Nasi Lemak,Perak,Kinta,Peninsular Malaysia,21.80,18,0.93
+Nasi Lemak,Perak,Hulu Perak,Peninsular Malaysia,21.82,19,0.95
+Nasi Lemak,Selangor,Gombak,Peninsular Malaysia,21.90,20,1.03
+Nasi Lemak,Perlis,Arau,Peninsular Malaysia,21.91,21,1.04
+Nasi Lemak,Negeri Sembilan,Seremban,Peninsular Malaysia,21.92,22,1.05
+Nasi Lemak,Terengganu,Kemaman,Peninsular Malaysia,22.01,23,1.14
+Nasi Lemak,Perak,Manjung,Peninsular Malaysia,22.08,24,1.21
+Nasi Lemak,Pulau Pinang,Barat Daya,Peninsular Malaysia,22.15,25,1.28
+Nasi Lemak,Pulau Pinang,Seberang Perai Selatan,Peninsular Malaysia,22.24,26,1.37
+Nasi Lemak,Terengganu,Kuala Terengganu,Peninsular Malaysia,22.29,27,1.42
+Nasi Lemak,W.P. Kuala Lumpur,Bandar Tun Razak,Peninsular Malaysia,22.29,28,1.42
+Nasi Lemak,Perak,"Larut, Matang & Selama",Peninsular Malaysia,22.31,29,1.44
+Nasi Lemak,Selangor,Kuala Selangor,Peninsular Malaysia,22.35,30,1.48
+Nasi Lemak,Selangor,Hulu Langat,Peninsular Malaysia,22.37,31,1.50
+Nasi Lemak,Pahang,Pekan,Peninsular Malaysia,22.42,32,1.55
+Nasi Lemak,Pahang,Temerloh,Peninsular Malaysia,22.43,33,1.56
+Nasi Lemak,Terengganu,Dungun,Peninsular Malaysia,22.52,34,1.65
+Nasi Lemak,Pahang,Bentong,Peninsular Malaysia,22.53,35,1.66
+Nasi Lemak,Perak,Hilir Perak,Peninsular Malaysia,22.63,36,1.76
+Nasi Lemak,Selangor,Petaling Jaya,Peninsular Malaysia,22.63,37,1.76
+Nasi Lemak,Kelantan,Kota Bharu,Peninsular Malaysia,22.66,38,1.79
+Nasi Lemak,Melaka,Alor Gajah,Peninsular Malaysia,22.67,39,1.80
+Nasi Lemak,Pahang,Kuantan,Peninsular Malaysia,22.68,40,1.81
+Nasi Lemak,Selangor,Petaling,Peninsular Malaysia,22.71,41,1.84
+Nasi Lemak,Selangor,Sabak Bernam,Peninsular Malaysia,22.85,42,1.98
+Nasi Lemak,Kelantan,Tumpat,Peninsular Malaysia,22.88,43,2.01
+Nasi Lemak,Terengganu,Kuala Nerus,Peninsular Malaysia,22.93,44,2.06
+Nasi Lemak,W.P. Kuala Lumpur,Setiawangsa,Peninsular Malaysia,23.04,45,2.17
+Nasi Lemak,Johor,Batu Pahat,Peninsular Malaysia,23.19,46,2.32
+Nasi Lemak,Pulau Pinang,Timur Laut,Peninsular Malaysia,23.24,47,2.37
+Nasi Lemak,W.P. Kuala Lumpur,Bukit Bintang,Peninsular Malaysia,23.31,48,2.44
+Nasi Lemak,W.P. Kuala Lumpur,Wangsa Maju,Peninsular Malaysia,23.44,49,2.57
+Nasi Lemak,W.P. Putrajaya,Wp Putrajaya,Peninsular Malaysia,23.82,50,2.95
+Nasi Lemak,Kedah,Langkawi,Peninsular Malaysia,23.87,51,3.00
+Nasi Lemak,W.P. Kuala Lumpur,Kepong,Peninsular Malaysia,23.92,52,3.05
+Nasi Lemak,W.P. Kuala Lumpur,Cheras,Peninsular Malaysia,24.22,53,3.35
+Nasi Lemak,W.P. Kuala Lumpur,Batu,Peninsular Malaysia,25.10,54,4.23
+Nasi Lemak,W.P. Kuala Lumpur,Lembah Pantai,Peninsular Malaysia,25.39,55,4.52
+Nasi Lemak,W.P. Kuala Lumpur,Segambut,Peninsular Malaysia,25.76,56,4.89
+Student weekly,Johor,Tangkak,Peninsular Malaysia,56.05,1,0.00
+Student weekly,Perak,Hulu Perak,Peninsular Malaysia,56.17,2,0.12
+Student weekly,Kedah,Kuala Muda,Peninsular Malaysia,56.34,3,0.29
+Student weekly,Melaka,Melaka Tengah,Peninsular Malaysia,56.45,4,0.40
+Student weekly,Perak,Kerian,Peninsular Malaysia,56.45,5,0.40
+Student weekly,Johor,Muar,Peninsular Malaysia,56.69,6,0.64
+Student weekly,Pulau Pinang,Seberang Perai Tengah,Peninsular Malaysia,56.93,7,0.88
+Student weekly,Johor,Segamat,Peninsular Malaysia,57.04,8,0.99
+Student weekly,Perak,Kinta,Peninsular Malaysia,57.20,9,1.15
+Student weekly,Perak,Kuala Kangsar,Peninsular Malaysia,57.23,10,1.18
+Student weekly,Johor,Johor Bahru,Peninsular Malaysia,57.33,11,1.28
+Student weekly,Pulau Pinang,Seberang Perai Utara,Peninsular Malaysia,57.35,12,1.30
+Student weekly,Selangor,Petaling Jaya,Peninsular Malaysia,57.59,13,1.54
+Student weekly,Johor,Kluang,Peninsular Malaysia,57.70,14,1.65
+Student weekly,Negeri Sembilan,Seremban,Peninsular Malaysia,57.70,15,1.65
+Student weekly,Kedah,Kota Setar,Peninsular Malaysia,57.88,16,1.83
+Student weekly,W.P. Kuala Lumpur,Kepong,Peninsular Malaysia,57.96,17,1.91
+Student weekly,Selangor,Kuala Selangor,Peninsular Malaysia,58.00,18,1.95
+Student weekly,Selangor,Klang,Peninsular Malaysia,58.04,19,1.99
+Student weekly,Kedah,Kulim,Peninsular Malaysia,58.17,20,2.12
+Student weekly,Kedah,Kubang Pasu,Peninsular Malaysia,58.19,21,2.14
+Student weekly,Perak,"Larut, Matang & Selama",Peninsular Malaysia,58.38,22,2.33
+Student weekly,Pulau Pinang,Seberang Perai Selatan,Peninsular Malaysia,58.39,23,2.34
+Student weekly,Perak,Manjung,Peninsular Malaysia,58.42,24,2.37
+Student weekly,Selangor,Hulu Langat,Peninsular Malaysia,58.51,25,2.46
+Student weekly,Selangor,Gombak,Peninsular Malaysia,58.62,26,2.57
+Student weekly,Perak,Hilir Perak,Peninsular Malaysia,58.65,27,2.60
+Student weekly,Selangor,Petaling,Peninsular Malaysia,58.65,28,2.60
+Student weekly,W.P. Kuala Lumpur,Bandar Tun Razak,Peninsular Malaysia,58.80,29,2.75
+Student weekly,W.P. Kuala Lumpur,Setiawangsa,Peninsular Malaysia,58.84,30,2.79
+Student weekly,Terengganu,Kemaman,Peninsular Malaysia,58.86,31,2.81
+Student weekly,W.P. Kuala Lumpur,Wangsa Maju,Peninsular Malaysia,59.11,32,3.06
+Student weekly,Pahang,Temerloh,Peninsular Malaysia,59.19,33,3.14
+Student weekly,Terengganu,Kuala Terengganu,Peninsular Malaysia,59.20,34,3.15
+Student weekly,Pahang,Kuantan,Peninsular Malaysia,59.23,35,3.18
+Student weekly,Melaka,Alor Gajah,Peninsular Malaysia,59.29,36,3.24
+Student weekly,Kelantan,Kota Bharu,Peninsular Malaysia,59.35,37,3.30
+Student weekly,Kelantan,Tumpat,Peninsular Malaysia,59.41,38,3.36
+Student weekly,Johor,Batu Pahat,Peninsular Malaysia,59.51,39,3.46
+Student weekly,Perlis,Kangar,Peninsular Malaysia,59.61,40,3.56
+Student weekly,Selangor,Sabak Bernam,Peninsular Malaysia,59.69,41,3.64
+Student weekly,Pahang,Pekan,Peninsular Malaysia,59.88,42,3.83
+Student weekly,Johor,Kota Tinggi,Peninsular Malaysia,60.09,43,4.04
+Student weekly,W.P. Putrajaya,Wp Putrajaya,Peninsular Malaysia,60.09,44,4.04
+Student weekly,Terengganu,Kuala Nerus,Peninsular Malaysia,60.10,45,4.05
+Student weekly,Pulau Pinang,Timur Laut,Peninsular Malaysia,60.11,46,4.06
+Student weekly,Terengganu,Dungun,Peninsular Malaysia,60.21,47,4.16
+Student weekly,Pulau Pinang,Barat Daya,Peninsular Malaysia,60.31,48,4.26
+Student weekly,W.P. Kuala Lumpur,Cheras,Peninsular Malaysia,60.66,49,4.61
+Student weekly,W.P. Kuala Lumpur,Bukit Bintang,Peninsular Malaysia,60.94,50,4.89
+Student weekly,W.P. Kuala Lumpur,Segambut,Peninsular Malaysia,61.36,51,5.31
+Student weekly,W.P. Kuala Lumpur,Batu,Peninsular Malaysia,62.36,52,6.31
+Student weekly,W.P. Kuala Lumpur,Lembah Pantai,Peninsular Malaysia,62.53,53,6.48
+Student weekly,Kedah,Langkawi,Peninsular Malaysia,63.51,54,7.46
