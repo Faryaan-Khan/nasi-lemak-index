@@ -1,5 +1,4 @@
 item_code,item,week_start,kind,model,price,low_80,high_80,is_best
-1,"Chicken (standard, 1 kg)",2025-12-08,actual,,8.7,,,
 1,"Chicken (standard, 1 kg)",2025-12-15,actual,,8.39,,,
 1,"Chicken (standard, 1 kg)",2025-12-22,actual,,8.19,,,
 1,"Chicken (standard, 1 kg)",2025-12-29,actual,,8.69,,,
@@ -51,15 +50,15 @@ item_code,item,week_start,kind,model,price,low_80,high_80,is_best
 1,"Chicken (standard, 1 kg)",2026-11-16,actual,,8.49,,,
 1,"Chicken (standard, 1 kg)",2026-11-23,actual,,8.69,,,
 1,"Chicken (standard, 1 kg)",2026-11-30,actual,,8.99,,,
-1,"Chicken (standard, 1 kg)",2026-12-07,forecast,naive,8.99,8.78,9.23,True
-1,"Chicken (standard, 1 kg)",2026-12-14,forecast,naive,8.99,8.56,9.4,True
-1,"Chicken (standard, 1 kg)",2026-12-21,forecast,naive,8.99,8.23,9.53,True
-1,"Chicken (standard, 1 kg)",2026-12-28,forecast,naive,8.99,8.2,9.63,True
-1,"Chicken (standard, 1 kg)",2027-01-04,forecast,naive,8.99,8.02,9.74,True
-1,"Chicken (standard, 1 kg)",2027-01-11,forecast,naive,8.99,7.95,9.74,True
-1,"Chicken (standard, 1 kg)",2027-01-18,forecast,naive,8.99,7.94,9.94,True
-1,"Chicken (standard, 1 kg)",2027-01-25,forecast,naive,8.99,7.94,9.94,True
-1,"Chicken (standard, 1 kg)",2026-12-07,forecast,seasonal_naive,8.7,8.11,10.37,False
+1,"Chicken (standard, 1 kg)",2026-12-07,actual,,9.29,,,
+1,"Chicken (standard, 1 kg)",2026-12-14,forecast,naive,9.29,9.0,9.54,True
+1,"Chicken (standard, 1 kg)",2026-12-21,forecast,naive,9.29,8.76,9.71,True
+1,"Chicken (standard, 1 kg)",2026-12-28,forecast,naive,9.29,8.4,9.85,True
+1,"Chicken (standard, 1 kg)",2027-01-04,forecast,naive,9.29,8.4,9.95,True
+1,"Chicken (standard, 1 kg)",2027-01-11,forecast,naive,9.29,8.29,10.06,True
+1,"Chicken (standard, 1 kg)",2027-01-18,forecast,naive,9.29,8.22,10.06,True
+1,"Chicken (standard, 1 kg)",2027-01-25,forecast,naive,9.29,8.2,10.28,True
+1,"Chicken (standard, 1 kg)",2027-02-01,forecast,naive,9.29,8.2,10.28,True
 1,"Chicken (standard, 1 kg)",2026-12-14,forecast,seasonal_naive,8.39,7.82,10.0,False
 1,"Chicken (standard, 1 kg)",2026-12-21,forecast,seasonal_naive,8.19,7.57,9.77,False
 1,"Chicken (standard, 1 kg)",2026-12-28,forecast,seasonal_naive,8.69,8.01,10.36,False
@@ -67,23 +66,23 @@ item_code,item,week_start,kind,model,price,low_80,high_80,is_best
 1,"Chicken (standard, 1 kg)",2027-01-11,forecast,seasonal_naive,8.9,8.12,10.61,False
 1,"Chicken (standard, 1 kg)",2027-01-18,forecast,seasonal_naive,8.99,8.2,10.72,False
 1,"Chicken (standard, 1 kg)",2027-01-25,forecast,seasonal_naive,9.09,8.29,10.84,False
-1,"Chicken (standard, 1 kg)",2026-12-07,forecast,ets,8.99,8.78,9.23,False
-1,"Chicken (standard, 1 kg)",2026-12-14,forecast,ets,8.99,8.56,9.4,False
-1,"Chicken (standard, 1 kg)",2026-12-21,forecast,ets,8.99,8.23,9.53,False
-1,"Chicken (standard, 1 kg)",2026-12-28,forecast,ets,8.99,8.2,9.63,False
-1,"Chicken (standard, 1 kg)",2027-01-04,forecast,ets,8.99,8.02,9.74,False
-1,"Chicken (standard, 1 kg)",2027-01-11,forecast,ets,8.99,7.95,9.74,False
-1,"Chicken (standard, 1 kg)",2027-01-18,forecast,ets,8.99,7.94,9.94,False
-1,"Chicken (standard, 1 kg)",2027-01-25,forecast,ets,8.99,7.94,9.94,False
-1,"Chicken (standard, 1 kg)",2026-12-07,forecast,holt_winters,8.99,8.63,9.37,False
-1,"Chicken (standard, 1 kg)",2026-12-14,forecast,holt_winters,8.93,8.32,9.6,False
-1,"Chicken (standard, 1 kg)",2026-12-21,forecast,holt_winters,8.98,8.05,9.74,False
-1,"Chicken (standard, 1 kg)",2026-12-28,forecast,holt_winters,9.06,8.09,9.92,False
-1,"Chicken (standard, 1 kg)",2027-01-04,forecast,holt_winters,9.09,8.06,10.04,False
-1,"Chicken (standard, 1 kg)",2027-01-11,forecast,holt_winters,9.11,7.89,10.14,False
-1,"Chicken (standard, 1 kg)",2027-01-18,forecast,holt_winters,9.05,7.77,10.21,False
-1,"Chicken (standard, 1 kg)",2027-01-25,forecast,holt_winters,9.09,7.89,10.44,False
-1110,"Eggs, grade B (30)",2025-12-08,actual,,12.9,,,
+1,"Chicken (standard, 1 kg)",2027-02-01,forecast,seasonal_naive,9.2,8.39,10.97,False
+1,"Chicken (standard, 1 kg)",2026-12-14,forecast,ets,9.29,9.0,9.54,False
+1,"Chicken (standard, 1 kg)",2026-12-21,forecast,ets,9.29,8.76,9.71,False
+1,"Chicken (standard, 1 kg)",2026-12-28,forecast,ets,9.29,8.4,9.85,False
+1,"Chicken (standard, 1 kg)",2027-01-04,forecast,ets,9.29,8.4,9.95,False
+1,"Chicken (standard, 1 kg)",2027-01-11,forecast,ets,9.29,8.29,10.06,False
+1,"Chicken (standard, 1 kg)",2027-01-18,forecast,ets,9.29,8.22,10.07,False
+1,"Chicken (standard, 1 kg)",2027-01-25,forecast,ets,9.29,8.2,10.28,False
+1,"Chicken (standard, 1 kg)",2027-02-01,forecast,ets,9.29,8.2,10.28,False
+1,"Chicken (standard, 1 kg)",2026-12-14,forecast,holt_winters,9.23,8.84,9.62,False
+1,"Chicken (standard, 1 kg)",2026-12-21,forecast,holt_winters,9.28,8.58,9.97,False
+1,"Chicken (standard, 1 kg)",2026-12-28,forecast,holt_winters,9.36,8.31,10.09,False
+1,"Chicken (standard, 1 kg)",2027-01-04,forecast,holt_winters,9.38,8.37,10.25,False
+1,"Chicken (standard, 1 kg)",2027-01-11,forecast,holt_winters,9.4,8.34,10.38,False
+1,"Chicken (standard, 1 kg)",2027-01-18,forecast,holt_winters,9.34,8.09,10.4,False
+1,"Chicken (standard, 1 kg)",2027-01-25,forecast,holt_winters,9.38,8.05,10.58,False
+1,"Chicken (standard, 1 kg)",2027-02-01,forecast,holt_winters,9.5,8.24,10.92,False
 1110,"Eggs, grade B (30)",2025-12-15,actual,,13.5,,,
 1110,"Eggs, grade B (30)",2025-12-22,actual,,13.8,,,
 1110,"Eggs, grade B (30)",2025-12-29,actual,,13.6,,,
@@ -135,15 +134,15 @@ item_code,item,week_start,kind,model,price,low_80,high_80,is_best
 1110,"Eggs, grade B (30)",2026-11-16,actual,,13.09,,,
 1110,"Eggs, grade B (30)",2026-11-23,actual,,12.69,,,
 1110,"Eggs, grade B (30)",2026-11-30,actual,,12.3,,,
-1110,"Eggs, grade B (30)",2026-12-07,forecast,naive,12.3,11.81,12.91,False
-1110,"Eggs, grade B (30)",2026-12-14,forecast,naive,12.3,11.38,13.45,False
-1110,"Eggs, grade B (30)",2026-12-21,forecast,naive,12.3,11.06,14.08,False
-1110,"Eggs, grade B (30)",2026-12-28,forecast,naive,12.3,10.72,14.15,False
-1110,"Eggs, grade B (30)",2027-01-04,forecast,naive,12.3,10.8,14.31,False
-1110,"Eggs, grade B (30)",2027-01-11,forecast,naive,12.3,10.57,14.51,False
-1110,"Eggs, grade B (30)",2027-01-18,forecast,naive,12.3,10.42,14.72,False
-1110,"Eggs, grade B (30)",2027-01-25,forecast,naive,12.3,10.27,14.76,False
-1110,"Eggs, grade B (30)",2026-12-07,forecast,seasonal_naive,12.9,12.37,14.51,True
+1110,"Eggs, grade B (30)",2026-12-07,actual,,11.99,,,
+1110,"Eggs, grade B (30)",2026-12-14,forecast,naive,11.99,11.51,12.59,False
+1110,"Eggs, grade B (30)",2026-12-21,forecast,naive,11.99,11.1,13.11,False
+1110,"Eggs, grade B (30)",2026-12-28,forecast,naive,11.99,11.05,13.72,False
+1110,"Eggs, grade B (30)",2027-01-04,forecast,naive,11.99,10.75,13.79,False
+1110,"Eggs, grade B (30)",2027-01-11,forecast,naive,11.99,10.53,13.95,False
+1110,"Eggs, grade B (30)",2027-01-18,forecast,naive,11.99,10.3,14.14,False
+1110,"Eggs, grade B (30)",2027-01-25,forecast,naive,11.99,10.16,14.34,False
+1110,"Eggs, grade B (30)",2027-02-01,forecast,naive,11.99,9.98,14.39,False
 1110,"Eggs, grade B (30)",2026-12-14,forecast,seasonal_naive,13.5,12.95,15.19,True
 1110,"Eggs, grade B (30)",2026-12-21,forecast,seasonal_naive,13.8,13.24,15.63,True
 1110,"Eggs, grade B (30)",2026-12-28,forecast,seasonal_naive,13.6,13.04,15.42,True
@@ -151,22 +150,23 @@ item_code,item,week_start,kind,model,price,low_80,high_80,is_best
 1110,"Eggs, grade B (30)",2027-01-11,forecast,seasonal_naive,13.5,12.96,15.51,True
 1110,"Eggs, grade B (30)",2027-01-18,forecast,seasonal_naive,12.99,12.54,14.98,True
 1110,"Eggs, grade B (30)",2027-01-25,forecast,seasonal_naive,12.7,12.27,14.65,True
-1110,"Eggs, grade B (30)",2026-12-07,forecast,ets,12.0,11.55,12.48,False
-1110,"Eggs, grade B (30)",2026-12-14,forecast,ets,11.75,11.06,12.99,False
-1110,"Eggs, grade B (30)",2026-12-21,forecast,ets,11.56,10.34,13.19,False
-1110,"Eggs, grade B (30)",2026-12-28,forecast,ets,11.4,9.86,13.17,False
-1110,"Eggs, grade B (30)",2027-01-04,forecast,ets,11.28,9.48,14.2,False
-1110,"Eggs, grade B (30)",2027-01-11,forecast,ets,11.18,9.29,14.02,False
-1110,"Eggs, grade B (30)",2027-01-18,forecast,ets,11.1,9.34,14.04,False
-1110,"Eggs, grade B (30)",2027-01-25,forecast,ets,11.04,9.09,14.24,False
-1110,"Eggs, grade B (30)",2026-12-07,forecast,holt_winters,12.24,11.79,12.74,False
-1110,"Eggs, grade B (30)",2026-12-14,forecast,holt_winters,12.09,11.39,13.07,False
-1110,"Eggs, grade B (30)",2026-12-21,forecast,holt_winters,11.92,10.75,13.37,False
-1110,"Eggs, grade B (30)",2026-12-28,forecast,holt_winters,11.68,10.4,13.29,False
-1110,"Eggs, grade B (30)",2027-01-04,forecast,holt_winters,11.5,9.83,13.78,False
-1110,"Eggs, grade B (30)",2027-01-11,forecast,holt_winters,11.38,9.66,13.93,False
-1110,"Eggs, grade B (30)",2027-01-18,forecast,holt_winters,11.18,9.51,13.87,False
-1110,"Eggs, grade B (30)",2027-01-25,forecast,holt_winters,11.04,9.29,13.85,False
+1110,"Eggs, grade B (30)",2027-02-01,forecast,seasonal_naive,12.5,12.0,14.42,True
+1110,"Eggs, grade B (30)",2026-12-14,forecast,ets,11.74,11.31,12.22,False
+1110,"Eggs, grade B (30)",2026-12-21,forecast,ets,11.54,10.88,12.76,False
+1110,"Eggs, grade B (30)",2026-12-28,forecast,ets,11.39,10.25,12.99,False
+1110,"Eggs, grade B (30)",2027-01-04,forecast,ets,11.26,10.01,13.0,False
+1110,"Eggs, grade B (30)",2027-01-11,forecast,ets,11.16,9.5,14.05,False
+1110,"Eggs, grade B (30)",2027-01-18,forecast,ets,11.08,9.34,13.89,False
+1110,"Eggs, grade B (30)",2027-01-25,forecast,ets,11.01,9.23,13.93,False
+1110,"Eggs, grade B (30)",2027-02-01,forecast,ets,10.96,8.87,14.14,False
+1110,"Eggs, grade B (30)",2026-12-14,forecast,holt_winters,11.68,11.25,12.16,False
+1110,"Eggs, grade B (30)",2026-12-21,forecast,holt_winters,11.39,10.74,12.32,False
+1110,"Eggs, grade B (30)",2026-12-28,forecast,holt_winters,11.05,10.01,12.39,False
+1110,"Eggs, grade B (30)",2027-01-04,forecast,holt_winters,10.8,9.68,12.29,False
+1110,"Eggs, grade B (30)",2027-01-11,forecast,holt_winters,10.62,9.14,12.72,False
+1110,"Eggs, grade B (30)",2027-01-18,forecast,holt_winters,10.37,9.0,12.7,False
+1110,"Eggs, grade B (30)",2027-01-25,forecast,holt_winters,10.2,8.7,12.65,False
+1110,"Eggs, grade B (30)",2027-02-01,forecast,holt_winters,10.07,8.34,12.63,False
 904,"Rice, Cap Rambutan 5% (10 kg)",2025-12-08,actual,,36.0,,,
 904,"Rice, Cap Rambutan 5% (10 kg)",2025-12-15,actual,,36.5,,,
 904,"Rice, Cap Rambutan 5% (10 kg)",2025-12-22,actual,,35.99,,,
@@ -251,7 +251,6 @@ item_code,item,week_start,kind,model,price,low_80,high_80,is_best
 904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-11,forecast,holt_winters,35.33,34.37,36.29,False
 904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-18,forecast,holt_winters,35.26,34.22,36.26,False
 904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-25,forecast,holt_winters,35.06,33.7,36.2,False
-1440,"Big onion, India (1 kg)",2025-12-08,actual,,3.2,,,
 1440,"Big onion, India (1 kg)",2025-12-15,actual,,3.29,,,
 1440,"Big onion, India (1 kg)",2025-12-22,actual,,3.49,,,
 1440,"Big onion, India (1 kg)",2025-12-29,actual,,3.49,,,
@@ -303,15 +302,15 @@ item_code,item,week_start,kind,model,price,low_80,high_80,is_best
 1440,"Big onion, India (1 kg)",2026-11-16,actual,,4.2,,,
 1440,"Big onion, India (1 kg)",2026-11-23,actual,,4.49,,,
 1440,"Big onion, India (1 kg)",2026-11-30,actual,,4.5,,,
-1440,"Big onion, India (1 kg)",2026-12-07,forecast,naive,4.5,4.49,4.61,True
-1440,"Big onion, India (1 kg)",2026-12-14,forecast,naive,4.5,4.49,4.8,True
-1440,"Big onion, India (1 kg)",2026-12-21,forecast,naive,4.5,4.43,4.91,True
-1440,"Big onion, India (1 kg)",2026-12-28,forecast,naive,4.5,4.24,5.11,True
-1440,"Big onion, India (1 kg)",2027-01-04,forecast,naive,4.5,4.22,5.23,True
-1440,"Big onion, India (1 kg)",2027-01-11,forecast,naive,4.5,4.13,5.25,True
+1440,"Big onion, India (1 kg)",2026-12-07,actual,,4.5,,,
+1440,"Big onion, India (1 kg)",2026-12-14,forecast,naive,4.5,4.49,4.61,True
+1440,"Big onion, India (1 kg)",2026-12-21,forecast,naive,4.5,4.49,4.8,True
+1440,"Big onion, India (1 kg)",2026-12-28,forecast,naive,4.5,4.43,4.91,True
+1440,"Big onion, India (1 kg)",2027-01-04,forecast,naive,4.5,4.24,5.11,True
+1440,"Big onion, India (1 kg)",2027-01-11,forecast,naive,4.5,4.22,5.23,True
 1440,"Big onion, India (1 kg)",2027-01-18,forecast,naive,4.5,4.13,5.25,True
-1440,"Big onion, India (1 kg)",2027-01-25,forecast,naive,4.5,3.96,5.78,True
-1440,"Big onion, India (1 kg)",2026-12-07,forecast,seasonal_naive,3.2,1.8,4.12,False
+1440,"Big onion, India (1 kg)",2027-01-25,forecast,naive,4.5,4.13,5.25,True
+1440,"Big onion, India (1 kg)",2027-02-01,forecast,naive,4.5,3.96,5.78,True
 1440,"Big onion, India (1 kg)",2026-12-14,forecast,seasonal_naive,3.29,1.97,4.38,False
 1440,"Big onion, India (1 kg)",2026-12-21,forecast,seasonal_naive,3.49,2.09,4.65,False
 1440,"Big onion, India (1 kg)",2026-12-28,forecast,seasonal_naive,3.49,2.1,4.66,False
@@ -319,23 +318,23 @@ item_code,item,week_start,kind,model,price,low_80,high_80,is_best
 1440,"Big onion, India (1 kg)",2027-01-11,forecast,seasonal_naive,3.5,2.27,4.67,False
 1440,"Big onion, India (1 kg)",2027-01-18,forecast,seasonal_naive,3.49,2.28,4.67,False
 1440,"Big onion, India (1 kg)",2027-01-25,forecast,seasonal_naive,3.5,2.29,4.68,False
-1440,"Big onion, India (1 kg)",2026-12-07,forecast,ets,4.52,4.5,4.62,False
-1440,"Big onion, India (1 kg)",2026-12-14,forecast,ets,4.55,4.49,4.85,False
-1440,"Big onion, India (1 kg)",2026-12-21,forecast,ets,4.56,4.48,4.95,False
-1440,"Big onion, India (1 kg)",2026-12-28,forecast,ets,4.58,4.34,5.11,False
-1440,"Big onion, India (1 kg)",2027-01-04,forecast,ets,4.6,4.34,5.33,False
-1440,"Big onion, India (1 kg)",2027-01-11,forecast,ets,4.61,4.17,5.38,False
-1440,"Big onion, India (1 kg)",2027-01-18,forecast,ets,4.62,4.16,5.41,False
-1440,"Big onion, India (1 kg)",2027-01-25,forecast,ets,4.63,4.0,5.95,False
-1440,"Big onion, India (1 kg)",2026-12-07,forecast,holt_winters,4.63,4.5,4.89,False
-1440,"Big onion, India (1 kg)",2026-12-14,forecast,holt_winters,4.64,4.38,5.16,False
-1440,"Big onion, India (1 kg)",2026-12-21,forecast,holt_winters,4.47,4.18,5.17,False
-1440,"Big onion, India (1 kg)",2026-12-28,forecast,holt_winters,4.97,4.66,5.91,False
-1440,"Big onion, India (1 kg)",2027-01-04,forecast,holt_winters,4.97,4.66,5.91,False
-1440,"Big onion, India (1 kg)",2027-01-11,forecast,holt_winters,4.97,4.56,5.98,False
-1440,"Big onion, India (1 kg)",2027-01-18,forecast,holt_winters,4.96,4.54,6.07,False
-1440,"Big onion, India (1 kg)",2027-01-25,forecast,holt_winters,4.96,4.49,6.2,False
-94,Red chilli (1 kg),2025-12-08,actual,,18.0,,,
+1440,"Big onion, India (1 kg)",2027-02-01,forecast,seasonal_naive,3.2,2.13,4.28,False
+1440,"Big onion, India (1 kg)",2026-12-14,forecast,ets,4.52,4.49,4.61,False
+1440,"Big onion, India (1 kg)",2026-12-21,forecast,ets,4.54,4.49,4.84,False
+1440,"Big onion, India (1 kg)",2026-12-28,forecast,ets,4.55,4.47,4.94,False
+1440,"Big onion, India (1 kg)",2027-01-04,forecast,ets,4.57,4.33,5.09,False
+1440,"Big onion, India (1 kg)",2027-01-11,forecast,ets,4.58,4.32,5.31,False
+1440,"Big onion, India (1 kg)",2027-01-18,forecast,ets,4.59,4.16,5.36,False
+1440,"Big onion, India (1 kg)",2027-01-25,forecast,ets,4.6,4.14,5.38,False
+1440,"Big onion, India (1 kg)",2027-02-01,forecast,ets,4.61,3.99,5.92,False
+1440,"Big onion, India (1 kg)",2026-12-14,forecast,holt_winters,4.5,4.37,4.76,False
+1440,"Big onion, India (1 kg)",2026-12-21,forecast,holt_winters,4.33,4.09,4.82,False
+1440,"Big onion, India (1 kg)",2026-12-28,forecast,holt_winters,4.83,4.51,5.58,False
+1440,"Big onion, India (1 kg)",2027-01-04,forecast,holt_winters,4.83,4.52,5.74,False
+1440,"Big onion, India (1 kg)",2027-01-11,forecast,holt_winters,4.82,4.51,5.73,False
+1440,"Big onion, India (1 kg)",2027-01-18,forecast,holt_winters,4.81,4.42,5.8,False
+1440,"Big onion, India (1 kg)",2027-01-25,forecast,holt_winters,4.81,4.4,5.88,False
+1440,"Big onion, India (1 kg)",2027-02-01,forecast,holt_winters,4.68,4.3,5.86,False
 94,Red chilli (1 kg),2025-12-15,actual,,19.9,,,
 94,Red chilli (1 kg),2025-12-22,actual,,15.0,,,
 94,Red chilli (1 kg),2025-12-29,actual,,18.0,,,
@@ -387,15 +386,15 @@ item_code,item,week_start,kind,model,price,low_80,high_80,is_best
 94,Red chilli (1 kg),2026-11-16,actual,,12.99,,,
 94,Red chilli (1 kg),2026-11-23,actual,,12.99,,,
 94,Red chilli (1 kg),2026-11-30,actual,,12.99,,,
-94,Red chilli (1 kg),2026-12-07,forecast,naive,12.99,11.83,14.42,False
-94,Red chilli (1 kg),2026-12-14,forecast,naive,12.99,11.25,15.89,False
-94,Red chilli (1 kg),2026-12-21,forecast,naive,12.99,11.03,16.77,False
-94,Red chilli (1 kg),2026-12-28,forecast,naive,12.99,9.99,16.78,False
-94,Red chilli (1 kg),2027-01-04,forecast,naive,12.99,9.94,16.87,False
-94,Red chilli (1 kg),2027-01-11,forecast,naive,12.99,9.76,17.88,False
-94,Red chilli (1 kg),2027-01-18,forecast,naive,12.99,8.67,17.96,False
-94,Red chilli (1 kg),2027-01-25,forecast,naive,12.99,8.44,18.44,False
-94,Red chilli (1 kg),2026-12-07,forecast,seasonal_naive,18.0,15.27,22.67,True
+94,Red chilli (1 kg),2026-12-07,actual,,12.99,,,
+94,Red chilli (1 kg),2026-12-14,forecast,naive,12.99,11.83,14.42,False
+94,Red chilli (1 kg),2026-12-21,forecast,naive,12.99,11.25,15.89,False
+94,Red chilli (1 kg),2026-12-28,forecast,naive,12.99,11.03,16.77,False
+94,Red chilli (1 kg),2027-01-04,forecast,naive,12.99,9.99,16.78,False
+94,Red chilli (1 kg),2027-01-11,forecast,naive,12.99,9.94,16.87,False
+94,Red chilli (1 kg),2027-01-18,forecast,naive,12.99,9.76,17.88,False
+94,Red chilli (1 kg),2027-01-25,forecast,naive,12.99,8.67,17.96,False
+94,Red chilli (1 kg),2027-02-01,forecast,naive,12.99,8.44,18.44,False
 94,Red chilli (1 kg),2026-12-14,forecast,seasonal_naive,19.9,16.88,25.06,True
 94,Red chilli (1 kg),2026-12-21,forecast,seasonal_naive,15.0,12.72,18.89,True
 94,Red chilli (1 kg),2026-12-28,forecast,seasonal_naive,18.0,15.27,22.67,True
@@ -403,19 +402,20 @@ item_code,item,week_start,kind,model,price,low_80,high_80,is_best
 94,Red chilli (1 kg),2027-01-11,forecast,seasonal_naive,19.99,16.96,25.18,True
 94,Red chilli (1 kg),2027-01-18,forecast,seasonal_naive,20.0,16.97,25.19,True
 94,Red chilli (1 kg),2027-01-25,forecast,seasonal_naive,20.0,16.69,25.19,True
-94,Red chilli (1 kg),2026-12-07,forecast,ets,12.98,11.82,14.41,False
-94,Red chilli (1 kg),2026-12-14,forecast,ets,12.98,11.14,15.87,False
-94,Red chilli (1 kg),2026-12-21,forecast,ets,12.98,11.0,16.79,False
-94,Red chilli (1 kg),2026-12-28,forecast,ets,12.97,9.98,16.76,False
-94,Red chilli (1 kg),2027-01-04,forecast,ets,12.97,9.93,16.93,False
-94,Red chilli (1 kg),2027-01-11,forecast,ets,12.97,9.75,17.86,False
-94,Red chilli (1 kg),2027-01-18,forecast,ets,12.97,8.66,18.03,False
-94,Red chilli (1 kg),2027-01-25,forecast,ets,12.97,8.42,18.42,False
-94,Red chilli (1 kg),2026-12-07,forecast,holt_winters,13.91,12.42,15.18,False
-94,Red chilli (1 kg),2026-12-14,forecast,holt_winters,14.22,12.46,16.37,False
-94,Red chilli (1 kg),2026-12-21,forecast,holt_winters,12.79,10.78,14.97,False
-94,Red chilli (1 kg),2026-12-28,forecast,holt_winters,13.87,11.36,16.01,False
-94,Red chilli (1 kg),2027-01-04,forecast,holt_winters,14.09,11.57,17.0,False
-94,Red chilli (1 kg),2027-01-11,forecast,holt_winters,13.76,10.64,17.22,False
-94,Red chilli (1 kg),2027-01-18,forecast,holt_winters,13.61,10.0,16.65,False
-94,Red chilli (1 kg),2027-01-25,forecast,holt_winters,13.87,9.31,17.3,False
+94,Red chilli (1 kg),2027-02-01,forecast,seasonal_naive,18.99,15.82,23.92,True
+94,Red chilli (1 kg),2026-12-14,forecast,ets,12.99,11.82,14.41,False
+94,Red chilli (1 kg),2026-12-21,forecast,ets,12.98,11.14,15.87,False
+94,Red chilli (1 kg),2026-12-28,forecast,ets,12.98,11.0,16.8,False
+94,Red chilli (1 kg),2027-01-04,forecast,ets,12.98,9.98,16.77,False
+94,Red chilli (1 kg),2027-01-11,forecast,ets,12.98,9.93,16.94,False
+94,Red chilli (1 kg),2027-01-18,forecast,ets,12.97,9.75,17.87,False
+94,Red chilli (1 kg),2027-01-25,forecast,ets,12.97,8.66,18.03,False
+94,Red chilli (1 kg),2027-02-01,forecast,ets,12.97,8.43,18.42,False
+94,Red chilli (1 kg),2026-12-14,forecast,holt_winters,13.3,11.88,14.51,False
+94,Red chilli (1 kg),2026-12-21,forecast,holt_winters,11.88,10.41,13.68,False
+94,Red chilli (1 kg),2026-12-28,forecast,holt_winters,12.96,10.92,15.17,False
+94,Red chilli (1 kg),2027-01-04,forecast,holt_winters,13.18,10.8,15.22,False
+94,Red chilli (1 kg),2027-01-11,forecast,holt_winters,12.86,10.56,15.52,False
+94,Red chilli (1 kg),2027-01-18,forecast,holt_winters,12.72,9.83,15.92,False
+94,Red chilli (1 kg),2027-01-25,forecast,holt_winters,12.98,9.53,15.88,False
+94,Red chilli (1 kg),2027-02-01,forecast,holt_winters,12.75,8.56,15.9,False
