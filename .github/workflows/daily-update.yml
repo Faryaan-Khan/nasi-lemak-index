@@ -1,4 +1,4 @@
-# Daily data refresh, running on GitHub's servers (your laptop can be off).
+# Data refresh, four times a day on GitHub's servers (your laptop can be off).
 #
 # What it does, in order:
 #   1. Restores yesterday's downloaded files from GitHub's cache (so only new data is fetched)
@@ -22,7 +22,12 @@ name: Daily data update
 
 on:
   schedule:
-    - cron: "0 14 * * *" # 14:00 UTC = 10 pm Malaysia time; data.gov.my updates around 12:00 UTC
+    # Four times a day (Malaysia time: 9 pm, 3 am, 9 am, 3 pm). data.gov.my adds yesterday's prices
+    # around 12:00 UTC, but GitHub often starts scheduled jobs hours late and sometimes skips one,
+    # so a single nightly run left the app up to a day behind. Runs with nothing new are cheap:
+    # only changed files are downloaded and nothing is committed. Odd minutes avoid GitHub's
+    # busiest moment (the top of the hour), when delays are worst.
+    - cron: "17 1,7,13,19 * * *"
   workflow_dispatch: # adds a manual "Run workflow" button
 
 permissions: {} # nothing by default; the job below asks only for what it needs

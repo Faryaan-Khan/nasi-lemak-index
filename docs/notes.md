@@ -420,3 +420,21 @@ of pure black, which lowers the contrast glare without hurting readability.
 Colours carry meaning consistently: **green = cheaper, sambal red = dearer or rising** (maps,
 rankings, East vs West, festive rises). Long item names are shortened on chart axes (the full
 name is in the hover box), so the bars get most of the width.
+
+### Phone version and fresher data
+
+- *Why the date lagged.* The refresh was scheduled once a day at 10 pm, but GitHub starts
+  scheduled jobs late when its servers are busy: in practice the job ran 7 to 15 hours late and
+  once skipped a day. It now runs four times a day (Malaysia time 9 pm, 3 am, 9 am, 3 pm). A run
+  with no new data downloads nothing and commits nothing, so the extra runs cost almost nothing.
+  PriceCatcher itself publishes each day's prices the next day, so "prices up to yesterday" is
+  as fresh as it gets.
+- *Tabs that "didn't work" on a phone.* They did switch pages, but the browser kept your scroll
+  position, so from halfway down one page you landed halfway down the next and it looked like
+  nothing happened. A small script now scrolls back to the top whenever you switch pages.
+- *Phone layout.* The app reads the browser's User-Agent header to tell a phone from a desktop
+  (phone browsers include "Mobi"). Only on phones: charts can't be dragged or zoomed (so swiping
+  scrolls the page, and tapping still shows the numbers), shorter item names and legends, fewer
+  bars per ranking, a horizontal map scale, festival names left off the trend chart, two stat
+  tiles per row, full-width buttons, and a basket table without the note column. The desktop
+  layout is unchanged.

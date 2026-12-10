@@ -190,4 +190,15 @@ p, li { color: var(--body); }
   [class*="st-key-kpis"] [data-testid="stColumn"] { flex: 1 1 calc(50% - 5px) !important;
     width: calc(50% - 5px) !important; min-width: calc(50% - 5px) !important; }
   [class*="st-key-kpis"] [data-testid="stMetric"] { padding: 12px 14px; }
+  /* more room for charts: slimmer page edges and card padding */
+  .block-container { padding-left: 0.75rem; padding-right: 0.75rem; }
+  [class*="st-key-card"] { padding: 14px 12px 10px; border-radius: 12px; }
+  .nli-bar { padding-right: 96px; }
+  /* the pill navigation sticks flush to the top of the screen and scrolls sideways */
+  .st-key-page [role="tablist"] { top: 0; width: 100%; }
+  .st-key-page [data-testid="stTab"] { height: 38px; padding: 0 14px; }
+  .nli-section h2 { font-size: 1.6rem; }
+  /* buttons full width, easy to hit with a thumb */
+  .st-key-hero_ctas { flex-direction: column; align-items: stretch; }
+  .st-key-hero_ctas > div, .st-key-hero_ctas .stButton, .st-key-hero_ctas .stButton > button { width: 100%; }
 }

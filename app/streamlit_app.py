@@ -31,6 +31,31 @@ st.set_page_config(page_title="Nasi Lemak Index", page_icon="🍛", layout="wide
 # the colours and font are in .streamlit/config.toml.
 st.html(Path(__file__).parent / "style.css")
 
+# Phones get a few layout changes (shorter labels, fewer bars, charts that don't hijack scrolling).
+# The browser says what it is in the User-Agent header; phone browsers include "Mobi" (iPhone and
+# Android phones do, tablets and desktops don't). Desktop rendering is unchanged.
+IS_PHONE = bool(re.search(r"Mobi|iPhone", st.context.headers.get("User-Agent", "") or ""))
+
+# Switching pages from a tab or a button keeps your scroll position, so from halfway down a page
+# you'd land halfway down the next one and it looks like nothing happened. This small script
+# scrolls back to the top whenever the page changes. (st.html runs it in the page itself.)
+st.html("""<script>
+if (!window.nliScrollFix) {
+  window.nliScrollFix = true;
+  document.addEventListener("click", function (e) {
+    if (e.target.closest('[data-testid="stTab"], .st-key-hero_ctas button')) {
+      var toTop = function () {
+        var main = document.querySelector('[data-testid="stMain"]');
+        if (main) main.scrollTop = 0;
+        window.scrollTo(0, 0);
+      };
+      // again a few times while the new page is drawn, as drawing can move the scroll position
+      toTop(); [150, 500, 1200].forEach(function (ms) { setTimeout(toTop, ms); });
+    }
+  }, true);
+}
+</script>""", unsafe_allow_javascript=True)
+
 # One "nasi lemak" colour scheme for every chart, muted so it's easy on the eyes:
 # banana leaf green (main accent), sambal red, egg yolk, kacang (peanut) brown, timun (cucumber)
 # green, and a dark leaf-charcoal ink. Green always means cheaper, sambal always means dearer.
@@ -48,6 +73,9 @@ CHEAP, DEAR = LEAF, SAMBAL
 MAP_SCALE = [[0, "#F3EEDC"], [0.5, "#E8C27A"], [1, "#C4553D"]]  # cheap (rice) to dear (sambal)
 FESTIVAL_SHORT = {"Hari Raya Aidilfitri": "Raya", "Chinese New Year": "CNY", "Deepavali": "Deepavali"}
 PLOTLY_CONFIG = {"displayModeBar": False}  # no toolbar: cleaner, and kinder on phones
+if IS_PHONE:
+    # A finger dragging across a chart should scroll the page, not zoom the chart.
+    PLOTLY_CONFIG = {**PLOTLY_CONFIG, "scrollZoom": False, "doubleClick": False}
 
 # A Plotly template that matches the page: Geist font, hairline grid, no chart background.
 pio.templates["nli"] = go.layout.Template(pio.templates["plotly_white"])
@@ -60,7 +88,15 @@ pio.templates["nli"].layout.update(
     hoverlabel=dict(bgcolor="#FFFDF8", bordercolor="#E3DCCD", font=dict(color="#22302A")),
     legend=dict(bgcolor="rgba(0,0,0,0)"),
 )
-CHART = dict(template="nli", margin=dict(l=10, r=10, t=40, b=10))
+# The phone version: same look, slightly smaller text, and charts that can't be zoomed or dragged
+# (tapping a bar or point still shows its numbers).
+pio.templates["nli_phone"] = go.layout.Template(pio.templates["nli"])
+pio.templates["nli_phone"].layout.update(
+    font=dict(size=12), dragmode=False,
+    xaxis=dict(fixedrange=True, automargin=True), yaxis=dict(fixedrange=True, automargin=True),
+)
+CHART = dict(template="nli_phone" if IS_PHONE else "nli",
+             margin=dict(l=4, r=8, t=36, b=8) if IS_PHONE else dict(l=10, r=10, t=40, b=10))
 
 CAVEAT = (
     "PriceCatcher tracks the prices of specific items in specific shops for price surveillance. "
@@ -75,15 +111,18 @@ def rm(x: float) -> str:
     return f"RM {x:,.2f}"
 
 
-def short(text: str, n: int = 30) -> str:
+LABEL_CHARS = 20 if IS_PHONE else 30  # longest item name on a chart axis before it's cut
+
+
+def short(text: str, n: int = LABEL_CHARS) -> str:
     """Cut long item names for chart axes (the full name stays in the hover box)."""
     text = str(text)
     return text if len(text) <= n else text[: n - 1].rstrip(" (/,-") + "…"
 
 
-def short_labels(full: pd.Series) -> pd.Series:
+def short_labels(full: pd.Series, n: int = LABEL_CHARS) -> pd.Series:
     """Shortened axis labels; any that would clash after cutting keep their full name."""
-    cut = full.map(short)
+    cut = full.map(lambda t: short(t, n))
     return cut.where(~cut.duplicated(keep=False), full)
 
 
@@ -130,7 +169,7 @@ def footer() -> None:
     <div class="nli-footer">
       <div><h4>Nasi Lemak Index</h4>
         <p>Malaysia's grocery prices, decoded, from the government's own PriceCatcher survey.
-        Figures are medians backed by at least 3 shops; price outliers are excluded. Refreshed nightly.</p></div>
+        Figures are medians backed by at least 3 shops; price outliers are excluded. Refreshed several times a day.</p></div>
       <div><h4>Data</h4>
         <p><a href="https://open.dosm.gov.my/data-catalogue/pricecatcher" target="_blank">PriceCatcher on OpenDOSM</a></p>
         <p><a href="https://creativecommons.org/licenses/by/4.0/" target="_blank">Licence: CC BY 4.0</a></p>
@@ -213,7 +252,7 @@ def page_overview() -> None:
     with st.container(key="hero"):
         st.html(f"""
         <div class="nli-hero">
-          <span class="nli-pill"><b>Updated nightly</b>Prices up to {last_date:%d %b %Y}</span>
+          <span class="nli-pill"><b>Updated daily</b>Prices up to {last_date:%d %b %Y}</span>
           <h1>Malaysia's grocery prices, decoded</h1>
           <p>Build a basket and see where it's cheapest, which items spike before Raya and CNY,
           and which shops charge more, from {cov['rows'].sum() / 1e6:,.0f} million government price checks.</p>
@@ -234,7 +273,7 @@ def page_overview() -> None:
     note(CAVEAT)
 
     section("Findings", "What the data says",
-            "Recomputed from the nightly tables every time the page loads. Method notes are on each tab.")
+            "Recomputed from the latest tables every time the page loads. Method notes are on each tab.")
     cards = "".join(f'<div class="nli-finding"><div class="n">{html.escape(stat)}</div>'
                     f"<p>{md_to_html(text)}</p></div>" for stat, text in headline_findings())
     st.html(f'<div class="nli-findings">{cards}</div>')
@@ -257,10 +296,12 @@ def page_overview() -> None:
         cal["date"] = pd.to_datetime(cal["date"])
         for row in cal[cal["date"].between(series["week_start"].min(), series["week_start"].max())].itertuples():
             fig.add_vline(x=row.date, line_width=1, line_dash="dot", line_color=GREY)
+            if IS_PHONE:
+                continue  # 15 festival names don't fit across a phone; the dotted lines stay
             fig.add_annotation(x=row.date, y=1, yref="paper", text=FESTIVAL_SHORT[row.festival],
                                showarrow=False, textangle=-90, font=dict(size=10, color="#6F7A72"),
                                xanchor="right")
-        fig.update_layout(height=380, **CHART)
+        fig.update_layout(height=300 if IS_PHONE else 380, **CHART)
         st.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG, theme=None)
         first, last = series.iloc[0], series.iloc[-1]
         st.caption(
@@ -296,9 +337,11 @@ def basket_editor() -> pd.DataFrame:
         num_rows="dynamic",
         width="stretch",
         hide_index=True,
+        # on a phone the note column pushes the quantity off screen, so it's left out
+        column_order=("Item", "Quantity") if IS_PHONE else None,
         column_config={
             "Item": st.column_config.SelectboxColumn(
-                "Item (unit as priced)", options=labels, required=True, width="large",
+                "Item (unit as priced)", options=labels, required=True, width=190 if IS_PHONE else "large",
                 help="Every item priced in the last 13 weeks. Type to search (names are in Malay)."),
             "Quantity": st.column_config.NumberColumn(
                 "Quantity of that unit", min_value=0.01, max_value=100.0, step=0.05, format="%.2f",
@@ -327,14 +370,15 @@ def state_map(ranking: pd.DataFrame) -> go.Figure:
     fig.add_trace(go.Choropleth(
         geojson=geo, featureidkey="properties.state", locations=ranking["state"], z=ranking["basket_cost"],
         colorscale=MAP_SCALE, marker_line_color="white",
-        colorbar=dict(title="RM", thickness=12),
+        colorbar=(dict(title="RM", thickness=10, orientation="h", y=-0.02, yanchor="top", len=0.9)
+                  if IS_PHONE else dict(title="RM", thickness=12)),
         customdata=ranking[["rank", "pct_above_cheapest"]],
         hovertemplate="<b>%{location}</b><br>RM %{z:.2f}<br>Rank %{customdata[0]}, "
                       "+%{customdata[1]:.1f}% vs cheapest<extra></extra>"))
     # Fixed frame showing both Peninsular and East Malaysia (Borneo).
     fig.update_geos(visible=False, lonaxis_range=[99.6, 119.4], lataxis_range=[0.8, 7.4],
                     projection_type="mercator")
-    fig.update_layout(height=330, **{**CHART, "margin": dict(l=0, r=0, t=0, b=0)})
+    fig.update_layout(height=260 if IS_PHONE else 330, **{**CHART, "margin": dict(l=0, r=0, t=0, b=0)})
     return fig
 
 
@@ -347,14 +391,18 @@ def ranking_bar(ranking: pd.DataFrame, label_col: str, n: int) -> go.Figure:
     else:
         show = pd.concat([ranking.head(n), ranking.tail(n)]).iloc[::-1]
         marker = dict(color=[CHEAP if r <= n else DEAR for r in show["rank"]])
+    labels = short_labels(show[label_col], 22) if IS_PHONE else show[label_col]
     fig = go.Figure(go.Bar(
-        x=show["basket_cost"], y=show[label_col], orientation="h", marker=marker,
+        x=show["basket_cost"], y=labels, orientation="h", marker=marker,
         text=[rm(v) for v in show["basket_cost"]], textposition="outside", cliponaxis=False,
         customdata=show[["rank", "pct_above_cheapest"]],
-        hovertemplate="%{y}<br>RM %{x:.2f} (rank %{customdata[0]}, +%{customdata[1]:.1f}%)<extra></extra>"))
+        hovertext=show[label_col],
+        hovertemplate="%{hovertext}<br>RM %{x:.2f} (rank %{customdata[0]}, +%{customdata[1]:.1f}%)<extra></extra>"))
     low = show["basket_cost"].min()
-    fig.update_xaxes(range=[low * 0.9, show["basket_cost"].max() * 1.08], title="Basket cost (RM)")
-    fig.update_layout(height=max(300, 26 * len(show)), **CHART)
+    # extra room on the right so the RM labels fit, more of it on a narrow phone
+    fig.update_xaxes(range=[low * 0.9, show["basket_cost"].max() * (1.16 if IS_PHONE else 1.08)],
+                     title="Basket cost (RM)")
+    fig.update_layout(height=max(260 if IS_PHONE else 300, (24 if IS_PHONE else 26) * len(show)), **CHART)
     return fig
 
 
@@ -431,7 +479,7 @@ def page_basket_builder() -> None:
     with st.container(key="card_districts"):
         card_title("District ranking", "The 10 cheapest (green) and 10 dearest (red). Kuala Lumpur "
                    "appears by area (e.g. Segambut, Cheras), as in the government data.")
-        st.plotly_chart(ranking_bar(d_rank, "place", n=10), width="stretch", config=PLOTLY_CONFIG, theme=None)
+        st.plotly_chart(ranking_bar(d_rank, "place", n=6 if IS_PHONE else 10), width="stretch", config=PLOTLY_CONFIG, theme=None)
 
     compare = st.container(key="card_compare")
     with compare:
@@ -479,8 +527,9 @@ def page_festive() -> None:
     rise = data.csv("insight_festive_rise")
     c1, c2, c3 = st.columns([2, 2, 1])
     festival = c1.radio("Festival", list(FESTIVAL_SHORT), horizontal=True, key="fs_festival")
-    only_festive = c2.toggle("Hide items that also rise in the placebo window", value=True, key="fs_only")
-    top_n = c3.number_input("Show top", 5, 30, 12, key="fs_n")
+    only_festive = c2.toggle("Hide items that also rise later (seasonal)" if IS_PHONE else
+                             "Hide items that also rise in the placebo window", value=True, key="fs_only")
+    top_n = c3.number_input("Show top", 5, 30, 8 if IS_PHONE else 12, key="fs_n")
 
     f = rise[rise["festival"] == festival].copy()
     if only_festive:
@@ -498,7 +547,7 @@ def page_festive() -> None:
 
     fig = go.Figure()
     fig.add_trace(go.Bar(
-        x=f["avg_rise_pct"], y=f["label"], orientation="h", name="Rise before the festival",
+        x=f["avg_rise_pct"], y=f["label"], orientation="h", name="Rise before festival" if IS_PHONE else "Rise before the festival",
         marker=dict(color=SAMBAL, cornerradius=4),
         text=[f"{v:+.0f}%" for v in f["avg_rise_pct"]], textposition="outside", cliponaxis=False,
         textfont=dict(size=12, color=INK),
@@ -506,12 +555,14 @@ def page_festive() -> None:
         hovertemplate="<b>%{customdata[0]}</b><br>Avg rise %{x:+.1f}%<br>Up 5%+ in %{customdata[1]} of "
                       "%{customdata[2]} years<br>Peak week %{customdata[3]} (0 = festival week)<extra></extra>"))
     fig.add_trace(go.Scatter(
-        x=f["placebo_rise_pct"], y=f["label"], mode="markers", name="Same check 13 weeks later (placebo)",
+        x=f["placebo_rise_pct"], y=f["label"], mode="markers",
+        name="Placebo (13 weeks later)" if IS_PHONE else "Same check 13 weeks later (placebo)",
         marker=dict(symbol="circle-open", size=9, color=INK, line=dict(width=2)),
         customdata=f[["full"]],
         hovertemplate="<b>%{customdata[0]}</b><br>Placebo %{x:+.1f}%<extra></extra>"))
     fig.add_vline(x=0, line_color="#A3ABA4", line_width=1)
-    fig.update_layout(height=max(340, 34 * len(f)), xaxis_title="Average price change (%)", bargap=0.35,
+    fig.update_layout(height=max(300 if IS_PHONE else 340, 34 * len(f)), xaxis_title="Average price change (%)",
+                      bargap=0.35,
                       legend=dict(orientation="h", x=0, y=1.0, yanchor="bottom", title=""),
                       **{**CHART, "margin": dict(l=10, r=40, t=50, b=10)})
     card.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG, theme=None)
@@ -527,14 +578,15 @@ def page_festive() -> None:
     w = window[window["item_code"] == item].sort_values(["year", "week_offset"])
     fig2 = px.line(w, x="week_offset", y="price_index", color=w["year"].astype(str), markers=True,
                    labels={"week_offset": "Weeks from festival (0 = festival week)",
-                           "price_index": "Price index (weeks -12 to -9 = 100)", "color": "Year"},
+                           "price_index": "Price index" if IS_PHONE else "Price index (weeks -12 to -9 = 100)", "color": "Year"},
                    custom_data=["median_price", "n_shops"],
                    color_discrete_sequence=[GREY, TIMUN, KACANG, EGG, LEAF, SAMBAL])
     fig2.update_traces(hovertemplate="Week %{x}: index %{y:.1f}<br>RM %{customdata[0]:.2f}, "
                                      "%{customdata[1]} shops<extra></extra>")
     fig2.add_hline(y=100, line_dash="dot", line_color=GREY)
     fig2.add_vline(x=0, line_color="#A3ABA4", line_width=1)
-    fig2.update_layout(height=380, **CHART)
+    fig2.update_layout(height=320 if IS_PHONE else 380, legend=dict(orientation="h", y=1.02, yanchor="bottom")
+                       if IS_PHONE else {}, **CHART)
     card2.plotly_chart(fig2, width="stretch", config=PLOTLY_CONFIG, theme=None)
 
 
@@ -567,7 +619,12 @@ def page_store_types() -> None:
                                     "dearer in %{customdata[1]:.0f}%<extra></extra>")
     fig.add_vline(x=0, line_color=INK, line_width=1, annotation_text="Supermarket price",
                   annotation_position="bottom right")
-    fig.update_layout(height=440, legend=dict(orientation="h", y=1.12, title=""), **CHART)
+    if IS_PHONE:  # five long store names: legend in its own space above the dots
+        fig.update_layout(height=500, xaxis_title="Price vs supermarket (%)",
+                          legend=dict(orientation="h", x=0, y=1.02, yanchor="bottom", title=""),
+                          **{**CHART, "margin": dict(l=4, r=8, t=110, b=8)})
+    else:
+        fig.update_layout(height=440, legend=dict(orientation="h", y=1.12, title=""), **CHART)
     months = pd.to_datetime(pd.concat([p["first_month"], p["last_month"]]))
     with st.container(key="card_premium"):
         card_title("Typical price vs supermarkets, by item group",
@@ -617,7 +674,7 @@ def page_east_west() -> None:
     c1, c2 = card.columns([3, 1])
     groups = c1.multiselect("Item groups", sorted(e["group"].unique()), default=sorted(e["group"].unique()),
                             key="ew_groups")
-    n = c2.slider("Items each side", 5, 25, 12, key="ew_n")
+    n = c2.slider("Items each side", 5, 25, 8 if IS_PHONE else 12, key="ew_n")
     sub = e[e["group"].isin(groups)]
     show = pd.concat([sub.nsmallest(n, "east_gap_pct"), sub.nlargest(n, "east_gap_pct")]).drop_duplicates("item_code")
     show = show.sort_values("east_gap_pct")
@@ -641,6 +698,9 @@ def page_east_west() -> None:
 
 MODEL_NAMES = {"naive": "Same as this week (naive)", "seasonal_naive": "Same week last year (seasonal naive)",
                "ets": "ETS (exponential smoothing)", "holt_winters": "Holt-Winters (with yearly season)"}
+# shorter names for the narrow tables and legends on a phone
+MODEL_SHORT = {"naive": "Same as this week", "seasonal_naive": "Same week last year",
+               "ets": "ETS", "holt_winters": "Holt-Winters"}
 
 
 def page_forecast() -> None:
@@ -681,10 +741,10 @@ def page_forecast() -> None:
 
     a = acc[acc["item"] == item]
     overall = a[a["horizon"] == "1-8"].copy()
-    overall["Method"] = overall["model"].map(MODEL_NAMES)
+    overall["Method"] = overall["model"].map(MODEL_SHORT if IS_PHONE else MODEL_NAMES)
     by_h = a[a["horizon"] != "1-8"].copy()
     by_h["horizon"] = by_h["horizon"].astype(int)
-    by_h["Method"] = by_h["model"].map(MODEL_NAMES)
+    by_h["Method"] = by_h["model"].map(MODEL_SHORT if IS_PHONE else MODEL_NAMES)
 
     t_col, h_col = st.columns([2, 3], gap="medium")
     with t_col, st.container(key="card_mape", height="stretch"):
@@ -704,7 +764,8 @@ def page_forecast() -> None:
         fig2 = px.line(by_h.sort_values("horizon"), x="horizon", y="mape", color="Method", markers=True,
                        labels={"horizon": "Weeks ahead", "mape": "Error (MAPE, %)"},
                        color_discrete_sequence=[GREY, LEAF, SAMBAL, EGG])
-        fig2.update_layout(height=300, legend=dict(orientation="h", y=-0.3, title=""), **CHART)
+        fig2.update_layout(height=340 if IS_PHONE else 300,
+                           legend=dict(orientation="h", y=-0.3 if not IS_PHONE else -0.35, title=""), **CHART)
         st.plotly_chart(fig2, width="stretch", config=PLOTLY_CONFIG, theme=None)
 
 
