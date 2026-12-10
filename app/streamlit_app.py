@@ -284,8 +284,12 @@ def page_overview() -> None:
         nat = data.csv("basket_cost_national_week")
         nat["week_start"] = pd.to_datetime(nat["week_start"])
         nat = nat[nat["week_start"] <= pd.Timestamp(data.latest_complete_week())]
+        # On a phone the three full names don't fit in one row, so they're shortened there.
+        phone_names = {"Nasi Lemak": "Nasi Lemak", "Student weekly": "Student", "Family weekly": "Family"}
         basket = st.segmented_control("Basket", list(BASKET_COLOURS), default="Nasi Lemak", required=True,
-                                      key="ov_basket", label_visibility="collapsed")
+                                      key="ov_basket", label_visibility="collapsed",
+                                      format_func=phone_names.get if IS_PHONE else None,
+                                      width="stretch" if IS_PHONE else "content")
         series = nat[nat["basket"] == basket]
         fig = px.line(series, x="week_start", y="basket_cost",
                       labels={"week_start": "", "basket_cost": "Basket cost (RM)"},
