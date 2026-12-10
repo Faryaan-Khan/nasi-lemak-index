@@ -134,11 +134,21 @@ def run_sql(sql_file: str, params: dict) -> pd.DataFrame:
     return connection().cursor().execute(sql, params).df()
 
 
-@st.cache_data(ttl=3600)
 def csv(name: str, folder: str = "marts") -> pd.DataFrame:
-    """Read a small committed CSV table (from data/marts or data/reference)."""
-    base = MARTS if folder == "marts" else REFERENCE
-    return pd.read_csv(base / f"{name}.csv")
+    """Read a small committed CSV table (from data/marts or data/reference).
+
+    The file's last-changed time is part of the cache key, so when a data update lands the app
+    shows it on the next page load instead of up to an hour later.
+    """
+    if folder not in ("marts", "reference"):
+        raise ValueError(f"unknown folder: {folder!r}")
+    path = (MARTS if folder == "marts" else REFERENCE) / f"{name}.csv"
+    return _read_csv(path.as_posix(), path.stat().st_mtime_ns)
+
+
+@st.cache_data(ttl=3600, max_entries=CACHE_ENTRIES)
+def _read_csv(path: str, mtime_ns: int) -> pd.DataFrame:
+    return pd.read_csv(path)
 
 
 # --- Lookups ---------------------------------------------------------------------------------
