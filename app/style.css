@@ -19,7 +19,8 @@
 }
 
 /* ---- Page frame ---------------------------------------------------------------------- */
-header[data-testid="stHeader"] { background: transparent; }
+header[data-testid="stHeader"] { background: transparent; pointer-events: none; }
+header[data-testid="stHeader"] a, header[data-testid="stHeader"] button { pointer-events: auto; }
 .block-container { max-width: 1200px; padding-top: 1.25rem; padding-bottom: 2rem; }
 h1, h2, h3 { letter-spacing: -0.025em; color: var(--ink); }
 p, li { color: var(--body); }
@@ -39,7 +40,10 @@ p, li { color: var(--body); }
 
 /* ---- Navigation: the tabs become a frosted pill bar that sticks to the top --------------- */
 .st-key-page [role="tablist"] {
-  position: sticky; top: 0.5rem; z-index: 20;
+  /* z-index above Streamlit's own top bar (999990): on the hosted app that bar holds the
+     "Fork" and GitHub links and is invisible but still catches taps, so without this the
+     tabs under it stopped responding once you scrolled down */
+  position: sticky; top: 0.5rem; z-index: 999991;
   gap: 4px; padding: 5px; width: fit-content; max-width: 100%; overflow-x: auto; scrollbar-width: none;
   background: rgba(255, 255, 255, 0.62);
   backdrop-filter: blur(18px) saturate(180%); -webkit-backdrop-filter: blur(18px) saturate(180%);
