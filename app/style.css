@@ -66,6 +66,15 @@ p, li { color: var(--body); }
   box-shadow: 0 1px 2px rgba(34, 48, 42, 0.08), 0 0 0 1px rgba(34, 48, 42, 0.06);
 }
 
+/* Desktops and laptops only: the tab bar sits in the middle and grows with the screen
+   (between a laptop and a big monitor), so it stays in proportion with the page. */
+@media (min-width: 641px) {
+  .st-key-page [role="tablist"] { margin-left: auto; margin-right: auto; gap: clamp(4px, 0.4vw, 8px);
+    padding: clamp(5px, 0.45vw, 8px); }
+  .st-key-page [data-testid="stTab"] { height: clamp(38px, 3vw, 50px); padding: 0 clamp(16px, 1.5vw, 26px); }
+  .st-key-page [data-testid="stTab"] p { font-size: clamp(14px, 1.1vw, 17px); }
+}
+
 /* ---- Hero (Overview) -------------------------------------------------------------------- */
 .st-key-hero {
   position: relative; overflow: hidden; border-radius: 20px; padding: 64px 24px 56px;
