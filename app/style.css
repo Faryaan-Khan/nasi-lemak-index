@@ -139,6 +139,36 @@ p, li { color: var(--body); }
     0 8px 24px rgba(61, 122, 87, 0.16);
 }
 
+/* ---- Segmented switch (e.g. the basket picker on the trend chart): an iOS-style glass
+   track with a glossy, lightly green-tinted pill on the chosen option ------------------- */
+[data-testid="stButtonGroup"] [role="radiogroup"] {
+  display: inline-flex; gap: 2px; padding: 4px; border-radius: 999px;
+  background: linear-gradient(180deg, rgba(34, 48, 42, 0.06), rgba(34, 48, 42, 0.03));
+  backdrop-filter: blur(16px) saturate(170%); -webkit-backdrop-filter: blur(16px) saturate(170%);
+  box-shadow: inset 0 1px 2px rgba(34, 48, 42, 0.08), inset 0 0 0 1px rgba(34, 48, 42, 0.06);
+}
+[data-testid="stButtonGroup"] button[data-variant="segmented_control"] {
+  border: 0 !important; border-radius: 999px !important; background: transparent !important;
+  color: var(--muted) !important; min-height: 36px; padding: 0 18px; box-shadow: none !important;
+  outline: none !important; transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+[data-testid="stButtonGroup"] button[data-variant="segmented_control"] p { font-weight: 500; color: inherit; }
+[data-testid="stButtonGroup"] button[data-variant="segmented_control"]:hover { color: var(--ink) !important; }
+[data-testid="stButtonGroup"] button[data-variant="segmented_control"][aria-checked="true"] {
+  color: var(--accent-ink) !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 247, 242, 0.85) 48%,
+                                      rgba(214, 233, 220, 0.75) 100%) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),          /* bright top edge: the "gloss" */
+    inset 0 -1px 0 rgba(61, 122, 87, 0.10),
+    0 0 0 1px rgba(61, 122, 87, 0.18),
+    0 3px 10px rgba(61, 122, 87, 0.16), 0 1px 2px rgba(34, 48, 42, 0.08) !important;
+}
+/* keyboard users still get a visible focus ring, mouse and touch users don't */
+[data-testid="stButtonGroup"] button[data-variant="segmented_control"][data-focus-visible] {
+  box-shadow: 0 0 0 2px var(--accent-soft), 0 0 0 3px var(--accent) !important;
+}
+
 /* ---- Section headings: green eyebrow with a bar, then a big tight title ---------------- */
 .nli-section { margin: 8px 0 6px; }
 .nli-eyebrow { display: inline-block; font-size: 14px; font-weight: 600; color: var(--accent-ink);
@@ -211,6 +241,9 @@ p, li { color: var(--body); }
   .st-key-page [role="tablist"] { top: 0; width: 100%; }
   .st-key-page [data-testid="stTab"] { height: 38px; padding: 0 14px; }
   .nli-section h2 { font-size: 1.6rem; }
+  /* the glass switch fills the card width, three equal segments */
+  [data-testid="stButtonGroup"] [role="radiogroup"] { display: flex; width: 100%; }
+  [data-testid="stButtonGroup"] button[data-variant="segmented_control"] { flex: 1 1 0; padding: 0 8px; }
   /* buttons full width, easy to hit with a thumb */
   .st-key-hero_ctas { flex-direction: column; align-items: stretch; }
   .st-key-hero_ctas > div, .st-key-hero_ctas .stButton, .st-key-hero_ctas .stButton > button { width: 100%; }
