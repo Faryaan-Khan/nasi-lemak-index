@@ -50,7 +50,7 @@ item_code,item,model,horizon,mape,n,is_best
 1110,"Eggs, grade B (30)",holt_winters,5,8.97,52,False
 1110,"Eggs, grade B (30)",holt_winters,6,10.21,52,False
 1110,"Eggs, grade B (30)",holt_winters,7,11.13,52,False
-1110,"Eggs, grade B (30)",holt_winters,8,12.31,52,False
+1110,"Eggs, grade B (30)",holt_winters,8,12.3,52,False
 1110,"Eggs, grade B (30)",naive,1,2.41,52,False
 1110,"Eggs, grade B (30)",naive,2,4.53,52,False
 1110,"Eggs, grade B (30)",naive,3,6.47,52,False
@@ -68,7 +68,7 @@ item_code,item,model,horizon,mape,n,is_best
 1110,"Eggs, grade B (30)",seasonal_naive,7,7.12,52,True
 1110,"Eggs, grade B (30)",seasonal_naive,8,7.13,52,True
 1110,"Eggs, grade B (30)",ets,1-8,9.04,416,False
-1110,"Eggs, grade B (30)",holt_winters,1-8,7.95,416,False
+1110,"Eggs, grade B (30)",holt_winters,1-8,7.94,416,False
 1110,"Eggs, grade B (30)",naive,1-8,8.5,416,False
 1110,"Eggs, grade B (30)",seasonal_naive,1-8,6.81,416,True
 904,"Rice, Cap Rambutan 5% (10 kg)",ets,1,0.63,52,False
@@ -119,7 +119,7 @@ item_code,item,model,horizon,mape,n,is_best
 1440,"Big onion, India (1 kg)",holt_winters,2,4.8,52,False
 1440,"Big onion, India (1 kg)",holt_winters,3,6.0,52,False
 1440,"Big onion, India (1 kg)",holt_winters,4,7.16,52,False
-1440,"Big onion, India (1 kg)",holt_winters,5,8.17,52,False
+1440,"Big onion, India (1 kg)",holt_winters,5,8.18,52,False
 1440,"Big onion, India (1 kg)",holt_winters,6,9.34,52,False
 1440,"Big onion, India (1 kg)",holt_winters,7,10.42,52,False
 1440,"Big onion, India (1 kg)",holt_winters,8,11.43,52,False

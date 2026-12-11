@@ -165,8 +165,8 @@ item_code,item,week_start,kind,model,price,low_80,high_80,is_best
 1110,"Eggs, grade B (30)",2027-01-04,forecast,holt_winters,10.8,9.68,12.29,False
 1110,"Eggs, grade B (30)",2027-01-11,forecast,holt_winters,10.62,9.14,12.72,False
 1110,"Eggs, grade B (30)",2027-01-18,forecast,holt_winters,10.37,9.0,12.7,False
-1110,"Eggs, grade B (30)",2027-01-25,forecast,holt_winters,10.2,8.7,12.65,False
-1110,"Eggs, grade B (30)",2027-02-01,forecast,holt_winters,10.07,8.34,12.63,False
+1110,"Eggs, grade B (30)",2027-01-25,forecast,holt_winters,10.19,8.7,12.65,False
+1110,"Eggs, grade B (30)",2027-02-01,forecast,holt_winters,10.06,8.34,12.63,False
 904,"Rice, Cap Rambutan 5% (10 kg)",2025-12-08,actual,,36.0,,,
 904,"Rice, Cap Rambutan 5% (10 kg)",2025-12-15,actual,,36.5,,,
 904,"Rice, Cap Rambutan 5% (10 kg)",2025-12-22,actual,,35.99,,,
@@ -248,9 +248,9 @@ item_code,item,week_start,kind,model,price,low_80,high_80,is_best
 904,"Rice, Cap Rambutan 5% (10 kg)",2026-12-21,forecast,holt_winters,35.91,35.23,36.62,False
 904,"Rice, Cap Rambutan 5% (10 kg)",2026-12-28,forecast,holt_winters,35.54,34.72,36.52,False
 904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-04,forecast,holt_winters,35.21,34.16,36.19,False
-904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-11,forecast,holt_winters,35.33,34.37,36.29,False
+904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-11,forecast,holt_winters,35.32,34.37,36.29,False
 904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-18,forecast,holt_winters,35.26,34.22,36.26,False
-904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-25,forecast,holt_winters,35.06,33.7,36.2,False
+904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-25,forecast,holt_winters,35.06,33.69,36.2,False
 1440,"Big onion, India (1 kg)",2025-12-15,actual,,3.29,,,
 1440,"Big onion, India (1 kg)",2025-12-22,actual,,3.49,,,
 1440,"Big onion, India (1 kg)",2025-12-29,actual,,3.49,,,
@@ -414,8 +414,8 @@ item_code,item,week_start,kind,model,price,low_80,high_80,is_best
 94,Red chilli (1 kg),2026-12-14,forecast,holt_winters,13.3,11.88,14.51,False
 94,Red chilli (1 kg),2026-12-21,forecast,holt_winters,11.88,10.41,13.68,False
 94,Red chilli (1 kg),2026-12-28,forecast,holt_winters,12.96,10.92,15.17,False
-94,Red chilli (1 kg),2027-01-04,forecast,holt_winters,13.18,10.8,15.22,False
+94,Red chilli (1 kg),2027-01-04,forecast,holt_winters,13.18,10.8,15.21,False
 94,Red chilli (1 kg),2027-01-11,forecast,holt_winters,12.86,10.56,15.52,False
-94,Red chilli (1 kg),2027-01-18,forecast,holt_winters,12.72,9.83,15.92,False
+94,Red chilli (1 kg),2027-01-18,forecast,holt_winters,12.72,9.84,15.92,False
 94,Red chilli (1 kg),2027-01-25,forecast,holt_winters,12.98,9.53,15.88,False
 94,Red chilli (1 kg),2027-02-01,forecast,holt_winters,12.75,8.56,15.9,False
