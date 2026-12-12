@@ -88,7 +88,7 @@ flowchart LR
     C -->|"sql/*.sql<br/>DuckDB"| D[("data/marts<br/>small aggregated tables")]
     D --> E["Power BI<br/>dashboard"]
     D --> F["Streamlit<br/>public web app"]
-    G["GitHub Actions<br/>daily 10 pm MYT"] -. runs .-> A
+    G["GitHub Actions<br/>4 times a day"] -. runs .-> A
     H["src/checks.py + pytest<br/>data-quality gate"] -. "blocks bad data" .-> D
 ```
 
@@ -103,15 +103,16 @@ flowchart LR
 
 ## Daily auto-refresh
 
-A [GitHub Actions workflow](.github/workflows/daily-update.yml) runs every night at **10 pm
-Malaysia time** on GitHub's servers:
+A [GitHub Actions workflow](.github/workflows/daily-update.yml) runs **four times a day** (9 pm,
+3 am, 9 am and 3 pm Malaysia time) on GitHub's servers, because GitHub often starts scheduled jobs
+late or skips one. Runs with nothing new are cheap: nothing is downloaded or committed. Each run:
 
-1. Restores yesterday's raw files from the Actions cache.
+1. Restores the last run's raw files from the Actions cache.
 2. Downloads **only files whose fingerprint (ETag) changed**, usually just the current month.
-   A full re-check of all 59 months takes a few seconds.
+   A full re-check of every month since 2022 takes a few seconds.
 3. Checks the raw data (expected columns, no missing or zero prices, data less than 14 days old).
 4. Cleans all 130M rows and rebuilds the summary tables with DuckDB SQL.
-5. Re-runs the 8-week forecast when prices changed, then runs 50 tests on the cleaned data and summary tables. **If anything fails, nothing is published.**
+5. Re-runs the 8-week forecast when prices changed, then runs the test suite on the cleaned data and summary tables. **If anything fails, nothing is published.**
 6. Commits the small CSV tables and replaces the large ones on the
    [`data-latest` release](https://github.com/Faryaan-Khan/nasi-lemak-index/releases/tag/data-latest).
 
