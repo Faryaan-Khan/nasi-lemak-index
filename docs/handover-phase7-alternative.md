@@ -66,7 +66,7 @@ Downloader with ETag change detection, data checks, SQL cleaning with outlier fl
 baskets, official festive calendar, Phase 5 insights (`docs/insights.md`), Phase 6 forecast
 (naive / seasonal naive / ETS / Holt-Winters, 52-origin backtest). 50 pytest tests gate every
 nightly refresh. Headline findings: district gaps up to ~23% for the same basket; festive spikes
-only in a few fresh items (limes, grapes before Raya; tomatoes before CNY) with a placebo check;
+only in a few fresh items (limes, grapes before Raya; brinjal, onions and shallots before CNY) with a placebo check;
 wet markets ~11% dearer than supermarkets like-for-like; East Malaysia dearer for most items but
 cheaper for seafood; naive forecasts beat ETS.
 

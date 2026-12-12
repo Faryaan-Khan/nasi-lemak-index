@@ -525,8 +525,8 @@ def page_basket_builder() -> None:
 def page_festive() -> None:
     section("Festive Spikes", "Which items spike before Raya, CNY and Deepavali?",
         "Rise = average national median price in the 3 weeks up to the festival vs the item's own "
-        "median 9 to 12 weeks before. **Placebo** = the same calculation 13 weeks after the festival, "
-        "when nothing is celebrated: an item that rises just as much then is seasonal, not festive. "
+        "median 9 to 12 weeks before. **Placebo** = the same calculation in a quiet window at least 14 weeks "
+        "later with no festival in it: an item that rises just as much then is seasonal, not festive. "
         "Items seen in 3+ festival years with 100+ shops every week.")
     rise = data.csv("insight_festive_rise")
     c1, c2, c3 = st.columns([2, 2, 1])
@@ -560,7 +560,7 @@ def page_festive() -> None:
                       "%{customdata[2]} years<br>Peak week %{customdata[3]} (0 = festival week)<extra></extra>"))
     fig.add_trace(go.Scatter(
         x=f["placebo_rise_pct"], y=f["label"], mode="markers",
-        name="Placebo (13 weeks later)" if IS_PHONE else "Same check 13 weeks later (placebo)",
+        name="Placebo (quiet weeks)" if IS_PHONE else "Same check in a quiet window (placebo)",
         marker=dict(symbol="circle-open", size=9, color=INK, line=dict(width=2)),
         customdata=f[["full"]],
         hovertemplate="<b>%{customdata[0]}</b><br>Placebo %{x:+.1f}%<extra></extra>"))

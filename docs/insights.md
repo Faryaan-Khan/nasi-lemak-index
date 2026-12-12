@@ -62,56 +62,58 @@ Most items don't move before festivals at all: the typical item's price change i
 **0%**. Price-controlled staples (rice, sugar, cooking oil, flour) stay flat. The spikes are
 concentrated in a few fresh items:
 
-- **Before Hari Raya:** only 5 of 113 items rise 5% or more on average.
-- **Before Chinese New Year:** 22 of 141 items, the most of any festival.
+- **Before Hari Raya:** only 3 of 70 items rise 5% or more on average.
+- **Before Chinese New Year:** 22 of 183 items, the most of any festival.
 - **Before Deepavali:** 16 of 122 items.
 
-To make sure these are festive and not just seasonal, each item was also measured **13 weeks after
-each festival** (a "placebo" window when nothing is celebrated). The items below rise before the
-festival but **fall** in the placebo window.
+To make sure these are festive and not just seasonal, each item was also measured in a **placebo
+window**: the same calculation in the first quiet stretch at least 14 weeks after the festival,
+with no festival anywhere in it (in practice June to July for every festival). Malaysia's
+festivals are close together, so a fixed "13 weeks later" would have landed Deepavali's placebo
+on CNY and CNY's on Raya. For the same reason, baseline weeks that fall in another festival's
+run-up are skipped, which leaves Raya with 3 usable years (2024 and 2025 had CNY in the baseline).
 
 *Chart idea:* small-multiple line charts of price index (baseline = 100) from 12 weeks before to
 2 weeks after each festival, one line per year.
 
-## 4. Before Raya: grapes and limes. Before CNY: tomatoes.
+## 4. Before Raya: grapes and limes. Before CNY: brinjal, onions and shallots.
 
 Average rise in the three weeks before the festival, compared with the same item's price 9 to 12
 weeks before. "Years" means how many of the festivals since 2022 showed a rise of 5% or more.
+Figures from the national weekly table as of 11 Dec 2026; the nightly build keeps
+`data/marts/insight_festive_rise.csv` current.
 
-**Hari Raya Aidilfitri (2022 to 2026)**
+**Hari Raya Aidilfitri (2022, 2023, 2026)**
 
 | Item | Avg rise | Placebo | Years up 5%+ | Peaks |
 |---|---|---|---|---|
-| Red grapes (anggur merah) | **+44%** | −13% | 5 of 5 | Raya week |
-| Lime (limau nipis) | **+32%** | −16% | 5 of 5 | Raya week |
-| Calamansi (limau kasturi) | **+20%** | −16% | 4 of 5 | Raya week |
-| Winged bean (kacang botol) | +11% | +12% | 3 of 4 | Seasonal, not festive |
-| Stingray (ikan pari) | +7% | −2% | 2 of 4 | 1 week before |
+| Red grapes (anggur merah) | **+43%** | −18% | 3 of 3 | Raya week |
+| Lime (limau nipis) | **+32%** | −15% | 3 of 3 | Raya week |
+| Calamansi (limau kasturi) | **+24%** | −19% | 3 of 3 | Raya week |
 
 **Chinese New Year (2023 to 2026)**
 
 | Item | Avg rise | Placebo | Years up 5%+ | Peaks |
 |---|---|---|---|---|
-| Tomato | **+61%** | −25% | 4 of 4 | 2 weeks before |
-| Long brinjal (terung panjang) | **+46%** | −10% | 3 of 3 | CNY week |
-| Shallots, Indian rose (bawang merah) | **+31%** | −31% | 3 of 4 | 1 week before |
-| Red capsicum | +27% | −22% | 2 of 3 | 2 weeks before |
-| Yellow capsicum | +27% | −15% | 2 of 3 | 1 week before |
-| Seedless watermelon | +26% | −16% | 3 of 3 | 3 weeks before |
-| Red grapes | +27% | +37% | 3 of 3 | Seasonal, not festive |
-| Shallots, Indian regular | +21% | −11% | 2 of 4 | 1 week before |
-| Lime (limau nipis) | +19% | +15% | 4 of 4 | Mostly seasonal |
-| Big onion, India | +15% | −8% | 1 of 4 | Inconsistent |
+| Long brinjal (terung panjang) | **+46%** | −5% | 3 of 3 | CNY week |
+| Big onion, China | **+31%** | −12% | 4 of 4 | CNY week |
+| Shallots, Indian rose (bawang merah) | **+31%** | −14% | 3 of 4 | 1 week before |
+| Red grapes | **+28%** | −18% | 3 of 3 | CNY week |
+| Shallots, Indian regular | +21% | −12% | 2 of 4 | 1 week before |
+| Lime (limau nipis) | +19% | −15% | 4 of 4 | CNY week |
+| Tomato | +64% | +60% | 4 of 4 | Seasonal, not festive |
+| Red capsicum | +28% | +19% | 3 of 3 | Mostly seasonal |
+| Seedless watermelon | +26% | +14% | 3 of 3 | Mostly seasonal |
 
-**Deepavali (2022 to 2026):** only **cauliflower** stands out (**+24%**, 4 of 5 years, placebo
-−13%). Shallots also rise before Deepavali, but rise as much or more 13 weeks later, so that's seasonal.
+**Deepavali (2022 to 2026):** **shallots** (Indian regular, **+19%**, 3 of 5 years, placebo −13%)
+and **cauliflower** (**+24%**, 4 of 5 years, placebo +6%) stand out.
 
 **What this means:** the festive "price hike" people feel is concentrated in fresh produce for
-festive dishes (limes and grapes for Raya; tomatoes, brinjal and shallots for CNY), mostly in the
+festive dishes (limes and grapes for Raya; brinjal, onions and shallots for CNY), mostly in the
 last two weeks. Buying these 3 or more weeks ahead, or switching items, avoids most of it.
 
 **Caveats:** CNY falls in the northeast monsoon, which also hits vegetable supply, and a
-placebo check reduces but can't fully rule out weather effects. Five Raya and four CNY
+placebo check reduces but can't fully rule out weather effects. Three usable Raya and four CNY
 festivals is a small sample.
 
 *Chart idea:* a ranked bar chart of average pre-festival rise per item, with the placebo rise as a
@@ -201,7 +203,7 @@ line with a shaded 80% band, and a small table of each method's error.
 | Question | Method | SQL |
 |---|---|---|
 | Cheapest places | Each item's median price over 13 complete weeks (needs 4+ weeks), × basket quantity, summed only when every item is priced | `sql/04_insights.sql` §1 |
-| Festive spikes | Average of the 3 weeks before the festival vs the median of weeks −12 to −9; same calculation 13 weeks later as a placebo; items in 3+ years with 100+ shops | §2 |
+| Festive spikes | Average of the 3 weeks before the festival vs the median of weeks −12 to −9 (skipping weeks in another festival's run-up); same calculation in the first festival-free window 14+ weeks later as a placebo; items in 3+ years with 100+ shops | §2 |
 | Store types | Pairs of (store type, supermarket) for the same item, district and month; typical ratio = exp(median of log ratios) | §3 |
 | East vs West | Median of state medians per region, items sold in 2+ East and 8+ Peninsular states | §4 |
 | Forecast | Naive, seasonal naive, ETS and Holt-Winters backtested from 52 weekly starting points, MAPE over 1 to 8 weeks; 80% band from past errors | `src/forecast.py` |
