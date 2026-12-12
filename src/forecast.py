@@ -51,19 +51,25 @@ warnings.filterwarnings("ignore", category=RuntimeWarning)
 warnings.filterwarnings("ignore", category=UserWarning)
 
 
-def load_series(item_code: int, weekly: pd.DataFrame) -> pd.Series:
-    """Weekly national median for one item, complete weeks only, gaps filled by interpolation."""
-    s = weekly[weekly.item_code == item_code].set_index("week_start")["median_price"].sort_index()
-    complete = weekly[weekly.item_code == item_code].set_index("week_start")["n_days"].sort_index()
-    # Drop the first and last week if they are partial (fewer than 4 days of data).
-    if complete.iloc[0] < 4:
+def load_series(item_code: int, weekly: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
+    """Weekly national median for one item, complete weeks only, gaps filled by interpolation.
+
+    Returns the series and a True/False mask of which weeks were really observed (False = filled
+    in), so the backtest can score forecasts against real prices only.
+    """
+    # The newest week in the table is still being collected (same rule as the insights and the
+    # app), so it isn't used as an actual price.
+    weekly = weekly[weekly.week_start < weekly.week_start.max()]
+    item = weekly[weekly.item_code == item_code].set_index("week_start").sort_index()
+    s, days = item["median_price"], item["n_days"]
+    # Drop the first week if it is partial (fewer than 4 days of data).
+    if days.iloc[0] < 4:
         s = s.iloc[1:]
-    if complete.iloc[-1] < 4:
-        s = s.iloc[:-1]
     full_index = pd.date_range(s.index.min(), s.index.max(), freq="W-MON")
+    observed = pd.Series(full_index.isin(s.index), index=full_index)
     s = s.reindex(full_index).interpolate(method="linear")  # a few missing weeks (rice) are filled
-    s.index.name = "week_start"
-    return s.astype(float)
+    s.index.name = observed.index.name = "week_start"
+    return s.astype(float), observed
 
 
 def forecast(history: pd.Series, model: str, h: int = HORIZON) -> np.ndarray:
@@ -86,15 +92,22 @@ def forecast(history: pd.Series, model: str, h: int = HORIZON) -> np.ndarray:
     raise ValueError(model)
 
 
-def backtest(series: pd.Series) -> pd.DataFrame:
-    """Forecast from each of the last BACKTEST_WEEKS origins and record the errors."""
+def backtest(series: pd.Series, observed: pd.Series) -> pd.DataFrame:
+    """Forecast from each of the last BACKTEST_WEEKS origins and record the errors.
+
+    Weeks that were filled in by interpolation are not scored: comparing a forecast with a
+    straight line drawn between two real weeks would flatter the simple models.
+    """
     rows = []
     last_origin = len(series) - HORIZON          # the last origin whose 8 weeks are all known
     for origin in range(last_origin - BACKTEST_WEEKS + 1, last_origin + 1):
         history, future = series.iloc[:origin], series.iloc[origin:origin + HORIZON].to_numpy()
+        real = observed.iloc[origin:origin + HORIZON].to_numpy()
         for model in MODELS:
             pred = forecast(history, model)
             for step in range(HORIZON):
+                if not real[step]:
+                    continue
                 rows.append({
                     "model": model, "horizon": step + 1,
                     "actual": future[step], "forecast": pred[step],
@@ -110,10 +123,10 @@ def main() -> None:
     accuracy_rows, output_rows = [], []
 
     for item_code, label in ITEMS.items():
-        series = load_series(item_code, weekly)
+        series, observed = load_series(item_code, weekly)
         print(f"{label}: {len(series)} weeks, {series.index.min().date()} to {series.index.max().date()}")
 
-        bt = backtest(series)
+        bt = backtest(series, observed)
         by_h = bt.groupby(["model", "horizon"]).agg(mape=("ape", "mean"), n=("ape", "size")).reset_index()
         overall = bt.groupby("model").agg(mape=("ape", "mean"), n=("ape", "size")).reset_index()
         overall["horizon"] = "1-8"
@@ -126,7 +139,7 @@ def main() -> None:
         accuracy_rows.append(acc)
 
         # Recent actual prices, for the chart
-        recent = series.iloc[-52:]
+        recent = series.iloc[-52:][observed.iloc[-52:]]  # real weeks only, no filled-in ones
         for week, value in recent.items():
             output_rows.append({"item_code": item_code, "item": label, "week_start": week.date(),
                                 "kind": "actual", "model": "", "price": value,
