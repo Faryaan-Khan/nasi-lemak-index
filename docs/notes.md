@@ -40,8 +40,8 @@ with plain SQL on a laptop, and I wrote down every data quirk before cleaning an
 - `src/checks.py` checks the downloaded data: lookups not empty, the expected columns, no missing
   or zero prices, and the newest date is less than 14 days old.
 - `tests/test_download.py` tests the month-list logic (e.g. crossing New Year).
-- `.github/workflows/daily-update.yml` is a GitHub Action that runs every day at 10 pm Malaysia
-  time on GitHub's servers: download, tests, checks, then commit the updated summary tables.
+- `.github/workflows/daily-update.yml` is a GitHub Action that runs on GitHub's servers (now four
+  times a day, 9 pm, 3 am, 9 am and 3 pm Malaysia time; it started as once a night at 10 pm): download, tests, checks, then commit the updated summary tables.
 
 **Why these choices**
 - **Only fetch what changed.** Before downloading, the script asks the server for each file's
