@@ -248,7 +248,8 @@ different order (DuckDB works in parallel) changed the last cent between runs.
 | "Last quarter" = 13 complete weeks, item medians first, then add up the basket | One week can be patchy; a quarter is steadier and lets a place count if each item is priced in 4+ weeks |
 | Rank Peninsular states only for baskets | The basket's rice brand isn't sold in East Malaysia, so East Malaysia is compared item by item instead. Comparing different baskets would be unfair |
 | Festive rise = average of weeks -2 to 0 vs median of weeks -12 to -9 | Using the single highest week would flatter noisy items: the maximum of 9 random weeks is above 100 even with no festival |
-| **Placebo check**: same calculation 13 weeks after each festival | If an item rises just as much when nothing is celebrated, the "festive" rise is really seasonal or noise. This removed red grapes before CNY and shallots before Deepavali |
+| **Placebo check**: same calculation in the first window 14+ weeks after each festival that has no festival in it | If an item rises just as much when nothing is celebrated, the "festive" rise is really seasonal or noise. A fixed "13 weeks later" was tried first, but it put Deepavali's placebo on CNY and CNY's on Raya, so it was replaced. The fixed check shows tomatoes before CNY are seasonal |
+| Skip baseline weeks inside another festival's run-up | Raya's weeks -12 to -9 contained CNY in 2024 and 2025, which made Raya rises look smaller; those two Raya years drop out |
 | Only items seen in 3+ festival years with 100+ shops every week | Small samples and thin coverage create fake spikes |
 | Store-type premium vs supermarkets, same item + district + month | Like-for-like: otherwise a "premium" could just mean wet markets are in pricier districts |
 | Typical premium = exp(median of log ratios) | Treats +10% and -10% symmetrically and isn't pulled by extreme pairs |
@@ -258,7 +259,7 @@ different order (DuckDB works in parallel) changed the last cent between runs.
 1. Same Nasi Lemak basket: RM 20.81 in Kuala Muda (Kedah) vs RM 25.55 in Segambut (KL), 23% more.
 2. Kedah is the cheapest state; Putrajaya and KL the dearest. District gaps are about 2x state gaps.
 3. Most items don't move before festivals (median change 0%); spikes are in a few fresh items.
-4. Pre-Raya: red grapes +44%, limes +32% (5 of 5 years). Pre-CNY: tomatoes +61% (4 of 4 years).
+4. Pre-Raya: red grapes +43%, limes +32% (3 of 3 usable years). Pre-CNY: long brinjal +46%, shallots +31%; tomatoes rise about 60% but just as much in the placebo window.
 5. Wet markets are about 11% dearer than supermarkets like-for-like; hypermarkets cost about the same.
 6. East Malaysia is dearer for 63% of items (chillies about 2x) but seafood is about 20% cheaper.
 7. The Nasi Lemak basket costs about 11% more in 2026 than in 2022 (not an inflation measure).
@@ -270,8 +271,8 @@ different order (DuckDB works in parallel) changed the last cent between runs.
 - Basket quantities are illustrative assumptions.
 
 **Interview one-liner**
-"I didn't stop at 'tomatoes rise 61% before CNY'. I tested it against a placebo window 13 weeks
-later, which knocked out items that were just seasonal, and I compared store types strictly
+"I didn't stop at 'tomatoes rise 61% before CNY'. I tested it against a placebo window with no
+festival in it, which showed tomatoes jump just as much in a quiet month, and I compared store types strictly
 like-for-like, which showed wet markets are about 11% dearer than supermarkets, not cheaper."
 
 ## Phase 6: Forecast

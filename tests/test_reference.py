@@ -4,6 +4,7 @@ from them by sql/03_baskets_festive.sql.
 Run (PowerShell):  .\\.venv\\Scripts\\python.exe -m pytest
 """
 
+import os
 from datetime import date
 from pathlib import Path
 
@@ -100,3 +101,30 @@ def test_festive_index_is_100_around_the_baseline():
 def test_festive_window_offsets_in_range():
     lo, hi = rows(f"SELECT MIN(week_offset), MAX(week_offset) FROM '{p(MARTS / 'festive_window.csv')}'")[0]
     assert lo == -12 and hi <= 2
+
+
+def test_placebo_windows_contain_no_festival():
+    # sql/04_insights.sql picks a placebo week for every festival. Its whole window (13 weeks
+    # before to 2 weeks after) must be free of festivals, or the placebo measures another
+    # festival's run-up (a fixed "13 weeks later" put Deepavali's placebo on CNY).
+    sql = (ROOT / "sql" / "04_insights.sql").read_text(encoding="utf-8")
+    start = sql.index("CREATE OR REPLACE TEMP TABLE festival_weeks")
+    end = sql.index("CREATE OR REPLACE TEMP TABLE anchors")
+    con = duckdb.connect()
+    cwd = Path.cwd()
+    try:
+        os.chdir(ROOT)  # the SQL uses paths relative to the project folder
+        con.execute(sql[start:end])
+    finally:
+        os.chdir(cwd)
+    anchors = con.execute("SELECT COUNT(*) FROM placebo_anchors").fetchone()[0]
+    assert anchors == con.execute("SELECT COUNT(*) FROM festival_weeks").fetchone()[0]
+    clashes = con.execute(
+        """
+        SELECT p.festival, p.year, o.festival, o.year
+        FROM placebo_anchors AS p
+        JOIN festival_weeks AS o
+          ON o.festival_week BETWEEN p.anchor_week - 91 AND p.anchor_week + 14
+        """
+    ).fetchall()
+    assert clashes == []

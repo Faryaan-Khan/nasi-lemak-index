@@ -78,23 +78,46 @@ COPY (
 
 -- 2. Which items rise before each festival? -------------------------------------------------
 -- For every festival-year and item (national weekly medians):
---   baseline = median of weeks -12 to -9 (before festive buying)   [needs >= 3 of 4 weeks]
+--   baseline = median of weeks -12 to -9 (before festive buying)   [needs >= 3 clean weeks]
 --   pre      = average of weeks -2 to 0 (the run-up)                [needs >= 2 of 3 weeks]
 --   rise %   = pre / baseline - 1
 --   peak     = the week (-8 to 0) with the highest price
--- Placebo check: the same calculation anchored 13 weeks AFTER each festival, when nothing is
--- being celebrated. An item whose "rise" is just as big in the placebo window is seasonal or
--- noisy, not festive. net_rise_pct = festive rise - placebo rise.
+-- Placebo check: the same calculation anchored on a week when nothing is being celebrated. An
+-- item whose "rise" is just as big in the placebo window is seasonal or noisy, not festive.
+-- net_rise_pct = festive rise - placebo rise.
+--
+-- Malaysia's three festivals sit close together (CNY in Jan/Feb, Raya 1-3 months later, Deepavali
+-- about 3 months before CNY), so two guards keep one festival from leaking into another's numbers:
+--   * The placebo anchor is the first week 14 or more weeks after the festival whose whole window
+--     (weeks -13 to +2 around the anchor) contains no festival. A fixed "13 weeks later" put
+--     Deepavali's placebo on CNY (2022-2024) and CNY's placebo on Raya (2022, 2023).
+--   * Baseline weeks inside ANOTHER festival's run-up (its weeks -2 to 0) are skipped. Raya's
+--     weeks -12 to -9 contained CNY in 2024 and 2025, which made Raya rises look smaller.
 -- Only items seen in >= 3 festival years with >= 100 shops in every week are kept.
 
-CREATE OR REPLACE TEMP TABLE anchors AS
-SELECT festival, year, 'festival' AS kind,
-       CAST(date_trunc('week', CAST(date AS DATE)) AS DATE) AS anchor_week
-FROM read_csv('data/reference/festive_calendar.csv', header = true)
-UNION ALL
-SELECT festival, year, 'placebo' AS kind,
-       CAST(date_trunc('week', CAST(date AS DATE)) AS DATE) + 91 AS anchor_week   -- 13 weeks later
+CREATE OR REPLACE TEMP TABLE festival_weeks AS
+SELECT festival, year, CAST(date_trunc('week', CAST(date AS DATE)) AS DATE) AS festival_week
 FROM read_csv('data/reference/festive_calendar.csv', header = true);
+
+-- Weeks inside a festival's run-up (weeks -2 to 0, the same weeks as "pre"), which can't serve as
+-- another festival's baseline.
+CREATE OR REPLACE TEMP TABLE festive_weeks AS
+SELECT DISTINCT f.festival, f.year, CAST(f.festival_week + CAST(7 * t.k AS INTEGER) AS DATE) AS week_start
+FROM festival_weeks AS f, range(-2, 1) AS t(k);
+
+CREATE OR REPLACE TEMP TABLE placebo_anchors AS
+SELECT f.festival, f.year, MIN(CAST(f.festival_week + CAST(7 * t.k AS INTEGER) AS DATE)) AS anchor_week
+FROM festival_weeks AS f, range(14, 41) AS t(k)
+WHERE NOT EXISTS (
+    SELECT 1 FROM festival_weeks AS o
+    WHERE o.festival_week BETWEEN f.festival_week + CAST(7 * t.k - 91 AS INTEGER) AND f.festival_week + CAST(7 * t.k + 14 AS INTEGER)
+)
+GROUP BY ALL;
+
+CREATE OR REPLACE TEMP TABLE anchors AS
+SELECT festival, year, 'festival' AS kind, festival_week AS anchor_week FROM festival_weeks
+UNION ALL
+SELECT festival, year, 'placebo' AS kind, anchor_week FROM placebo_anchors;
 
 CREATE OR REPLACE TEMP TABLE runup AS
 SELECT a.festival, a.year, a.kind, n.item_code,
@@ -108,6 +131,11 @@ SELECT a.festival, a.year, a.kind, n.item_code,
 FROM anchors AS a
 JOIN 'data/marts/item_national_week.csv' AS n
   ON n.week_start BETWEEN a.anchor_week - 84 AND a.anchor_week
+ -- skip baseline weeks inside another festival's run-up (the run-up weeks are never affected)
+ AND NOT (n.week_start < a.anchor_week - 56
+          AND EXISTS (SELECT 1 FROM festive_weeks AS w
+                      WHERE w.week_start = n.week_start
+                        AND NOT (w.festival = a.festival AND w.year = a.year)))
 GROUP BY ALL
 HAVING baseline_weeks >= 3 AND pre_weeks >= 2;
 
