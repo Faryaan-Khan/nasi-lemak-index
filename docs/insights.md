@@ -63,8 +63,8 @@ Most items don't move before festivals at all: the typical item's price change i
 concentrated in a few fresh items:
 
 - **Before Hari Raya:** only 3 of 70 items rise 5% or more on average.
-- **Before Chinese New Year:** 22 of 183 items, the most of any festival.
-- **Before Deepavali:** 16 of 122 items.
+- **Before Chinese New Year:** 24 of 183 items, the most of any festival.
+- **Before Deepavali:** 12 of 122 items.
 
 To make sure these are festive and not just seasonal, each item was also measured in a **placebo
 window**: the same calculation in the first quiet stretch at least 14 weeks after the festival,
@@ -80,33 +80,33 @@ run-up are skipped, which leaves Raya with 3 usable years (2024 and 2025 had CNY
 
 Average rise in the three weeks before the festival, compared with the same item's price 9 to 12
 weeks before. "Years" means how many of the festivals since 2022 showed a rise of 5% or more.
-Figures from the national weekly table as of 11 Dec 2026; the nightly build keeps
+Figures from the national weekly table as of 13 Dec 2026; the nightly build keeps
 `data/marts/insight_festive_rise.csv` current.
 
 **Hari Raya Aidilfitri (2022, 2023, 2026)**
 
 | Item | Avg rise | Placebo | Years up 5%+ | Peaks |
 |---|---|---|---|---|
-| Red grapes (anggur merah) | **+43%** | −18% | 3 of 3 | Raya week |
+| Red grapes (anggur merah) | **+42%** | −18% | 3 of 3 | Raya week |
 | Lime (limau nipis) | **+32%** | −15% | 3 of 3 | Raya week |
-| Calamansi (limau kasturi) | **+24%** | −19% | 3 of 3 | Raya week |
+| Calamansi (limau kasturi) | **+24%** | −18% | 3 of 3 | Raya week |
 
 **Chinese New Year (2023 to 2026)**
 
 | Item | Avg rise | Placebo | Years up 5%+ | Peaks |
 |---|---|---|---|---|
-| Long brinjal (terung panjang) | **+46%** | −5% | 3 of 3 | CNY week |
-| Big onion, China | **+31%** | −12% | 4 of 4 | CNY week |
-| Shallots, Indian rose (bawang merah) | **+31%** | −14% | 3 of 4 | 1 week before |
-| Red grapes | **+28%** | −18% | 3 of 3 | CNY week |
-| Shallots, Indian regular | +21% | −12% | 2 of 4 | 1 week before |
-| Lime (limau nipis) | +19% | −15% | 4 of 4 | CNY week |
-| Tomato | +64% | +60% | 4 of 4 | Seasonal, not festive |
-| Red capsicum | +28% | +19% | 3 of 3 | Mostly seasonal |
+| Long brinjal (terung panjang) | **+45%** | −7% | 3 of 3 | CNY week |
+| Big onion, China | **+30%** | −10% | 4 of 4 | CNY week |
+| Shallots, Indian rose (bawang merah) | **+30%** | −15% | 3 of 4 | 1 week before |
+| Red grapes | **+27%** | −18% | 3 of 3 | CNY week |
+| Shallots, Indian regular | +23% | −12% | 2 of 4 | 1 week before |
+| Lime (limau nipis) | +13% | −15% | 3 of 4 | CNY week |
+| Tomato | +56% | +47% | 4 of 4 | Mostly seasonal |
+| Red capsicum | +27% | +19% | 3 of 3 | Mostly seasonal |
 | Seedless watermelon | +26% | +14% | 3 of 3 | Mostly seasonal |
 
-**Deepavali (2022 to 2026):** **shallots** (Indian regular, **+19%**, 3 of 5 years, placebo −13%)
-and **cauliflower** (**+24%**, 4 of 5 years, placebo +6%) stand out.
+**Deepavali (2022 to 2026):** **shallots** (Indian regular, **+13%**, 2 of 5 years, placebo −12%)
+and **cauliflower** (**+21%**, 4 of 5 years, placebo +7%) stand out.
 
 **What this means:** the festive "price hike" people feel is concentrated in fresh produce for
 festive dishes (limes and grapes for Raya; brinjal, onions and shallots for CNY), mostly in the
@@ -146,7 +146,10 @@ premium vs supermarkets (0% line in the middle).
 Comparing the **same items** sold in both regions over the last quarter (216 items):
 
 - **136 items (63%) cost more in East Malaysia**, 51 cost less, 29 cost the same. Median gap:
-  **+3.3%**.
+  **+3.4%**. (The small drop from the earlier +3.6% is split evenly: counting each shop once per week takes
+  0.1 point off, and the per-region outlier limits take the other 0.1 point, since they raise some
+  East items, such as chillies and dry bihun, but also flag more Peninsular prices. See notes.md,
+  Phase 2.)
 - **Fresh produce is where the gap is:** a median of **+9%**. Long red chillies cost **126% more**
   (RM 29.42 vs RM 13.00 a kg), green chillies 96% more, cabbages 55 to 60% more, and red grapes 63%
   more.
