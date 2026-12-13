@@ -62,9 +62,12 @@ Most items don't move before festivals at all: the typical item's price change i
 **0%**. Price-controlled staples (rice, sugar, cooking oil, flour) stay flat. The spikes are
 concentrated in a few fresh items:
 
-- **Before Hari Raya:** only 3 of 70 items rise 5% or more on average.
-- **Before Chinese New Year:** 22 of 183 items, the most of any festival.
-- **Before Deepavali:** 16 of 122 items.
+- **Before Hari Raya:** only 4 of 117 items rise 5% or more on average.
+- **Before Chinese New Year:** 26 of 305 items, the most of any festival.
+- **Before Deepavali:** 18 of 294 items.
+
+Weeks priced by under a quarter of an item's usual shops are left out (see `is_thin` in
+`item_national_week`). Before this rule, one such week was enough to drop an item from a festival.
 
 To make sure these are festive and not just seasonal, each item was also measured in a **placebo
 window**: the same calculation in the first quiet stretch at least 14 weeks after the festival,
@@ -95,6 +98,7 @@ Figures from the national weekly table as of 11 Dec 2026; the nightly build keep
 
 | Item | Avg rise | Placebo | Years up 5%+ | Peaks |
 |---|---|---|---|---|
+| Round brinjal (terung bulat) | **+68%** | −11% | 3 of 3 | CNY week |
 | Long brinjal (terung panjang) | **+46%** | −5% | 3 of 3 | CNY week |
 | Big onion, China | **+31%** | −12% | 4 of 4 | CNY week |
 | Shallots, Indian rose (bawang merah) | **+31%** | −14% | 3 of 4 | 1 week before |
