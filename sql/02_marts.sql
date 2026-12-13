@@ -42,17 +42,27 @@ WHERE week_start > (SELECT MAX(week_start) FROM usable) - INTERVAL 104 WEEK;
 -- One price per shop, item and week: the median of that shop's prices that week.
 -- Built once and reused by the national, state and district tables. It also makes those tables
 -- cheaper: counting shops becomes COUNT(*) instead of COUNT(DISTINCT premise_code).
-CREATE OR REPLACE TEMP TABLE shop_week AS
-SELECT item_code, premise_code, state, district, region, week_start,
-       median(price) AS shop_price,
-       COUNT(*)      AS n_prices
-FROM usable
-GROUP BY ALL;
+-- Memory: this is tens of millions of groups over the full history, and a median keeps every
+-- price of its group until the end. In one query it needed more than 20 GB of temporary disk on
+-- a GitHub runner, so it is built in 4 slices of items (item_code modulo 4) with whole-number
+-- keys only; state, district and region are joined afterwards from the shop lookup.
+CREATE OR REPLACE TEMP TABLE shop_week (
+    item_code INTEGER, premise_code INTEGER, week_start DATE, shop_price DOUBLE, n_prices BIGINT
+);
+INSERT INTO shop_week SELECT item_code, premise_code, week_start, median(price), COUNT(*)
+FROM usable WHERE item_code % 4 = 0 GROUP BY ALL;
+INSERT INTO shop_week SELECT item_code, premise_code, week_start, median(price), COUNT(*)
+FROM usable WHERE item_code % 4 = 1 GROUP BY ALL;
+INSERT INTO shop_week SELECT item_code, premise_code, week_start, median(price), COUNT(*)
+FROM usable WHERE item_code % 4 = 2 GROUP BY ALL;
+INSERT INTO shop_week SELECT item_code, premise_code, week_start, median(price), COUNT(*)
+FROM usable WHERE item_code % 4 = 3 GROUP BY ALL;
 
 CREATE OR REPLACE TEMP VIEW shop_week_recent AS
-SELECT *
-FROM shop_week
-WHERE week_start > (SELECT MAX(week_start) FROM shop_week) - INTERVAL 104 WEEK;
+SELECT w.*, p.state, p.district, p.region
+FROM shop_week AS w
+JOIN read_parquet('data/staging/dim_premise.parquet') AS p USING (premise_code)
+WHERE w.week_start > (SELECT MAX(week_start) FROM shop_week) - INTERVAL 104 WEEK;
 
 
 -- 1. Item lookup (only items that actually have prices) --------------------------------
@@ -140,18 +150,19 @@ COPY (
 -- One price per shop and month first (the median of its prices that month), as for the weeks.
 COPY (
     WITH shop_month AS (
-        SELECT item_code, premise_code, premise_type, state, district, region, month,
+        SELECT item_code, premise_code, month,
                median(price) AS shop_price,
                COUNT(*)      AS n_prices
         FROM recent
         GROUP BY ALL
     )
-    SELECT item_code, premise_type, state, district, region, month,
+    SELECT item_code, p.premise_type, p.state, p.district, p.region, month,
            round(median(shop_price), 2) AS median_price,
            SUM(n_prices)                AS n_obs,
            COUNT(*)                     AS n_shops
     FROM shop_month
-    GROUP BY item_code, premise_type, state, district, region, month
+    JOIN read_parquet('data/staging/dim_premise.parquet') AS p USING (premise_code)
+    GROUP BY item_code, p.premise_type, p.state, p.district, p.region, month
     HAVING COUNT(*) >= 3
     ORDER BY item_code, state, district, month, premise_type
 ) TO 'data/marts/item_premisetype_district_month.parquet' (FORMAT PARQUET, COMPRESSION ZSTD);
