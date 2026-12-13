@@ -125,8 +125,13 @@ SELECT a.festival, a.year, a.kind, n.item_code,
        COUNT(*)               FILTER (WHERE n.week_start BETWEEN a.anchor_week - 84 AND a.anchor_week - 63) AS baseline_weeks,
        AVG(n.median_price)    FILTER (WHERE n.week_start BETWEEN a.anchor_week - 14 AND a.anchor_week)      AS pre,
        COUNT(*)               FILTER (WHERE n.week_start BETWEEN a.anchor_week - 14 AND a.anchor_week)      AS pre_weeks,
-       arg_max(CAST((n.week_start - a.anchor_week) / 7 AS INTEGER), n.median_price)
+       -- peak_week: the week (0 = festival week) with the highest price in weeks -8 to 0. When
+       -- several weeks share the top price, the earliest is taken, so the result is the same
+       -- every run; peak_tied records that a tie happened.
+       arg_max(CAST((n.week_start - a.anchor_week) / 7 AS INTEGER),
+               [n.median_price, -CAST((n.week_start - a.anchor_week) / 7 AS INTEGER)])
                               FILTER (WHERE n.week_start BETWEEN a.anchor_week - 56 AND a.anchor_week)      AS peak_week,
+       list(n.median_price)   FILTER (WHERE n.week_start BETWEEN a.anchor_week - 56 AND a.anchor_week)      AS peak_window,
        MIN(n.n_shops)                                                                                       AS min_shops
 FROM anchors AS a
 JOIN 'data/marts/item_national_week.csv' AS n
@@ -146,6 +151,8 @@ COPY (
                AVG(100 * (pre / baseline - 1))            AS avg_rise_pct,
                SUM((pre / baseline - 1 >= 0.05)::INT)     AS years_up_5pct,
                median(peak_week)                          AS median_peak_week,
+               SUM((list_count(list_filter(peak_window, lambda x: x = list_max(peak_window))) > 1)::INT)
+                                                          AS years_peak_tied,
                MIN(min_shops)                             AS min_shops
         FROM runup WHERE kind = 'festival'
         GROUP BY ALL
@@ -159,7 +166,7 @@ COPY (
            round(f.avg_rise_pct, 1)                       AS avg_rise_pct,
            round(p.placebo_rise_pct, 1)                   AS placebo_rise_pct,
            round(f.avg_rise_pct - p.placebo_rise_pct, 1)  AS net_rise_pct,
-           f.median_peak_week, f.years_up_5pct, f.min_shops
+           f.median_peak_week, f.years_peak_tied, f.years_up_5pct, f.min_shops
     FROM fest AS f
     JOIN placebo AS p USING (festival, item_code)
     JOIN read_csv('data/marts/dim_item.csv', header = true) AS i USING (item_code)

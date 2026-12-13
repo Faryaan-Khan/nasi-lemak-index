@@ -50,7 +50,7 @@ Checked on the last 24 months (Dec 2024 to Nov 2026, 47,365,287 rows). Details i
 | 6 | **No cooked food in recent data**: restaurants, food courts and medan selera are in the lookup but have 0 prices in these 24 months. | Nothing to do; noted for the dashboard |
 | 7 | **100x typos**: e.g. baby formula at RM 8,245 vs a RM 79 median (missing decimal point). | Flagged `is_outlier`; `price_to_median` shows the ratio |
 | 8 | **Price-controlled items** (eggs): most shops charge the same price, so IQR is often 0. | Outlier spread has a floor of 10% of the median |
-| 9 | No duplicate (date, shop, item) rows; no null or zero prices. | None needed |
+| 9 | No null or zero prices. Files from 2023 on have no repeated (date, shop, item) rows, but some 2022 months repeat them (e.g. at least 130 rows in Aug 2022). | Repeats collapsed to one row (median price) in `01_clean.sql` |
 
 ## Clean table: `data/staging/prices_clean.parquet`
 | column | meaning |

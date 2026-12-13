@@ -77,3 +77,11 @@ def test_national_quantiles_in_order():
         "WHERE NOT (p25_price <= median_price AND median_price <= p75_price)"
     )
     assert bad == 0
+
+
+@pytest.mark.skipif(not (MARTS / "insight_festive_rise.csv").exists(), reason="run src/build.py first")
+def test_peak_ties_never_exceed_years():
+    cols = {c[0] for c in CON.execute(f"DESCRIBE SELECT * FROM '{path('insight_festive_rise.csv')}'").fetchall()}
+    if "years_peak_tied" not in cols:
+        pytest.skip("marts built before the tie count; rebuild with src/build.py")
+    assert one(f"SELECT COUNT(*) FROM '{path('insight_festive_rise.csv')}' WHERE years_peak_tied > years") == 0

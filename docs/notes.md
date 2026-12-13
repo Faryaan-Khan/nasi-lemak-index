@@ -99,6 +99,7 @@ and refuses to publish if data-quality checks fail."
 | **Flag** outliers, never delete | The decision stays visible and reversible; marts simply filter `NOT is_outlier` |
 | Outlier = more than 3 x spread from the item's monthly median | Medians and IQR aren't pulled around by the typos themselves |
 | Spread = larger of IQR and 10% of median | Price-controlled items (eggs) often have IQR = 0, which would flag a 10-sen difference |
+| Repeated (date, shop, item) rows collapsed to one (median price) | Some 2022 files list the same shop's price for an item two or more times on one day, which counted that shop extra |
 | Add `region` (East = Sabah, Sarawak, Labuan) | Needed for the "is East Malaysia more expensive?" question |
 | Add `week_start` and `month` | Phase 3 marts group by these |
 
@@ -249,6 +250,7 @@ different order (DuckDB works in parallel) changed the last cent between runs.
 | Rank Peninsular states only for baskets | The basket's rice brand isn't sold in East Malaysia, so East Malaysia is compared item by item instead. Comparing different baskets would be unfair |
 | Festive rise = average of weeks -2 to 0 vs median of weeks -12 to -9 | Using the single highest week would flatter noisy items: the maximum of 9 random weeks is above 100 even with no festival |
 | **Placebo check**: same calculation in the first window 14+ weeks after each festival that has no festival in it | If an item rises just as much when nothing is celebrated, the "festive" rise is really seasonal or noise. A fixed "13 weeks later" was tried first, but it put Deepavali's placebo on CNY and CNY's on Raya, so it was replaced. The fixed check shows tomatoes before CNY are seasonal |
+| **Peak week = the first week at the top price** (from 8 weeks before); `years_peak_tied` counts years where the top price lasted more than one week | Weekly medians are often round prices, so the top is shared by several weeks in most item-years. DuckDB's `arg_max` picks any of them, so the peak week could change from run to run; taking the earliest makes it stable and says when the price got there |
 | Skip baseline weeks inside another festival's run-up | Raya's weeks -12 to -9 contained CNY in 2024 and 2025, which made Raya rises look smaller; those two Raya years drop out |
 | Only items seen in 3+ festival years with 100+ shops every week | Small samples and thin coverage create fake spikes |
 | Store-type premium vs supermarkets, same item + district + month | Like-for-like: otherwise a "premium" could just mean wet markets are in pricier districts |

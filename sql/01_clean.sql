@@ -42,6 +42,16 @@ WHERE premise_code > 0
   AND state IS NOT NULL;
 
 
+-- 2b. One price per shop, item and day ----------------------------------------------------
+-- Some 2022 files repeat the same (date, shop, item) row, so one shop's price counted two or more
+-- times. Repeats are collapsed to one row; if their prices differ, the median is kept.
+-- Files from 2023 on have no repeats, so this changes nothing there.
+CREATE OR REPLACE TEMP VIEW raw_dedup AS
+SELECT CAST(date AS DATE) AS date, premise_code, item_code, median(price) AS price
+FROM read_parquet('data/raw/pricecatcher_*.parquet')
+GROUP BY ALL;
+
+
 -- 3. Monthly price statistics per item --------------------------------------------------
 -- For each item in each month: the median and the middle-50% range (Q1 to Q3).
 -- These are used to decide whether a single price looks wrong.
@@ -53,7 +63,7 @@ SELECT
     median(price)                AS median_price,
     quantile_cont(price, 0.75)   AS q3,
     COUNT(*)                     AS n_obs
-FROM read_parquet('data/raw/pricecatcher_*.parquet')
+FROM raw_dedup
 GROUP BY ALL;
 
 
@@ -69,7 +79,7 @@ GROUP BY ALL;
 -- because we can't name those items but shouldn't pretend they don't exist.
 COPY (
     SELECT
-        CAST(f.date AS DATE)        AS date,         -- 2022 files store date as a midnight TIMESTAMP
+        f.date,                                      -- already a DATE (2022 files store a midnight TIMESTAMP)
         CAST(date_trunc('week', f.date) AS DATE)  AS week_start,   -- weeks start on Monday
         CAST(date_trunc('month', f.date) AS DATE) AS month,
         f.premise_code,
@@ -89,7 +99,7 @@ COPY (
         (f.price < s.median_price - 3 * greatest(s.q3 - s.q1, 0.10 * s.median_price)
          OR f.price > s.median_price + 3 * greatest(s.q3 - s.q1, 0.10 * s.median_price))
                                              AS is_outlier
-    FROM read_parquet('data/raw/pricecatcher_*.parquet') AS f
+    FROM raw_dedup AS f
     JOIN dim_premise AS p
         ON f.premise_code = p.premise_code                 -- drops placeholder shop -1 (156 rows, 2022-23) and
                                                            -- shops missing from the lookup (273 rows, 2024)

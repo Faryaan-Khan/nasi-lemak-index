@@ -1,0 +1,90 @@
+# Preview how a pull request moves the published numbers.
+#
+# On a pull request that changes how the numbers are made (SQL, build or forecast), this builds
+# every summary table twice from the same raw data, once with the base branch's code and once with
+# the pull request's, and posts a comparison as a comment on the pull request (and in the run
+# summary). It commits nothing and does not touch the data-latest release.
+#
+# The raw files come from the cache the Daily data update keeps, so only new months download.
+
+name: Preview numbers
+
+on:
+  pull_request:
+    paths:
+      - "sql/**"
+      - "src/build.py"
+      - "src/forecast.py"
+      - ".github/workflows/preview-numbers.yml"
+      - ".github/scripts/compare_marts.py"
+      - ".github/scripts/summarise_staging.py"
+
+permissions: {} # nothing by default; the job below asks only for what it needs
+
+concurrency:
+  group: preview-numbers-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    # Only for branches in this repository: the job writes a comment, which a fork can't be given.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      pull-requests: write # post the comparison as a comment
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the base branch is needed too
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-pipeline.txt
+
+      - name: Install pinned libraries
+        run: pip install -r requirements-pipeline.txt tabulate==0.9.0
+
+      - name: Restore previously downloaded raw files (read only)
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: data/raw
+          key: pricecatcher-raw-preview
+          restore-keys: pricecatcher-raw-
+
+      - name: Download new or changed files
+        run: python src/download.py --all
+
+      - name: Build with the base branch's code
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git worktree add ../base "origin/$BASE_REF"
+          mkdir -p ../base/data
+          ln -s "$PWD/data/raw" ../base/data/raw
+          cd ../base
+          python src/build.py
+          python src/forecast.py
+          python "$GITHUB_WORKSPACE/.github/scripts/summarise_staging.py" staging_summary.json
+          rm -rf data/staging # free disk before the second build
+
+      - name: Build with this pull request's code
+        run: |
+          python src/build.py
+          python src/forecast.py
+          python .github/scripts/summarise_staging.py staging_summary.json
+
+      - name: Compare
+        run: |
+          python .github/scripts/compare_marts.py ../base . > preview.md
+          cat preview.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Post the comparison on the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh api "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" -F body=@preview.md
