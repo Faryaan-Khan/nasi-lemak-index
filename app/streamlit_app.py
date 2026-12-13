@@ -571,7 +571,11 @@ def page_festive() -> None:
                       legend=dict(orientation="h", x=0, y=1.0, yanchor="bottom", title=""),
                       **{**CHART, "margin": dict(l=10, r=40, t=50, b=10)})
     card.plotly_chart(fig, width="stretch", config=PLOTLY_CONFIG, theme=None)
-    card.caption(f"Up to {years_total} festivals since 2022 is a small sample; CNY also falls in the monsoon.")
+    note = f"Up to {years_total} festivals since 2022 is a small sample; CNY also falls in the monsoon."
+    if festival == "Hari Raya Aidilfitri":
+        note += (f" Raya uses {years_total} years: in 2024 and 2025 its baseline weeks fell in the CNY "
+                 "run-up, so those years are left out.")
+    card.caption(note)
 
     card2 = st.container(key="card_festive_item")
     with card2:

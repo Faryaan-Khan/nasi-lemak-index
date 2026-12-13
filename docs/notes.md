@@ -325,6 +325,9 @@ like-for-like, which showed wet markets are about 11% dearer than supermarkets, 
   yearly seasonality), all from statsmodels.
 - **Backtest:** pretend it's each week of the last year (52 starting points), forecast 8 weeks,
   compare with what really happened. Score = MAPE (on average, how many % off).
+- **Only complete weeks count as actual prices:** the newest week and any other short weeks at
+  the end of the table (fewer than 7 days of data across all items) are left out, so forecasts are
+  never scored against half a week.
 - **80% band:** from each model's own backtest errors at that horizon ("8 times out of 10, the real
   price was inside this range"). It needs no statistical assumptions and it corrects for any
   model that tends to be too high or too low.

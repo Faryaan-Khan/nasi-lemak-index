@@ -51,15 +51,30 @@ warnings.filterwarnings("ignore", category=RuntimeWarning)
 warnings.filterwarnings("ignore", category=UserWarning)
 
 
+def complete_weeks(weekly: pd.DataFrame) -> pd.DataFrame:
+    """Drop the weeks at the end of the table that aren't complete yet.
+
+    The newest week is always still being collected. The week before it can be short too (e.g. on
+    11 Dec 2026 the last two weeks each had 5 days of data), and a short week's median used as an
+    "actual" price would score the forecasts against half a week. So every week after the last one
+    with all 7 days of data (counted over all items, since some items are priced only once or twice
+    a week) is left out.
+    """
+    weekly = weekly[weekly.week_start < weekly.week_start.max()]
+    days = weekly.groupby("week_start")["n_days"].max()
+    full = days[days >= 7]
+    if full.empty:
+        return weekly
+    return weekly[weekly.week_start <= full.index.max()]
+
+
 def load_series(item_code: int, weekly: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
     """Weekly national median for one item, complete weeks only, gaps filled by interpolation.
 
     Returns the series and a True/False mask of which weeks were really observed (False = filled
     in), so the backtest can score forecasts against real prices only.
     """
-    # The newest week in the table is still being collected (same rule as the insights and the
-    # app), so it isn't used as an actual price.
-    weekly = weekly[weekly.week_start < weekly.week_start.max()]
+    weekly = complete_weeks(weekly)
     item = weekly[weekly.item_code == item_code].set_index("week_start").sort_index()
     # Weeks priced by under a quarter of the usual shops are treated like missing weeks: filled in
     # as history but never scored.
