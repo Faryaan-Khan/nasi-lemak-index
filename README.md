@@ -49,10 +49,11 @@ write-up with methods and caveats: [`docs/insights.md`](docs/insights.md).
    RM 20.81 in Kuala Muda (Kedah) and RM 25.55 in Segambut (KL), **23% more**. For a family basket
    the gap is RM 29 a week, about RM 1,500 a year.
 2. **Festive spikes are real but narrow.** Most items don't move at all before festivals. The ones
-   that do are festive cooking produce: **red grapes +43% and limes +32% before Raya**, **long
-   brinjal +46% and shallots +31% before CNY**, **shallots +19% before Deepavali**. Each was checked
+   that do are festive cooking produce: **red grapes +42% and limes +32% before Raya**, **long
+   brinjal +45% and shallots +30% before CNY**, **shallots +13% before Deepavali**. Each was checked
    against a placebo window in a quiet stretch of the year with no festival in it. Tomatoes jump
-   about 60% before CNY, but they jump just as much in the quiet window, so that's seasonal.
+   about 56% before CNY, but they jump nearly as much (47%) in the quiet window, so that's mostly
+   seasonal.
 3. **Wet markets aren't the cheap option.** Like-for-like (same item, same district, same month),
    wet markets charge about **11% more** than supermarkets, and 34% more for dry goods like onions
    and garlic. Hypermarkets cost about the same as supermarkets.
@@ -100,8 +101,11 @@ flowchart LR
   DuckDB directly on parquet files. No database server, no loading 130M rows into pandas.
 - **Thin, trustworthy marts.** Power BI and Streamlit only read small pre-aggregated tables in
   `data/marts/`. Figures use **medians**, and each one carries the observation count behind it.
-- **Outliers are flagged, not deleted.** Unit mix-ups and typos are marked per item and month so
-  the decision is visible and reversible.
+- **Outliers are flagged, not deleted.** Unit mix-ups and typos are marked per item, month and
+  region (Peninsular Malaysia, Sabah with Labuan, Sarawak), so ordinary East Malaysia prices
+  aren't mistaken for typos. The decision stays visible and reversible.
+- **One price per shop.** Each shop's median for the week or month comes first, then the median
+  across shops, so a shop priced every day doesn't outweigh one priced once.
 
 ## Daily auto-refresh
 
@@ -228,7 +232,8 @@ measuring inflation. The Consumer Price Index (CPI) is Malaysia's official infla
 - Restaurants and food courts appear as shop types but have no prices since 2022, so
   the analysis covers grocery retail only (supermarkets, hypermarkets, minimarts, wet markets,
   sundry shops).
-- 0.71% of prices are flagged as outliers (typos, unit mix-ups) and left out of the figures; 1.9%
+- About 0.7% of prices are flagged as outliers (typos, unit mix-ups) and left out of the figures
+  (0.69% in Peninsular Malaysia, 0.66% in Sabah and Labuan, 0.58% in Sarawak); 1.9%
   have item codes the government lookup doesn't name, so they're excluded from item-level results.
 
 More detail in [`docs/schema.md`](docs/schema.md) and [`docs/notes.md`](docs/notes.md).

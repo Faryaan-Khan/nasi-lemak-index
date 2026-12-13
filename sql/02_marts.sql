@@ -5,8 +5,12 @@
 -- Rules used in every mart
 --   * Only named items (item_known) and only prices NOT flagged as outliers.
 --   * Medians, not means: one shop's typo can't drag a median around.
+--   * One price per shop first: each shop's median for the week (or month), then the median
+--     across shops. Shops are priced on different numbers of days (once to seven times a week),
+--     and a plain median over every price let the shops priced most often count the most.
 --   * A figure is only kept when at least 3 different shops back it (n_shops >= 3),
 --     and every row carries its counts (n_obs = prices, n_shops = shops) so users can judge it.
+--     median_price, p25_price and p75_price are taken over the shops' own medians.
 --   * Text (item names, units, categories) lives in dim_item; marts keep item_code only, which
 --     keeps them small. Join on item_code in Power BI.
 --
@@ -34,6 +38,31 @@ CREATE OR REPLACE TEMP VIEW recent AS
 SELECT *
 FROM usable
 WHERE week_start > (SELECT MAX(week_start) FROM usable) - INTERVAL 104 WEEK;
+
+-- One price per shop, item and week: the median of that shop's prices that week.
+-- Built once and reused by the national, state and district tables. It also makes those tables
+-- cheaper: counting shops becomes COUNT(*) instead of COUNT(DISTINCT premise_code).
+-- Memory: this is tens of millions of groups over the full history, and a median keeps every
+-- price of its group until the end. In one query it needed more than 20 GB of temporary disk on
+-- a GitHub runner, so it is built in 4 slices of items (item_code modulo 4) with whole-number
+-- keys only; state, district and region are joined afterwards from the shop lookup.
+CREATE OR REPLACE TEMP TABLE shop_week (
+    item_code INTEGER, premise_code INTEGER, week_start DATE, shop_price DOUBLE, n_prices BIGINT
+);
+INSERT INTO shop_week SELECT item_code, premise_code, week_start, median(price), COUNT(*)
+FROM usable WHERE item_code % 4 = 0 GROUP BY ALL;
+INSERT INTO shop_week SELECT item_code, premise_code, week_start, median(price), COUNT(*)
+FROM usable WHERE item_code % 4 = 1 GROUP BY ALL;
+INSERT INTO shop_week SELECT item_code, premise_code, week_start, median(price), COUNT(*)
+FROM usable WHERE item_code % 4 = 2 GROUP BY ALL;
+INSERT INTO shop_week SELECT item_code, premise_code, week_start, median(price), COUNT(*)
+FROM usable WHERE item_code % 4 = 3 GROUP BY ALL;
+
+CREATE OR REPLACE TEMP VIEW shop_week_recent AS
+SELECT w.*, p.state, p.district, p.region
+FROM shop_week AS w
+JOIN read_parquet('data/staging/dim_premise.parquet') AS p USING (premise_code)
+WHERE w.week_start > (SELECT MAX(week_start) FROM shop_week) - INTERVAL 104 WEEK;
 
 
 -- 1. Item lookup (only items that actually have prices) --------------------------------
@@ -67,14 +96,14 @@ COPY (
 CREATE OR REPLACE TEMP TABLE national_prices AS
 SELECT item_code,
        week_start,
-       round(median(price), 2)          AS median_price,
-       quantile_disc(price, 0.25)       AS p25_price,  -- an actual observed price (no interpolation), so results are identical on every computer
-       quantile_disc(price, 0.75)       AS p75_price,
-       COUNT(*)                         AS n_obs,
-       COUNT(DISTINCT premise_code)     AS n_shops
-FROM usable
-GROUP BY ALL
-HAVING COUNT(DISTINCT premise_code) >= 3;
+       round(median(shop_price), 2)     AS median_price,
+       quantile_disc(shop_price, 0.25)  AS p25_price,  -- one of the shops' own medians (no interpolation), so results are identical on every computer
+       quantile_disc(shop_price, 0.75)  AS p75_price,
+       SUM(n_prices)                    AS n_obs,
+       COUNT(*)                         AS n_shops
+FROM shop_week
+GROUP BY item_code, week_start
+HAVING COUNT(*) >= 3;
 
 CREATE OR REPLACE TEMP TABLE national_days AS
 SELECT item_code, week_start,
@@ -93,12 +122,12 @@ COPY (
 -- 4. State weekly median per item (for the state map) --------------------------------------
 COPY (
     SELECT item_code, state, region, week_start,
-           round(median(price), 2)      AS median_price,
-           COUNT(*)                     AS n_obs,
-           COUNT(DISTINCT premise_code) AS n_shops
-    FROM recent
-    GROUP BY ALL
-    HAVING COUNT(DISTINCT premise_code) >= 3
+           round(median(shop_price), 2) AS median_price,
+           SUM(n_prices)                AS n_obs,
+           COUNT(*)                     AS n_shops
+    FROM shop_week_recent
+    GROUP BY item_code, state, region, week_start
+    HAVING COUNT(*) >= 3
     ORDER BY item_code, state, week_start
 ) TO 'data/marts/item_state_week.parquet' (FORMAT PARQUET, COMPRESSION ZSTD);
 
@@ -106,25 +135,34 @@ COPY (
 -- 5. District weekly median per item (the main table: "where is it cheapest?") ----------
 COPY (
     SELECT item_code, state, district, region, week_start,
-           round(median(price), 2)      AS median_price,
-           COUNT(*)                     AS n_obs,
-           COUNT(DISTINCT premise_code) AS n_shops
-    FROM recent
-    GROUP BY ALL
-    HAVING COUNT(DISTINCT premise_code) >= 3
+           round(median(shop_price), 2) AS median_price,
+           SUM(n_prices)                AS n_obs,
+           COUNT(*)                     AS n_shops
+    FROM shop_week_recent
+    GROUP BY item_code, state, district, region, week_start
+    HAVING COUNT(*) >= 3
     ORDER BY item_code, state, district, week_start
 ) TO 'data/marts/item_district_week.parquet' (FORMAT PARQUET, COMPRESSION ZSTD);
 
 
 -- 6. Store-type monthly median per item and district (for the store-type premium) -------
 -- Like-for-like comparison happens later: same item, same district, same month, different type.
+-- One price per shop and month first (the median of its prices that month), as for the weeks.
 COPY (
-    SELECT item_code, premise_type, state, district, region, month,
-           round(median(price), 2)      AS median_price,
-           COUNT(*)                     AS n_obs,
-           COUNT(DISTINCT premise_code) AS n_shops
-    FROM recent
-    GROUP BY ALL
-    HAVING COUNT(DISTINCT premise_code) >= 3
+    WITH shop_month AS (
+        SELECT item_code, premise_code, month,
+               median(price) AS shop_price,
+               COUNT(*)      AS n_prices
+        FROM recent
+        GROUP BY ALL
+    )
+    SELECT item_code, p.premise_type, p.state, p.district, p.region, month,
+           round(median(shop_price), 2) AS median_price,
+           SUM(n_prices)                AS n_obs,
+           COUNT(*)                     AS n_shops
+    FROM shop_month
+    JOIN read_parquet('data/staging/dim_premise.parquet') AS p USING (premise_code)
+    GROUP BY item_code, p.premise_type, p.state, p.district, p.region, month
+    HAVING COUNT(*) >= 3
     ORDER BY item_code, state, district, month, premise_type
 ) TO 'data/marts/item_premisetype_district_month.parquet' (FORMAT PARQUET, COMPRESSION ZSTD);
