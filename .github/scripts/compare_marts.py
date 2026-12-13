@@ -33,12 +33,18 @@ try:
     h = json.loads((HEAD / "staging_summary.json").read_text())
     reg = pd.DataFrame(b["by_region"]).merge(pd.DataFrame(h["by_region"]), on="area", suffixes=(" main", " PR"))
     out.append("### Prices flagged as outliers, by area\n")
-    table(reg[["area", "prices main", "flagged_pct main", "flagged_pct PR", "flagged_high_pct main", "flagged_high_pct PR"]])
+    table(reg[["area", "prices main", "prices PR", "flagged_pct main", "flagged_pct PR", "flagged_high_pct main", "flagged_high_pct PR"]])
     ei = pd.DataFrame(b["east_items"]).merge(pd.DataFrame(h["east_items"]), on=["item_code", "item"], how="outer", suffixes=(" main", " PR"))
     out.append("### East Malaysia items most often flagged on main (500+ prices)\n")
     table(ei.sort_values("flagged_pct main", ascending=False).head(8))
 except (FileNotFoundError, KeyError) as e:
     out.append(f"(Outlier summary not available: {e})\n")
+try:
+    yr = pd.DataFrame(b["by_year"]).merge(pd.DataFrame(h["by_year"]), on="year", suffixes=(" main", " PR"))
+    out.append("### Clean price rows by year (rows vs distinct shop-item-days)\n")
+    table(yr)
+except (NameError, KeyError) as e:
+    out.append(f"(Yearly row counts not available: {e})\n")
 
 # 2. National weekly medians
 k = ["item_code", "week_start"]
@@ -84,6 +90,9 @@ f = fb.merge(fh, on=["festival", "item_code", "item"], how="outer", suffixes=(" 
 f["move"] = (f["net_rise_pct PR"] - f["net_rise_pct main"]).abs()
 out.append("Biggest moves in net rise (rise minus placebo):\n")
 table(f.sort_values("move", ascending=False).head(10)[["festival", "item", "avg_rise_pct main", "avg_rise_pct PR", "placebo_rise_pct main", "placebo_rise_pct PR", "net_rise_pct main", "net_rise_pct PR"]])
+if "median_peak_week main" in f:
+    moved = (f["median_peak_week main"] != f["median_peak_week PR"]) & f["median_peak_week PR"].notna()
+    out.append(f"- Rows whose median peak week changed: {int(moved.sum())} of {int(f['median_peak_week PR'].notna().sum())}.\n")
 up = f[(f["avg_rise_pct main"] >= 5) | (f["avg_rise_pct PR"] >= 5)]
 out.append("Items that rise 5% or more on average with either build (what docs/insights.md reports):\n")
 cols = ["festival", "item"] + [f"{c} {b}" for c in ("avg_rise_pct", "placebo_rise_pct", "years_up_5pct", "years") for b in ("main", "PR")]

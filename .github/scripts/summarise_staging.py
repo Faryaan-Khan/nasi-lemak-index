@@ -31,5 +31,9 @@ summary = {
                round(100 * AVG(is_outlier::INT), 1) AS flagged_pct
         FROM {CLEAN} WHERE region = 'East Malaysia' AND item_known
         GROUP BY 1 HAVING COUNT(*) >= 500 ORDER BY flagged_pct DESC LIMIT 8"""),
+    "by_year": rows(f"""
+        SELECT year(date) AS year, COUNT(*) AS prices,
+               COUNT(DISTINCT (date, premise_code, item_code)) AS shop_item_days
+        FROM {CLEAN} GROUP BY 1 ORDER BY 1"""),
 }
 json.dump(summary, open(sys.argv[1], "w"), default=str, indent=1)
