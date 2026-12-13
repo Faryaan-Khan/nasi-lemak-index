@@ -76,6 +76,9 @@ def load_series(item_code: int, weekly: pd.DataFrame) -> tuple[pd.Series, pd.Ser
     """
     weekly = complete_weeks(weekly)
     item = weekly[weekly.item_code == item_code].set_index("week_start").sort_index()
+    # Weeks priced by under a quarter of the usual shops are treated like missing weeks: filled in
+    # as history but never scored.
+    item = item[~item["is_thin"]]
     s, days = item["median_price"], item["n_days"]
     # Drop the first week if it is partial (fewer than 4 days of data).
     if days.iloc[0] < 4:
