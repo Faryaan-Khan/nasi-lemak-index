@@ -59,9 +59,10 @@ Checked on the last 24 months (Dec 2024 to Nov 2026, 47,365,287 rows). Details i
 | premise_code, premise_type, state, district, region | the shop; region = East Malaysia (Sabah, Sarawak, Labuan) or Peninsular Malaysia |
 | item_code, item, unit, item_group, item_category | the product (NULL if `item_known` is false) |
 | price | RM, as collected |
-| item_month_median | median price of that item across Malaysia that month |
+| item_month_median | median price of that item that month in the shop's region (Peninsular Malaysia, Sabah with Labuan, or Sarawak); nationally when the region has fewer than 30 prices |
 | price_to_median | price ÷ item_month_median (≈100 means a missing decimal point) |
 | item_known | false if the item code isn't in the item lookup |
-| is_outlier | true if price is more than 3 × spread from the monthly median (spread = max(IQR, 10% of median)) |
+| is_outlier | true if price is more than 3 × spread from item_month_median (spread = max(IQR, 10% of median), from the same prices) |
+| outlier_scope | `region` when the limits came from the shop's region, `national` when the region had too few prices |
 
 0.71% of rows (336,323) are flagged as outliers.

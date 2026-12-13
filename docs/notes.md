@@ -98,6 +98,8 @@ and refuses to publish if data-quality checks fail."
 | Keep unknown items, flag `item_known = false` | Deleting real data silently is worse than labelling it |
 | **Flag** outliers, never delete | The decision stays visible and reversible; marts simply filter `NOT is_outlier` |
 | Outlier = more than 3 x spread from the item's monthly median | Medians and IQR aren't pulled around by the typos themselves |
+| Outlier limits per region (Peninsular, Sabah with Labuan, Sarawak), national when a region has under 30 prices that month | One national range flagged ordinary East Malaysia prices (local beef, produce) as typos, nearly all on the high side, which pulled East medians down and shrank the East vs West gap |
+| Marts: each shop's median for the week (or month) first, then the median across shops | Shops are priced on 1 to 7 days a week; a median over every price let the shops priced most often count the most |
 | Spread = larger of IQR and 10% of median | Price-controlled items (eggs) often have IQR = 0, which would flag a 10-sen difference |
 | Add `region` (East = Sabah, Sarawak, Labuan) | Needed for the "is East Malaysia more expensive?" question |
 | Add `week_start` and `month` | Phase 3 marts group by these |

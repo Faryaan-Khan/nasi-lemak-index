@@ -100,8 +100,11 @@ flowchart LR
   DuckDB directly on parquet files. No database server, no loading 130M rows into pandas.
 - **Thin, trustworthy marts.** Power BI and Streamlit only read small pre-aggregated tables in
   `data/marts/`. Figures use **medians**, and each one carries the observation count behind it.
-- **Outliers are flagged, not deleted.** Unit mix-ups and typos are marked per item and month so
-  the decision is visible and reversible.
+- **Outliers are flagged, not deleted.** Unit mix-ups and typos are marked per item, month and
+  region (Peninsular Malaysia, Sabah with Labuan, Sarawak), so ordinary East Malaysia prices
+  aren't mistaken for typos. The decision stays visible and reversible.
+- **One price per shop.** Each shop's median for the week or month comes first, then the median
+  across shops, so a shop priced every day doesn't outweigh one priced once.
 
 ## Daily auto-refresh
 
