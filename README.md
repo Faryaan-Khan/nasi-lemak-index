@@ -49,8 +49,9 @@ write-up with methods and caveats: [`docs/insights.md`](docs/insights.md).
    RM 20.81 in Kuala Muda (Kedah) and RM 25.55 in Segambut (KL), **23% more**. For a family basket
    the gap is RM 29 a week, about RM 1,500 a year.
 2. **Festive spikes are real but narrow.** Most items don't move at all before festivals. The ones
-   that do are festive cooking produce: **red grapes +43% and limes +32% before Raya**, **long
-   brinjal +46% and shallots +31% before CNY**, **shallots +19% before Deepavali**. Each was checked
+   that do are festive cooking produce: **red grapes +43% and limes +32% before Raya** (3 years:
+   2022, 2023 and 2026, since in 2024 and 2025 Raya's baseline weeks fell in the CNY run-up),
+   **long brinjal +46% and shallots +31% before CNY**, **shallots +19% before Deepavali**. Each was checked
    against a placebo window in a quiet stretch of the year with no festival in it. Tomatoes jump
    about 60% before CNY, but they jump just as much in the quiet window, so that's seasonal.
 3. **Wet markets aren't the cheap option.** Like-for-like (same item, same district, same month),

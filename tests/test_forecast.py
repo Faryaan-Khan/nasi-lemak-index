@@ -57,3 +57,20 @@ def test_backtest_covers_every_horizon(acc):
     by_h = acc[acc.horizon != "1-8"]
     assert set(by_h.horizon.astype(int)) == set(range(1, 9))
     assert (acc.mape >= 0).all()
+
+
+def test_short_weeks_at_the_end_are_left_out():
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+    from forecast import complete_weeks
+
+    weeks = pd.to_datetime(["2026-11-16", "2026-11-23", "2026-11-30", "2026-12-07"])
+    weekly = pd.DataFrame({
+        "item_code": [1] * 4 + [2] * 4,
+        "week_start": list(weeks) * 2,
+        "n_days": [7, 7, 5, 5] + [1, 1, 1, 1],  # item 2 is priced once a week every week
+        "median_price": [10.0] * 8,
+    })
+    kept = complete_weeks(weekly)
+    assert kept.week_start.max() == pd.Timestamp("2026-11-23")
+    assert (kept.item_code == 2).sum() == 2  # the once-a-week item keeps its full weeks
