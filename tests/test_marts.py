@@ -85,3 +85,32 @@ def test_peak_ties_never_exceed_years():
     if "years_peak_tied" not in cols:
         pytest.skip("marts built before the tie count; rebuild with src/build.py")
     assert one(f"SELECT COUNT(*) FROM '{path('insight_festive_rise.csv')}' WHERE years_peak_tied > years") == 0
+
+
+def national_has(col: str) -> bool:
+    cols = CON.execute(f"DESCRIBE SELECT * FROM '{path('item_national_week.csv')}'").fetchall()
+    return col in {c[0] for c in cols}
+
+
+@pytest.mark.skipif(not (MARTS / "item_national_week.csv").exists(), reason="run src/build.py first")
+def test_thin_week_flag_matches_rule():
+    if not national_has("is_thin"):
+        pytest.skip("marts built before the thin-week flag; rebuild with src/build.py")
+    wrong = one(
+        f"""SELECT COUNT(*) FROM (
+              SELECT is_thin, n_shops < 0.25 * median(n_shops) OVER (PARTITION BY item_code) AS expected
+              FROM '{path('item_national_week.csv')}')
+            WHERE is_thin IS DISTINCT FROM expected"""
+    )
+    assert wrong == 0
+
+
+@pytest.mark.skipif(not (MARTS / "festive_window.csv").exists(), reason="run src/build.py first")
+def test_festive_window_has_no_thin_weeks():
+    if not national_has("is_thin"):
+        pytest.skip("marts built before the thin-week flag; rebuild with src/build.py")
+    thin = one(
+        f"SELECT COUNT(*) FROM '{path('festive_window.csv')}' AS f "
+        f"JOIN '{path('item_national_week.csv')}' AS n USING (item_code, week_start) WHERE n.is_thin"
+    )
+    assert thin == 0

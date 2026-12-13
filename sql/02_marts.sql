@@ -111,8 +111,14 @@ SELECT item_code, week_start,
 FROM usable
 GROUP BY ALL;
 
+-- Thin weeks: some weeks were collected from far fewer shops than usual (e.g. ~12 shops in some
+-- weeks since Sep 2025, against ~800 usually), so their median rests on a handful of shops.
+-- usual_shops = the item's median shop count over all its weeks; is_thin = this week had under a
+-- quarter of that. Thin weeks are kept and flagged, and left out of the festive and forecast numbers.
 COPY (
-    SELECT p.*, d.n_days
+    SELECT p.*, d.n_days,
+           CAST(median(p.n_shops) OVER (PARTITION BY p.item_code) AS INTEGER) AS usual_shops,
+           p.n_shops < 0.25 * median(p.n_shops) OVER (PARTITION BY p.item_code)  AS is_thin
     FROM national_prices AS p
     JOIN national_days AS d USING (item_code, week_start)
     ORDER BY item_code, week_start

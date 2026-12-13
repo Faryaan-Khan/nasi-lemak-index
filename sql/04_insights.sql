@@ -93,7 +93,9 @@ COPY (
 --     Deepavali's placebo on CNY (2022-2024) and CNY's placebo on Raya (2022, 2023).
 --   * Baseline weeks inside ANOTHER festival's run-up (its weeks -2 to 0) are skipped. Raya's
 --     weeks -12 to -9 contained CNY in 2024 and 2025, which made Raya rises look smaller.
--- Only items seen in >= 3 festival years with >= 100 shops in every week are kept.
+-- Thin weeks (under a quarter of the item's usual shops, see 02_marts.sql) are left out, the same
+-- as a missing week.
+-- Only items seen in >= 3 festival years with >= 100 shops in every week used are kept.
 
 CREATE OR REPLACE TEMP TABLE festival_weeks AS
 SELECT festival, year, CAST(date_trunc('week', CAST(date AS DATE)) AS DATE) AS festival_week
@@ -136,6 +138,7 @@ SELECT a.festival, a.year, a.kind, n.item_code,
 FROM anchors AS a
 JOIN 'data/marts/item_national_week.csv' AS n
   ON n.week_start BETWEEN a.anchor_week - 84 AND a.anchor_week
+ AND NOT n.is_thin  -- weeks priced by under a quarter of the usual shops are left out
  -- skip baseline weeks inside another festival's run-up (the run-up weeks are never affected)
  AND NOT (n.week_start < a.anchor_week - 56
           AND EXISTS (SELECT 1 FROM festive_weeks AS w

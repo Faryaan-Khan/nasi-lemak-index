@@ -177,6 +177,9 @@ median-and-IQR rule instead of deleting them, so every cleaning decision is visi
 - **Codes, not names, in the big tables.** Names live once in `dim_item`; Power BI joins them on
   `item_code`. This is a star schema: small dimension tables around fact tables.
 - **`n_days` on the national table** shows partial weeks (e.g. the current week).
+- **`is_thin` on the national table** marks weeks priced by under a quarter of the item's usual
+  shops (`usual_shops`, the median over all its weeks). Thin weeks stay in the table but are left
+  out of the festive analysis and the forecast, the same as a missing week.
 - **Big tables go to a GitHub release, not git.** Git keeps every version of every file forever.
   Committing ~8 MB of changed tables daily would add gigabytes a year. A release called
   `data-latest` is overwritten each night and has a fixed download link Power BI can read.

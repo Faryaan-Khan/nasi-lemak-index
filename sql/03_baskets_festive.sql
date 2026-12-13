@@ -85,7 +85,8 @@ SELECT f.festival, f.year, f.festival_date,
        n.median_price, n.n_shops
 FROM festivals AS f
 JOIN 'data/marts/item_national_week.csv' AS n
-  ON n.week_start BETWEEN f.festival_week - INTERVAL 12 WEEK AND f.festival_week + INTERVAL 2 WEEK;
+  ON n.week_start BETWEEN f.festival_week - INTERVAL 12 WEEK AND f.festival_week + INTERVAL 2 WEEK
+ AND NOT n.is_thin;  -- weeks priced by under a quarter of the usual shops are left out
 
 CREATE OR REPLACE TEMP TABLE baselines AS
 SELECT festival, year, item_code,
