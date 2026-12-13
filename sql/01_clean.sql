@@ -46,10 +46,27 @@ WHERE premise_code > 0
 -- Some 2022 files repeat the same (date, shop, item) row, so one shop's price counted two or more
 -- times. Repeats are collapsed to one row; if their prices differ, the median is kept.
 -- Files from 2023 on have no repeats, so this changes nothing there.
-CREATE OR REPLACE TEMP VIEW raw_dedup AS
-SELECT CAST(date AS DATE) AS date, premise_code, item_code, median(price) AS price
-FROM read_parquet('data/raw/pricecatcher_*.parquet')
-GROUP BY ALL;
+-- Memory: this is one group per price (~130M), and a median keeps every price of its group, so
+-- it is built in 8 slices of items (item_code modulo 8). In one query it ran out of temporary
+-- disk on a GitHub runner. Negative item codes (the placeholder -1) give a negative remainder
+-- and are left out here, as they are below anyway.
+CREATE OR REPLACE TEMP TABLE raw_dedup (date DATE, premise_code INTEGER, item_code INTEGER, price DOUBLE);
+INSERT INTO raw_dedup SELECT CAST(date AS DATE), premise_code, item_code, median(price)
+FROM read_parquet('data/raw/pricecatcher_*.parquet') WHERE item_code % 8 = 0 GROUP BY ALL;
+INSERT INTO raw_dedup SELECT CAST(date AS DATE), premise_code, item_code, median(price)
+FROM read_parquet('data/raw/pricecatcher_*.parquet') WHERE item_code % 8 = 1 GROUP BY ALL;
+INSERT INTO raw_dedup SELECT CAST(date AS DATE), premise_code, item_code, median(price)
+FROM read_parquet('data/raw/pricecatcher_*.parquet') WHERE item_code % 8 = 2 GROUP BY ALL;
+INSERT INTO raw_dedup SELECT CAST(date AS DATE), premise_code, item_code, median(price)
+FROM read_parquet('data/raw/pricecatcher_*.parquet') WHERE item_code % 8 = 3 GROUP BY ALL;
+INSERT INTO raw_dedup SELECT CAST(date AS DATE), premise_code, item_code, median(price)
+FROM read_parquet('data/raw/pricecatcher_*.parquet') WHERE item_code % 8 = 4 GROUP BY ALL;
+INSERT INTO raw_dedup SELECT CAST(date AS DATE), premise_code, item_code, median(price)
+FROM read_parquet('data/raw/pricecatcher_*.parquet') WHERE item_code % 8 = 5 GROUP BY ALL;
+INSERT INTO raw_dedup SELECT CAST(date AS DATE), premise_code, item_code, median(price)
+FROM read_parquet('data/raw/pricecatcher_*.parquet') WHERE item_code % 8 = 6 GROUP BY ALL;
+INSERT INTO raw_dedup SELECT CAST(date AS DATE), premise_code, item_code, median(price)
+FROM read_parquet('data/raw/pricecatcher_*.parquet') WHERE item_code % 8 = 7 GROUP BY ALL;
 
 
 -- 3. Monthly price statistics per item --------------------------------------------------
