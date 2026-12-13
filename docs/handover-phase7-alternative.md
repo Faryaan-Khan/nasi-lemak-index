@@ -6,7 +6,7 @@ built separately and is not touched by this work.
 
 ## 1. Why this exists
 
-Phase 7 in `CLAUDE.md` is a Power BI dashboard. Power BI Desktop is Windows-only, and "Publish to
+Phase 7 in the project plan is a Power BI dashboard. Power BI Desktop is Windows-only, and "Publish to
 web" needs a work/school licence the project doesn't have yet, so a recruiter can't click a link and
 see it. This alternative gives the same views as a **free public web app** that anyone can open in a
 browser, and that refreshes itself every night from the existing pipeline. It also covers most of
@@ -91,7 +91,7 @@ the app's numbers equal `insight_basket_*_quarter.csv` for the preset baskets.
 
 | Choice | Why |
 |---|---|
-| **Streamlit** | Python only (no JavaScript), the stack already named in `CLAUDE.md`, free hosting, widely known |
+| **Streamlit** | Python only (no JavaScript), the stack already named in the project plan, free hosting, widely known |
 | **DuckDB inside the app** | The custom basket is a real SQL query over 2.2M rows at click time, kept in readable `.sql` files in `app/sql/`; same engine as the pipeline |
 | **Plotly** | Interactive charts (hover, zoom) and a map from a GeoJSON file, well documented |
 | **State-level map, district ranking** | DOSM state boundaries match all 16 PriceCatcher states. District boundaries don't: 39 of 169 PriceCatcher "districts" aren't admin districts (KL is split by parliamentary seat, e.g. Segambut, Cheras). So districts get a ranked chart instead of a misleading map |

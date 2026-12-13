@@ -28,3 +28,6 @@ Thumbs.db
 # Large marts are published as GitHub release files (tag: data-latest), not committed,
 # so the git history doesn't grow by megabytes every day. Small CSV marts ARE committed.
 data/marts/*.parquet
+
+# Local assistant instructions (kept on the laptop, not published)
+CLAUDE.md

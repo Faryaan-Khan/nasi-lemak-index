@@ -20,7 +20,7 @@
   anyone can rebuild the same setup from `requirements.txt`.
 
 **What I checked**
-- The URL pattern in CLAUDE.md is correct: lookups and monthly files from 2022-01 to 2026-11 all
+- The expected URL pattern is correct: lookups and monthly files from 2022-01 to 2026-11 all
   respond.
 - DuckDB read 1,359,706 rows for October 2026 and summarised them in seconds.
 - Early quirks: placeholder `-1` codes, a `Pasar Basah ` value with a trailing space, ~1.5% of rows
@@ -282,7 +282,7 @@ like-for-like, which showed wet markets are about 11% dearer than supermarkets, 
   (standard, 1 kg), grade B eggs (30), rice (Cap Rambutan 5%, 10 kg), Indian big onion (1 kg) and
   red chilli (1 kg). It writes `data/marts/forecast_accuracy.csv` and `forecast_item_week.csv`.
 - Four models: **naive** (next weeks = this week), **seasonal naive** (= same week last year, the
-  baseline CLAUDE.md asked for), **ETS** with a damped trend, and **Holt-Winters** (damped trend +
+  baseline the project plan asked for), **ETS** with a damped trend, and **Holt-Winters** (damped trend +
   yearly seasonality), all from statsmodels.
 - **Backtest:** pretend it's each week of the last year (52 starting points), forecast 8 weeks,
   compare with what really happened. Score = MAPE (on average, how many % off).

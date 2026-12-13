@@ -6,7 +6,7 @@ Plain-language summary
 2. Compare four simple models by "backtesting": pretend it's an earlier week, forecast the next
    8 weeks, then check against what really happened. Do this from every week in the last year.
      - naive          : next weeks = this week's price            (prices are sticky)
-     - seasonal_naive : next weeks = the same week last year     (the CLAUDE.md baseline)
+     - seasonal_naive : next weeks = the same week last year     (the planned baseline)
      - ets            : exponential smoothing with a damped trend (statsmodels ETSModel)
      - holt_winters   : exponential smoothing with a damped trend + yearly seasonality
 3. Score each model with MAPE (mean absolute percentage error: on average, how many % off).
