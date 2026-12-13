@@ -9,6 +9,7 @@
 [![Data: CC BY 4.0](https://img.shields.io/badge/data-CC%20BY%204.0-lightgrey)](https://creativecommons.org/licenses/by/4.0/)
 ![Last commit](https://img.shields.io/github/last-commit/Faryaan-Khan/nasi-lemak-index)
 [![Open the live app](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://nasi-lemak-index.streamlit.app)
+[![On GitHub's Eye View](https://img.shields.io/badge/on-GitHub's_Eye_View-39d0ff)](https://johnnythetank.github.io/githubs-eye-view/#layers=malaysia-grocery-basket)
 
 **How much does a plate of nasi lemak cost to make in Kota Bharu compared with Kuala Lumpur? Do
 chicken and chilli prices jump before Hari Raya? Does the hypermarket really charge more than the
