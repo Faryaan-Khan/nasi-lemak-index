@@ -62,9 +62,12 @@ Most items don't move before festivals at all: the typical item's price change i
 **0%**. Price-controlled staples (rice, sugar, cooking oil, flour) stay flat. The spikes are
 concentrated in a few fresh items:
 
-- **Before Hari Raya:** only 3 of 70 items rise 5% or more on average.
-- **Before Chinese New Year:** 24 of 183 items, the most of any festival.
-- **Before Deepavali:** 12 of 122 items.
+- **Before Hari Raya:** only 4 of 117 items rise 5% or more on average.
+- **Before Chinese New Year:** 29 of 306 items, the most of any festival.
+- **Before Deepavali:** 14 of 294 items.
+
+Weeks priced by under a quarter of an item's usual shops are left out (see `is_thin` in
+`item_national_week`). Before this rule, one such week was enough to drop an item from a festival.
 
 To make sure these are festive and not just seasonal, each item was also measured in a **placebo
 window**: the same calculation in the first quiet stretch at least 14 weeks after the festival,
@@ -95,8 +98,9 @@ Figures from the national weekly table as of 13 Dec 2026; the nightly build keep
 
 | Item | Avg rise | Placebo | Years up 5%+ | Peaks |
 |---|---|---|---|---|
+| Round brinjal (terung bulat) | **+62%** | −11% | 3 of 3 | CNY week |
 | Long brinjal (terung panjang) | **+45%** | −7% | 3 of 3 | CNY week |
-| Big onion, China | **+30%** | −10% | 4 of 4 | CNY week |
+| Big onion, China | **+30%** | −11% | 4 of 4 | CNY week |
 | Shallots, Indian rose (bawang merah) | **+30%** | −15% | 3 of 4 | 1 week before |
 | Red grapes | **+27%** | −18% | 3 of 3 | CNY week |
 | Shallots, Indian regular | +23% | −12% | 2 of 4 | 1 week before |
@@ -146,10 +150,7 @@ premium vs supermarkets (0% line in the middle).
 Comparing the **same items** sold in both regions over the last quarter (216 items):
 
 - **136 items (63%) cost more in East Malaysia**, 51 cost less, 29 cost the same. Median gap:
-  **+3.4%**. (The small drop from the earlier +3.6% is split evenly: counting each shop once per week takes
-  0.1 point off, and the per-region outlier limits take the other 0.1 point, since they raise some
-  East items, such as chillies and dry bihun, but also flag more Peninsular prices. See notes.md,
-  Phase 2.)
+  **+3.3%**.
 - **Fresh produce is where the gap is:** a median of **+9%**. Long red chillies cost **126% more**
   (RM 29.42 vs RM 13.00 a kg), green chillies 96% more, cabbages 55 to 60% more, and red grapes 63%
   more.
