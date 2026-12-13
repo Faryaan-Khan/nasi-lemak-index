@@ -98,12 +98,46 @@ and refuses to publish if data-quality checks fail."
 | Keep unknown items, flag `item_known = false` | Deleting real data silently is worse than labelling it |
 | **Flag** outliers, never delete | The decision stays visible and reversible; marts simply filter `NOT is_outlier` |
 | Outlier = more than 3 x spread from the item's monthly median | Medians and IQR aren't pulled around by the typos themselves |
+| Outlier limits per region (Peninsular, Sabah with Labuan, Sarawak), national when a region has under 30 prices that month | One national range flagged ordinary East Malaysia prices (local beef, produce) as typos, nearly all on the high side, which pulled East medians down and shrank the East vs West gap |
+| Marts: each shop's median for the week (or month) first, then the median across shops | Shops are priced on 1 to 7 days a week; a median over every price let the shops priced most often count the most |
 | Spread = larger of IQR and 10% of median | Price-controlled items (eggs) often have IQR = 0, which would flag a 10-sen difference |
 | Add `region` (East = Sabah, Sarawak, Labuan) | Needed for the "is East Malaysia more expensive?" question |
 | Add `week_start` and `month` | Phase 3 marts group by these |
 
-Result: **336,323 prices flagged (0.71%)**, including every 100x typo. The baby and dry goods
+Result (all prices since 2022, built 13 Dec 2026): **about 0.7% of prices flagged**: 0.69% in
+Peninsular Malaysia, 0.66% in Sabah and Labuan, 0.58% in Sarawak. With one national range the
+shares were 0.55%, 1.84% and 1.85%, nearly all on the high side in the East. 100x typos are still
+flagged. The baby and dry goods
 groups have the most flags (~2% and ~1%), which fits pack-size and unit mix-ups.
+
+**Which of the two changes did what** (measured on 13 Dec 2026 by building the regional limits on
+their own, with the old median over every price, against the same raw data):
+
+| Figure | Before both | Regional limits only | Both changes |
+|---|---|---|---|
+| Outlier share, Peninsular / Sabah and Labuan / Sarawak | 0.55% / 1.84% / 1.85% | 0.69% / 0.66% / 0.58% | same as regional only |
+| Weekly national medians that change | | 4.7% | 23.8% |
+| Median East gap | +3.6% | +3.5% | +3.4% |
+| Items dearer in the East | 64% | 63% | 63% |
+| Kedai runcit premium vs supermarkets | 5.2% | 5.1% | 5.6% |
+| Nasi Lemak basket (week of 30 Nov) | RM 22.28 | RM 22.28 | RM 22.34 |
+| Forecast error, chicken / red chilli / big onion | 4.61 / 10.03 / 4.96 | 4.60 / 10.03 / 4.93 | 4.31 / 9.12 / 5.67 |
+
+- The **outlier shares** come only from the regional limits; the shop-first medians don't touch
+  which prices are flagged.
+- The **regional limits did what was expected for single items**: by keeping high East prices that
+  the national range had thrown out, they raised the East gap for local dry bihun (22% to 44%),
+  long red chillies (122% to 157%) and India shallots (21% to 28%). But they also flag more
+  Peninsular prices (0.55% to 0.69%), mostly on the high side, so the **median** gap across all
+  items moved only 0.1 point, down to +3.5%.
+- The **shop-first medians** cause most of everything else: five times as many weekly medians move,
+  the kedai runcit premium, the basket, the forecast errors and the festive figures. They took the
+  other 0.1 point off the East gap, mainly through a few items where a handful of East shops priced
+  several times a week had set the median: carrots (63% to 23%), turmeric (67% to 51%) and white
+  radish (16% to 5%). The long red chilli rise from the regional limits is also pulled back.
+- So the East vs West gap went **down**, not up, because the regional limits' effect on the median
+  item is small and two-sided, and the shop-first medians lowered it further. The headline
+  (East dearer for about 63% of items, gap about +3.5%) holds under both changes.
 
 **Performance lesson**
 The first version sorted all 47M rows before writing them and took 7 minutes. Removing the
@@ -259,7 +293,7 @@ different order (DuckDB works in parallel) changed the last cent between runs.
 1. Same Nasi Lemak basket: RM 20.81 in Kuala Muda (Kedah) vs RM 25.55 in Segambut (KL), 23% more.
 2. Kedah is the cheapest state; Putrajaya and KL the dearest. District gaps are about 2x state gaps.
 3. Most items don't move before festivals (median change 0%); spikes are in a few fresh items.
-4. Pre-Raya: red grapes +43%, limes +32% (3 of 3 usable years). Pre-CNY: long brinjal +46%, shallots +31%; tomatoes rise about 60% but just as much in the placebo window.
+4. Pre-Raya: red grapes +42%, limes +32% (3 of 3 usable years). Pre-CNY: long brinjal +45%, shallots +30%; tomatoes rise about 56% but nearly as much (47%) in the placebo window.
 5. Wet markets are about 11% dearer than supermarkets like-for-like; hypermarkets cost about the same.
 6. East Malaysia is dearer for 63% of items (chillies about 2x) but seafood is about 20% cheaper.
 7. The Nasi Lemak basket costs about 11% more in 2026 than in 2022 (not an inflation measure).
