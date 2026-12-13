@@ -63,8 +63,8 @@ Most items don't move before festivals at all: the typical item's price change i
 concentrated in a few fresh items:
 
 - **Before Hari Raya:** only 4 of 117 items rise 5% or more on average.
-- **Before Chinese New Year:** 26 of 305 items, the most of any festival.
-- **Before Deepavali:** 18 of 294 items.
+- **Before Chinese New Year:** 29 of 306 items, the most of any festival.
+- **Before Deepavali:** 14 of 294 items.
 
 Weeks priced by under a quarter of an item's usual shops are left out (see `is_thin` in
 `item_national_week`). Before this rule, one such week was enough to drop an item from a festival.
@@ -83,34 +83,34 @@ run-up are skipped, which leaves Raya with 3 usable years (2024 and 2025 had CNY
 
 Average rise in the three weeks before the festival, compared with the same item's price 9 to 12
 weeks before. "Years" means how many of the festivals since 2022 showed a rise of 5% or more.
-Figures from the national weekly table as of 11 Dec 2026; the nightly build keeps
+Figures from the national weekly table as of 13 Dec 2026; the nightly build keeps
 `data/marts/insight_festive_rise.csv` current.
 
 **Hari Raya Aidilfitri (2022, 2023, 2026)**
 
 | Item | Avg rise | Placebo | Years up 5%+ | Peaks |
 |---|---|---|---|---|
-| Red grapes (anggur merah) | **+43%** | −18% | 3 of 3 | Raya week |
+| Red grapes (anggur merah) | **+42%** | −18% | 3 of 3 | Raya week |
 | Lime (limau nipis) | **+32%** | −15% | 3 of 3 | Raya week |
-| Calamansi (limau kasturi) | **+24%** | −19% | 3 of 3 | Raya week |
+| Calamansi (limau kasturi) | **+24%** | −18% | 3 of 3 | Raya week |
 
 **Chinese New Year (2023 to 2026)**
 
 | Item | Avg rise | Placebo | Years up 5%+ | Peaks |
 |---|---|---|---|---|
-| Round brinjal (terung bulat) | **+68%** | −11% | 3 of 3 | CNY week |
-| Long brinjal (terung panjang) | **+46%** | −5% | 3 of 3 | CNY week |
-| Big onion, China | **+31%** | −12% | 4 of 4 | CNY week |
-| Shallots, Indian rose (bawang merah) | **+31%** | −14% | 3 of 4 | 1 week before |
-| Red grapes | **+28%** | −18% | 3 of 3 | CNY week |
-| Shallots, Indian regular | +21% | −12% | 2 of 4 | 1 week before |
-| Lime (limau nipis) | +19% | −15% | 4 of 4 | CNY week |
-| Tomato | +64% | +60% | 4 of 4 | Seasonal, not festive |
-| Red capsicum | +28% | +19% | 3 of 3 | Mostly seasonal |
+| Round brinjal (terung bulat) | **+62%** | −11% | 3 of 3 | CNY week |
+| Long brinjal (terung panjang) | **+45%** | −7% | 3 of 3 | CNY week |
+| Big onion, China | **+30%** | −11% | 4 of 4 | CNY week |
+| Shallots, Indian rose (bawang merah) | **+30%** | −15% | 3 of 4 | 1 week before |
+| Red grapes | **+27%** | −18% | 3 of 3 | CNY week |
+| Shallots, Indian regular | +23% | −12% | 2 of 4 | 1 week before |
+| Lime (limau nipis) | +13% | −15% | 3 of 4 | CNY week |
+| Tomato | +56% | +47% | 4 of 4 | Mostly seasonal |
+| Red capsicum | +27% | +19% | 3 of 3 | Mostly seasonal |
 | Seedless watermelon | +26% | +14% | 3 of 3 | Mostly seasonal |
 
-**Deepavali (2022 to 2026):** **shallots** (Indian regular, **+19%**, 3 of 5 years, placebo −13%)
-and **cauliflower** (**+24%**, 4 of 5 years, placebo +6%) stand out.
+**Deepavali (2022 to 2026):** **shallots** (Indian regular, **+13%**, 2 of 5 years, placebo −12%)
+and **cauliflower** (**+21%**, 4 of 5 years, placebo +7%) stand out.
 
 **What this means:** the festive "price hike" people feel is concentrated in fresh produce for
 festive dishes (limes and grapes for Raya; brinjal, onions and shallots for CNY), mostly in the
