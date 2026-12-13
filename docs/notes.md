@@ -110,6 +110,35 @@ shares were 0.55%, 1.84% and 1.85%, nearly all on the high side in the East. 100
 flagged. The baby and dry goods
 groups have the most flags (~2% and ~1%), which fits pack-size and unit mix-ups.
 
+**Which of the two changes did what** (measured on 13 Dec 2026 by building the regional limits on
+their own, with the old median over every price, against the same raw data):
+
+| Figure | Before both | Regional limits only | Both changes |
+|---|---|---|---|
+| Outlier share, Peninsular / Sabah and Labuan / Sarawak | 0.55% / 1.84% / 1.85% | 0.69% / 0.66% / 0.58% | same as regional only |
+| Weekly national medians that change | | 4.7% | 23.8% |
+| Median East gap | +3.6% | +3.5% | +3.4% |
+| Items dearer in the East | 64% | 63% | 63% |
+| Kedai runcit premium vs supermarkets | 5.2% | 5.1% | 5.6% |
+| Nasi Lemak basket (week of 30 Nov) | RM 22.28 | RM 22.28 | RM 22.34 |
+| Forecast error, chicken / red chilli / big onion | 4.61 / 10.03 / 4.96 | 4.60 / 10.03 / 4.93 | 4.31 / 9.12 / 5.67 |
+
+- The **outlier shares** come only from the regional limits; the shop-first medians don't touch
+  which prices are flagged.
+- The **regional limits did what was expected for single items**: by keeping high East prices that
+  the national range had thrown out, they raised the East gap for local dry bihun (22% to 44%),
+  long red chillies (122% to 157%) and India shallots (21% to 28%). But they also flag more
+  Peninsular prices (0.55% to 0.69%), mostly on the high side, so the **median** gap across all
+  items moved only 0.1 point, down to +3.5%.
+- The **shop-first medians** cause most of everything else: five times as many weekly medians move,
+  the kedai runcit premium, the basket, the forecast errors and the festive figures. They took the
+  other 0.1 point off the East gap, mainly through a few items where a handful of East shops priced
+  several times a week had set the median: carrots (63% to 23%), turmeric (67% to 51%) and white
+  radish (16% to 5%). The long red chilli rise from the regional limits is also pulled back.
+- So the East vs West gap went **down**, not up, because the regional limits' effect on the median
+  item is small and two-sided, and the shop-first medians lowered it further. The headline
+  (East dearer for about 63% of items, gap about +3.5%) holds under both changes.
+
 **Performance lesson**
 The first version sorted all 47M rows before writing them and took 7 minutes. Removing the
 unnecessary `ORDER BY` brought it to 10 seconds. Sorting is expensive; only do it when needed.
