@@ -88,26 +88,31 @@ Figures from the national weekly table as of 13 Dec 2026; the nightly build keep
 
 **Hari Raya Aidilfitri (2022, 2023, 2026)**
 
-| Item | Avg rise | Placebo | Years up 5%+ | Peaks |
+| Item | Avg rise | Placebo | Years up 5%+ | Top price reached |
 |---|---|---|---|---|
 | Red grapes (anggur merah) | **+42%** | −18% | 3 of 3 | Raya week |
-| Lime (limau nipis) | **+32%** | −15% | 3 of 3 | Raya week |
-| Calamansi (limau kasturi) | **+24%** | −18% | 3 of 3 | Raya week |
+| Lime (limau nipis) | **+32%** | −15% | 3 of 3 | 2 weeks before |
+| Calamansi (limau kasturi) | **+24%** | −18% | 3 of 3 | 1 week before |
 
 **Chinese New Year (2023 to 2026)**
 
-| Item | Avg rise | Placebo | Years up 5%+ | Peaks |
+| Item | Avg rise | Placebo | Years up 5%+ | Top price reached |
 |---|---|---|---|---|
-| Round brinjal (terung bulat) | **+62%** | −11% | 3 of 3 | CNY week |
+| Round brinjal (terung bulat) | **+62%** | −11% | 3 of 3 | 1 week before |
 | Long brinjal (terung panjang) | **+45%** | −7% | 3 of 3 | CNY week |
 | Big onion, China | **+30%** | −11% | 4 of 4 | CNY week |
-| Shallots, Indian rose (bawang merah) | **+30%** | −15% | 3 of 4 | 1 week before |
-| Red grapes | **+27%** | −18% | 3 of 3 | CNY week |
-| Shallots, Indian regular | +23% | −12% | 2 of 4 | 1 week before |
-| Lime (limau nipis) | +13% | −15% | 3 of 4 | CNY week |
+| Shallots, Indian rose (bawang merah) | **+30%** | −15% | 3 of 4 | 1 to 2 weeks before |
+| Red grapes | **+27%** | −18% | 3 of 3 | 1 week before |
+| Shallots, Indian regular | +23% | −12% | 2 of 4 | 4 weeks before |
+| Lime (limau nipis) | +13% | −15% | 3 of 4 | 1 week before |
 | Tomato | +56% | +47% | 4 of 4 | Mostly seasonal |
 | Red capsicum | +27% | +19% | 3 of 3 | Mostly seasonal |
 | Seedless watermelon | +26% | +14% | 3 of 3 | Mostly seasonal |
+
+"Top price reached" is the median, over the years, of the first week (from 8 weeks before) in
+which the price hit its highest level. Weekly medians are often round prices, so the top level
+usually lasts more than one week: the column shows when the price got there, and it often stays
+there through the festival week. `years_peak_tied` counts the years with such a plateau.
 
 **Deepavali (2022 to 2026):** **shallots** (Indian regular, **+13%**, 2 of 5 years, placebo −12%)
 and **cauliflower** (**+21%**, 4 of 5 years, placebo +7%) stand out.
