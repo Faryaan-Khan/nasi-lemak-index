@@ -264,7 +264,7 @@ different order (DuckDB works in parallel) changed the last cent between runs.
 1. Same Nasi Lemak basket: RM 20.81 in Kuala Muda (Kedah) vs RM 25.55 in Segambut (KL), 23% more.
 2. Kedah is the cheapest state; Putrajaya and KL the dearest. District gaps are about 2x state gaps.
 3. Most items don't move before festivals (median change 0%); spikes are in a few fresh items.
-4. Pre-Raya: red grapes +43%, limes +32% (3 of 3 usable years). Pre-CNY: long brinjal +46%, shallots +31%; tomatoes rise about 60% but just as much in the placebo window.
+4. Pre-Raya: red grapes +42%, limes +32% (3 of 3 usable years). Pre-CNY: long brinjal +45%, shallots +30%; tomatoes rise about 56% but nearly as much (47%) in the placebo window.
 5. Wet markets are about 11% dearer than supermarkets like-for-like; hypermarkets cost about the same.
 6. East Malaysia is dearer for 63% of items (chillies about 2x) but seafood is about 20% cheaper.
 7. The Nasi Lemak basket costs about 11% more in 2026 than in 2022 (not an inflation measure).
