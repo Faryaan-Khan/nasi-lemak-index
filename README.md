@@ -231,7 +231,8 @@ measuring inflation. The Consumer Price Index (CPI) is Malaysia's official infla
 - Restaurants and food courts appear as shop types but have no prices since 2022, so
   the analysis covers grocery retail only (supermarkets, hypermarkets, minimarts, wet markets,
   sundry shops).
-- 0.71% of prices are flagged as outliers (typos, unit mix-ups) and left out of the figures; 1.9%
+- About 0.7% of prices are flagged as outliers (typos, unit mix-ups) and left out of the figures
+  (0.69% in Peninsular Malaysia, 0.66% in Sabah and Labuan, 0.58% in Sarawak); 1.9%
   have item codes the government lookup doesn't name, so they're excluded from item-level results.
 
 More detail in [`docs/schema.md`](docs/schema.md) and [`docs/notes.md`](docs/notes.md).

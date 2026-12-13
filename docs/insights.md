@@ -146,7 +146,7 @@ premium vs supermarkets (0% line in the middle).
 Comparing the **same items** sold in both regions over the last quarter (216 items):
 
 - **136 items (63%) cost more in East Malaysia**, 51 cost less, 29 cost the same. Median gap:
-  **+3.3%**.
+  **+3.4%**.
 - **Fresh produce is where the gap is:** a median of **+9%**. Long red chillies cost **126% more**
   (RM 29.42 vs RM 13.00 a kg), green chillies 96% more, cabbages 55 to 60% more, and red grapes 63%
   more.

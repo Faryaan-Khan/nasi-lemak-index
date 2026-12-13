@@ -84,6 +84,10 @@ f = fb.merge(fh, on=["festival", "item_code", "item"], how="outer", suffixes=(" 
 f["move"] = (f["net_rise_pct PR"] - f["net_rise_pct main"]).abs()
 out.append("Biggest moves in net rise (rise minus placebo):\n")
 table(f.sort_values("move", ascending=False).head(10)[["festival", "item", "avg_rise_pct main", "avg_rise_pct PR", "placebo_rise_pct main", "placebo_rise_pct PR", "net_rise_pct main", "net_rise_pct PR"]])
+up = f[(f["avg_rise_pct main"] >= 5) | (f["avg_rise_pct PR"] >= 5)]
+out.append("Items that rise 5% or more on average with either build (what docs/insights.md reports):\n")
+cols = ["festival", "item"] + [f"{c} {b}" for c in ("avg_rise_pct", "placebo_rise_pct", "years_up_5pct", "years") for b in ("main", "PR")]
+table(up.sort_values(["festival", "avg_rise_pct PR"], ascending=[True, False])[cols])
 
 # 7. Forecast accuracy
 ab, ah = marts(BASE, "forecast_accuracy.csv"), marts(HEAD, "forecast_accuracy.csv")

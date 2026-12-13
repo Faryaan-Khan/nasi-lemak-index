@@ -65,4 +65,5 @@ Checked on the last 24 months (Dec 2024 to Nov 2026, 47,365,287 rows). Details i
 | is_outlier | true if price is more than 3 × spread from item_month_median (spread = max(IQR, 10% of median), from the same prices) |
 | outlier_scope | `region` when the limits came from the shop's region, `national` when the region had too few prices |
 
-0.71% of rows (336,323) are flagged as outliers.
+About 0.7% of rows are flagged as outliers: 0.69% in Peninsular Malaysia, 0.66% in Sabah and Labuan
+and 0.58% in Sarawak (all prices since 2022, built 13 Dec 2026).

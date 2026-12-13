@@ -104,7 +104,10 @@ and refuses to publish if data-quality checks fail."
 | Add `region` (East = Sabah, Sarawak, Labuan) | Needed for the "is East Malaysia more expensive?" question |
 | Add `week_start` and `month` | Phase 3 marts group by these |
 
-Result: **336,323 prices flagged (0.71%)**, including every 100x typo. The baby and dry goods
+Result (all prices since 2022, built 13 Dec 2026): **about 0.7% of prices flagged**: 0.69% in
+Peninsular Malaysia, 0.66% in Sabah and Labuan, 0.58% in Sarawak. With one national range the
+shares were 0.55%, 1.84% and 1.85%, nearly all on the high side in the East. 100x typos are still
+flagged. The baby and dry goods
 groups have the most flags (~2% and ~1%), which fits pack-size and unit mix-ups.
 
 **Performance lesson**
