@@ -96,6 +96,7 @@ if "median_peak_week main" in f:
 up = f[(f["avg_rise_pct main"] >= 5) | (f["avg_rise_pct PR"] >= 5)]
 out.append("Items that rise 5% or more on average with either build (what docs/insights.md reports):\n")
 cols = ["festival", "item"] + [f"{c} {b}" for c in ("avg_rise_pct", "placebo_rise_pct", "years_up_5pct", "years") for b in ("main", "PR")]
+cols += [c for c in ("median_peak_week main", "median_peak_week PR", "years_peak_tied PR") if c in up]
 table(up.sort_values(["festival", "avg_rise_pct PR"], ascending=[True, False])[cols])
 
 # 7. Forecast accuracy

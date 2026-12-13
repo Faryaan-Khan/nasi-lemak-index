@@ -557,7 +557,8 @@ def page_festive() -> None:
         textfont=dict(size=12, color=INK),
         customdata=f[["full", "years_up_5pct", "years", "median_peak_week"]],
         hovertemplate="<b>%{customdata[0]}</b><br>Avg rise %{x:+.1f}%<br>Up 5%+ in %{customdata[1]} of "
-                      "%{customdata[2]} years<br>Peak week %{customdata[3]} (0 = festival week)<extra></extra>"))
+                      "%{customdata[2]} years<br>Top price first reached in week %{customdata[3]} "
+                      "(0 = festival week)<extra></extra>"))
     fig.add_trace(go.Scatter(
         x=f["placebo_rise_pct"], y=f["label"], mode="markers",
         name="Placebo (quiet weeks)" if IS_PHONE else "Same check in a quiet window (placebo)",
