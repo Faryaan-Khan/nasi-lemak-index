@@ -43,8 +43,10 @@ def test_no_rows_lost_apart_from_placeholders_and_unknown_shops(con):
     lookup = (ROOT / "data" / "raw" / "lookup_premise.parquet").as_posix()
     raw = one(
         con,
-        f"SELECT COUNT(*) FROM read_parquet('{RAW}') WHERE item_code > 0 AND premise_code IN "
-        f"(SELECT premise_code FROM read_parquet('{lookup}') WHERE premise_code > 0 AND state IS NOT NULL)",
+        # repeated (date, shop, item) rows are collapsed to one in 01_clean.sql, so count them once
+        f"SELECT COUNT(*) FROM (SELECT DISTINCT CAST(date AS DATE), premise_code, item_code "
+        f"FROM read_parquet('{RAW}') WHERE item_code > 0 AND premise_code IN "
+        f"(SELECT premise_code FROM read_parquet('{lookup}') WHERE premise_code > 0 AND state IS NOT NULL))",
     )
     assert one(con, "SELECT COUNT(*) FROM clean") == raw
 

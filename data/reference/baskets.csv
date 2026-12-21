@@ -1,5 +1,5 @@
 ﻿basket,item_code,item,unit,quantity,what_you_get,note
-Nasi Lemak,904,BERAS SUPER CAP RAMBUTAN 5% (IMPORT),10 kg,0.1,1 kg rice,No unbranded rice item exists; this one is priced every week since Jan 2022
+Nasi Lemak,904,BERAS SUPER CAP RAMBUTAN 5% (IMPORT),10kg,0.1,1 kg rice,No unbranded rice item exists; this one is priced every week since Jan 2022
 Nasi Lemak,1611,SANTAN KELAPA JENAMA KARA,200 ml,2,400 ml coconut milk,
 Nasi Lemak,1110,TELUR AYAM GRED B,30 biji,0.2,6 eggs,
 Nasi Lemak,113,TIMUN,1kg,0.5,500 g cucumber,
@@ -7,7 +7,7 @@ Nasi Lemak,1899,CILI KERING KERINTING (BERTANGKAI/TIDAK BERTANGKAI),1kg,0.1,100 
 Nasi Lemak,1442,BAWANG KECIL MERAH BIASA IMPORT (INDIA),1kg,0.2,200 g shallots,For the sambal
 Nasi Lemak,1440,BAWANG BESAR IMPORT (INDIA),1kg,0.25,250 g big onion,
 Nasi Lemak,368,KACANG TANAH (IMPORT),1kg,0.2,200 g groundnuts,
-Student weekly,904,BERAS SUPER CAP RAMBUTAN 5% (IMPORT),10 kg,0.2,2 kg rice,
+Student weekly,904,BERAS SUPER CAP RAMBUTAN 5% (IMPORT),10kg,0.2,2 kg rice,
 Student weekly,1110,TELUR AYAM GRED B,30 biji,0.5,15 eggs,
 Student weekly,1,AYAM BERSIH - STANDARD,1kg,1,1 kg chicken,
 Student weekly,1976,MAGGI MI SEGERA PERISA KARI,5 X 79g,2,10 packs instant noodles,
@@ -17,7 +17,7 @@ Student weekly,114,TOMATO,1kg,0.5,500 g tomatoes,
 Student weekly,1558,SAWI HIJAU,1kg,0.5,500 g choy sum,
 Student weekly,1094,MINYAK MASAK TULEN CAP BURUH,1kg,0.5,500 g cooking oil,
 Student weekly,1589,GULA PUTIH BERTAPIS KASAR (PELBAGAI JENAMA),1kg,0.5,500 g sugar,
-Family weekly,904,BERAS SUPER CAP RAMBUTAN 5% (IMPORT),10 kg,0.5,5 kg rice,
+Family weekly,904,BERAS SUPER CAP RAMBUTAN 5% (IMPORT),10kg,0.5,5 kg rice,
 Family weekly,1,AYAM BERSIH - STANDARD,1kg,2,2 kg chicken,
 Family weekly,1110,TELUR AYAM GRED B,30 biji,1,30 eggs,
 Family weekly,1476,IKAN KEMBUNG (ANTARA 8 HINGGA 12 EKOR SEKILOGRAM),1kg,1,1 kg mackerel,

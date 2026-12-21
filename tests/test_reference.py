@@ -57,7 +57,9 @@ def test_basket_items_and_units_match_the_government_lookup():
     mismatches = rows(
         f"""SELECT b.basket, b.item_code FROM read_csv('{p(REF / 'baskets.csv')}', header = true) b
             LEFT JOIN '{p(LOOKUP)}' i USING (item_code)
-            WHERE i.item IS DISTINCT FROM b.item OR i.unit IS DISTINCT FROM b.unit"""
+            WHERE i.item IS DISTINCT FROM b.item
+               -- spaces ignored: the government rewrote '10 kg' as '10kg' in Dec 2026
+               OR replace(i.unit, ' ', '') IS DISTINCT FROM replace(b.unit, ' ', '')"""
     )
     assert mismatches == []
 
