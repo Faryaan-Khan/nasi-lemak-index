@@ -481,3 +481,9 @@ name is in the hover box), so the bars get most of the width.
   bars per ranking, a horizontal map scale, festival names left off the trend chart, two stat
   tiles per row, full-width buttons, and a basket table without the note column. The desktop
   layout is unchanged.
+
+## Daily update failing, 17 to 21 Dec 2026 (fixed)
+Every run failed at the test step, for three unrelated reasons:
+- The nightly job's library list (`requirements-pipeline.txt`) had no `pyarrow`, which newer tests need to write small parquet files. Added it.
+- `sql/01_clean.sql` now collapses repeated shop-day rows (2022 files have about 20,600 of them), but the row-count test still expected every raw row. It now counts each (date, shop, item) once.
+- The government's item lookup started writing units without a space (`10kg`, not `10 kg`). The basket file was updated and the test now ignores spaces in units.
