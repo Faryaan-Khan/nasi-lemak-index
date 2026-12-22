@@ -163,9 +163,9 @@ item_code,item,week_start,kind,model,price,low_80,high_80,is_best
 1110,"Eggs, grade B (30)",2026-12-28,forecast,holt_winters,11.22,10.7,11.94,False
 1110,"Eggs, grade B (30)",2027-01-04,forecast,holt_winters,10.98,10.18,12.33,False
 1110,"Eggs, grade B (30)",2027-01-11,forecast,holt_winters,10.74,9.64,12.43,False
-1110,"Eggs, grade B (30)",2027-01-18,forecast,holt_winters,10.53,9.32,12.96,False
+1110,"Eggs, grade B (30)",2027-01-18,forecast,holt_winters,10.53,9.31,12.96,False
 1110,"Eggs, grade B (30)",2027-01-25,forecast,holt_winters,10.36,8.91,12.83,False
-1110,"Eggs, grade B (30)",2027-02-01,forecast,holt_winters,10.18,8.53,12.41,False
+1110,"Eggs, grade B (30)",2027-02-01,forecast,holt_winters,10.19,8.53,12.41,False
 1110,"Eggs, grade B (30)",2027-02-08,forecast,holt_winters,10.13,8.45,12.62,False
 904,"Rice, Cap Rambutan 5% (10 kg)",2025-12-22,actual,,35.99,,,
 904,"Rice, Cap Rambutan 5% (10 kg)",2026-01-05,actual,,36.5,,,
@@ -409,6 +409,6 @@ item_code,item,week_start,kind,model,price,low_80,high_80,is_best
 94,Red chilli (1 kg),2027-01-04,forecast,holt_winters,13.05,11.3,15.14,False
 94,Red chilli (1 kg),2027-01-11,forecast,holt_winters,12.92,10.73,14.84,False
 94,Red chilli (1 kg),2027-01-18,forecast,holt_winters,12.75,10.33,14.81,False
-94,Red chilli (1 kg),2027-01-25,forecast,holt_winters,13.02,10.12,15.72,False
-94,Red chilli (1 kg),2027-02-01,forecast,holt_winters,12.84,9.39,15.62,False
-94,Red chilli (1 kg),2027-02-08,forecast,holt_winters,12.89,9.21,15.66,False
+94,Red chilli (1 kg),2027-01-25,forecast,holt_winters,13.02,10.12,15.71,False
+94,Red chilli (1 kg),2027-02-01,forecast,holt_winters,12.84,9.4,15.62,False
+94,Red chilli (1 kg),2027-02-08,forecast,holt_winters,12.89,9.2,15.66,False
