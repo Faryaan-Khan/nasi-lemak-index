@@ -149,7 +149,7 @@ item_code,item,model,horizon,mape,n,is_best
 94,Red chilli (1 kg),ets,4,13.09,52,False
 94,Red chilli (1 kg),ets,5,15.38,52,False
 94,Red chilli (1 kg),ets,6,17.2,52,False
-94,Red chilli (1 kg),ets,7,19.14,52,False
+94,Red chilli (1 kg),ets,7,19.15,52,False
 94,Red chilli (1 kg),ets,8,20.41,52,False
 94,Red chilli (1 kg),holt_winters,1,5.51,52,False
 94,Red chilli (1 kg),holt_winters,2,7.28,52,False
@@ -158,14 +158,14 @@ item_code,item,model,horizon,mape,n,is_best
 94,Red chilli (1 kg),holt_winters,5,13.17,52,False
 94,Red chilli (1 kg),holt_winters,6,14.21,52,False
 94,Red chilli (1 kg),holt_winters,7,15.62,52,False
-94,Red chilli (1 kg),holt_winters,8,17.12,52,False
+94,Red chilli (1 kg),holt_winters,8,17.13,52,False
 94,Red chilli (1 kg),naive,1,4.79,52,False
 94,Red chilli (1 kg),naive,2,7.79,52,False
 94,Red chilli (1 kg),naive,3,10.54,52,False
 94,Red chilli (1 kg),naive,4,12.9,52,False
 94,Red chilli (1 kg),naive,5,15.17,52,False
 94,Red chilli (1 kg),naive,6,17.07,52,False
-94,Red chilli (1 kg),naive,7,19.04,52,False
+94,Red chilli (1 kg),naive,7,19.05,52,False
 94,Red chilli (1 kg),naive,8,20.33,52,False
 94,Red chilli (1 kg),seasonal_naive,1,9.11,52,True
 94,Red chilli (1 kg),seasonal_naive,2,9.1,52,True
@@ -173,9 +173,9 @@ item_code,item,model,horizon,mape,n,is_best
 94,Red chilli (1 kg),seasonal_naive,4,8.9,52,True
 94,Red chilli (1 kg),seasonal_naive,5,8.91,52,True
 94,Red chilli (1 kg),seasonal_naive,6,9.22,52,True
-94,Red chilli (1 kg),seasonal_naive,7,9.57,52,True
+94,Red chilli (1 kg),seasonal_naive,7,9.58,52,True
 94,Red chilli (1 kg),seasonal_naive,8,10.01,52,True
 94,Red chilli (1 kg),ets,1-8,13.62,416,False
 94,Red chilli (1 kg),holt_winters,1-8,11.7,416,False
-94,Red chilli (1 kg),naive,1-8,13.45,416,False
+94,Red chilli (1 kg),naive,1-8,13.46,416,False
 94,Red chilli (1 kg),seasonal_naive,1-8,9.24,416,True
