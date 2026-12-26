@@ -378,7 +378,7 @@ item_code,item,week_start,kind,model,price,low_80,high_80,is_best
 94,Red chilli (1 kg),2026-11-16,actual,,14.0,,,
 94,Red chilli (1 kg),2026-11-23,actual,,13.99,,,
 94,Red chilli (1 kg),2026-11-30,actual,,13.89,,,
-94,Red chilli (1 kg),2026-12-07,actual,,13.85,,,
+94,Red chilli (1 kg),2026-12-07,actual,,13.8,,,
 94,Red chilli (1 kg),2026-12-14,actual,,13.99,,,
 94,Red chilli (1 kg),2026-12-21,forecast,naive,13.99,13.05,15.36,False
 94,Red chilli (1 kg),2026-12-28,forecast,naive,13.99,12.51,16.45,False
@@ -396,14 +396,14 @@ item_code,item,week_start,kind,model,price,low_80,high_80,is_best
 94,Red chilli (1 kg),2027-01-25,forecast,seasonal_naive,20.0,17.18,25.16,True
 94,Red chilli (1 kg),2027-02-01,forecast,seasonal_naive,18.99,16.02,23.89,True
 94,Red chilli (1 kg),2027-02-08,forecast,seasonal_naive,18.0,15.02,22.49,True
-94,Red chilli (1 kg),2026-12-21,forecast,ets,13.99,13.0,15.38,False
-94,Red chilli (1 kg),2026-12-28,forecast,ets,13.99,12.45,16.46,False
-94,Red chilli (1 kg),2027-01-04,forecast,ets,13.99,11.64,16.61,False
-94,Red chilli (1 kg),2027-01-11,forecast,ets,13.99,10.94,17.29,False
-94,Red chilli (1 kg),2027-01-18,forecast,ets,13.99,10.69,18.29,False
-94,Red chilli (1 kg),2027-01-25,forecast,ets,13.99,10.07,18.59,False
-94,Red chilli (1 kg),2027-02-01,forecast,ets,13.99,9.8,18.54,False
-94,Red chilli (1 kg),2027-02-08,forecast,ets,13.99,9.55,18.62,False
+94,Red chilli (1 kg),2026-12-21,forecast,ets,13.98,13.0,15.38,False
+94,Red chilli (1 kg),2026-12-28,forecast,ets,13.98,12.45,16.46,False
+94,Red chilli (1 kg),2027-01-04,forecast,ets,13.98,11.64,16.61,False
+94,Red chilli (1 kg),2027-01-11,forecast,ets,13.98,10.94,17.29,False
+94,Red chilli (1 kg),2027-01-18,forecast,ets,13.98,10.69,18.29,False
+94,Red chilli (1 kg),2027-01-25,forecast,ets,13.98,10.07,18.59,False
+94,Red chilli (1 kg),2027-02-01,forecast,ets,13.98,9.8,18.54,False
+94,Red chilli (1 kg),2027-02-08,forecast,ets,13.98,9.55,18.61,False
 94,Red chilli (1 kg),2026-12-21,forecast,holt_winters,11.92,11.1,12.98,False
 94,Red chilli (1 kg),2026-12-28,forecast,holt_winters,13.27,11.8,15.16,False
 94,Red chilli (1 kg),2027-01-04,forecast,holt_winters,13.01,11.26,15.09,False
@@ -411,4 +411,4 @@ item_code,item,week_start,kind,model,price,low_80,high_80,is_best
 94,Red chilli (1 kg),2027-01-18,forecast,holt_winters,12.71,10.3,14.76,False
 94,Red chilli (1 kg),2027-01-25,forecast,holt_winters,12.98,10.09,15.67,False
 94,Red chilli (1 kg),2027-02-01,forecast,holt_winters,12.8,9.37,15.57,False
-94,Red chilli (1 kg),2027-02-08,forecast,holt_winters,12.85,9.18,15.61,False
+94,Red chilli (1 kg),2027-02-08,forecast,holt_winters,12.85,9.18,15.62,False
