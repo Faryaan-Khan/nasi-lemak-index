@@ -158,7 +158,7 @@ item_code,item,model,horizon,mape,n,is_best
 94,Red chilli (1 kg),holt_winters,5,13.17,52,False
 94,Red chilli (1 kg),holt_winters,6,14.21,52,False
 94,Red chilli (1 kg),holt_winters,7,15.63,52,False
-94,Red chilli (1 kg),holt_winters,8,17.13,52,False
+94,Red chilli (1 kg),holt_winters,8,17.14,52,False
 94,Red chilli (1 kg),naive,1,4.79,52,False
 94,Red chilli (1 kg),naive,2,7.79,52,False
 94,Red chilli (1 kg),naive,3,10.54,52,False
@@ -176,6 +176,6 @@ item_code,item,model,horizon,mape,n,is_best
 94,Red chilli (1 kg),seasonal_naive,7,9.59,52,True
 94,Red chilli (1 kg),seasonal_naive,8,10.02,52,True
 94,Red chilli (1 kg),ets,1-8,13.62,416,False
-94,Red chilli (1 kg),holt_winters,1-8,11.7,416,False
+94,Red chilli (1 kg),holt_winters,1-8,11.71,416,False
 94,Red chilli (1 kg),naive,1-8,13.46,416,False
 94,Red chilli (1 kg),seasonal_naive,1-8,9.25,416,True
