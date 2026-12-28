@@ -1,39 +1,39 @@
 basket,state,region,basket_cost,rank_cheapest,rm_above_cheapest,first_week,last_week
-Family weekly,Kedah,Peninsular Malaysia,144.63,1,0.00,2026-09-21,2026-12-14
-Family weekly,Perak,Peninsular Malaysia,145.23,2,0.60,2026-09-21,2026-12-14
-Family weekly,Pulau Pinang,Peninsular Malaysia,147.84,3,3.21,2026-09-21,2026-12-14
-Family weekly,Melaka,Peninsular Malaysia,148.93,4,4.30,2026-09-21,2026-12-14
-Family weekly,Kelantan,Peninsular Malaysia,149.46,5,4.83,2026-09-21,2026-12-14
-Family weekly,Johor,Peninsular Malaysia,151.02,6,6.39,2026-09-21,2026-12-14
-Family weekly,Pahang,Peninsular Malaysia,151.70,7,7.07,2026-09-21,2026-12-14
-Family weekly,Terengganu,Peninsular Malaysia,152.21,8,7.58,2026-09-21,2026-12-14
-Family weekly,Selangor,Peninsular Malaysia,152.89,9,8.26,2026-09-21,2026-12-14
-Family weekly,Negeri Sembilan,Peninsular Malaysia,154.07,10,9.44,2026-09-21,2026-12-14
-Family weekly,W.P. Kuala Lumpur,Peninsular Malaysia,157.71,11,13.08,2026-09-21,2026-12-14
-Family weekly,W.P. Putrajaya,Peninsular Malaysia,161.62,12,16.99,2026-09-21,2026-12-14
-Nasi Lemak,Kedah,Peninsular Malaysia,21.63,1,0.00,2026-09-21,2026-12-14
-Nasi Lemak,Perlis,Peninsular Malaysia,21.87,2,0.24,2026-09-21,2026-12-14
-Nasi Lemak,Johor,Peninsular Malaysia,22.21,3,0.58,2026-09-21,2026-12-14
-Nasi Lemak,Perak,Peninsular Malaysia,22.29,4,0.66,2026-09-21,2026-12-14
-Nasi Lemak,Melaka,Peninsular Malaysia,22.34,5,0.71,2026-09-21,2026-12-14
-Nasi Lemak,Pahang,Peninsular Malaysia,22.36,6,0.73,2026-09-21,2026-12-14
-Nasi Lemak,Pulau Pinang,Peninsular Malaysia,22.39,7,0.76,2026-09-21,2026-12-14
-Nasi Lemak,Selangor,Peninsular Malaysia,22.55,8,0.92,2026-09-21,2026-12-14
-Nasi Lemak,Terengganu,Peninsular Malaysia,22.68,9,1.05,2026-09-21,2026-12-14
-Nasi Lemak,Kelantan,Peninsular Malaysia,22.80,10,1.17,2026-09-21,2026-12-14
-Nasi Lemak,Negeri Sembilan,Peninsular Malaysia,22.84,11,1.21,2026-09-21,2026-12-14
-Nasi Lemak,W.P. Kuala Lumpur,Peninsular Malaysia,23.90,12,2.27,2026-09-21,2026-12-14
-Nasi Lemak,W.P. Putrajaya,Peninsular Malaysia,24.42,13,2.79,2026-09-21,2026-12-14
-Student weekly,Melaka,Peninsular Malaysia,57.46,1,0.00,2026-09-21,2026-12-14
-Student weekly,Perak,Peninsular Malaysia,57.54,2,0.08,2026-09-21,2026-12-14
-Student weekly,Kedah,Peninsular Malaysia,57.76,3,0.30,2026-09-21,2026-12-14
-Student weekly,Johor,Peninsular Malaysia,58.15,4,0.69,2026-09-21,2026-12-14
-Student weekly,Pulau Pinang,Peninsular Malaysia,58.39,5,0.93,2026-09-21,2026-12-14
-Student weekly,Selangor,Peninsular Malaysia,58.62,6,1.16,2026-09-21,2026-12-14
-Student weekly,Perlis,Peninsular Malaysia,59.10,7,1.64,2026-09-21,2026-12-14
-Student weekly,Kelantan,Peninsular Malaysia,59.28,8,1.82,2026-09-21,2026-12-14
-Student weekly,Pahang,Peninsular Malaysia,59.50,9,2.04,2026-09-21,2026-12-14
-Student weekly,Negeri Sembilan,Peninsular Malaysia,59.61,10,2.15,2026-09-21,2026-12-14
-Student weekly,Terengganu,Peninsular Malaysia,59.86,11,2.40,2026-09-21,2026-12-14
-Student weekly,W.P. Kuala Lumpur,Peninsular Malaysia,60.13,12,2.67,2026-09-21,2026-12-14
-Student weekly,W.P. Putrajaya,Peninsular Malaysia,61.28,13,3.82,2026-09-21,2026-12-14
+Family weekly,Kedah,Peninsular Malaysia,143.54,1,0.00,2026-09-28,2026-12-21
+Family weekly,Perak,Peninsular Malaysia,143.59,2,0.05,2026-09-28,2026-12-21
+Family weekly,Pulau Pinang,Peninsular Malaysia,146.32,3,2.78,2026-09-28,2026-12-21
+Family weekly,Melaka,Peninsular Malaysia,147.22,4,3.68,2026-09-28,2026-12-21
+Family weekly,Kelantan,Peninsular Malaysia,148.54,5,5.00,2026-09-28,2026-12-21
+Family weekly,Johor,Peninsular Malaysia,149.50,6,5.96,2026-09-28,2026-12-21
+Family weekly,Pahang,Peninsular Malaysia,150.64,7,7.10,2026-09-28,2026-12-21
+Family weekly,Terengganu,Peninsular Malaysia,151.55,8,8.01,2026-09-28,2026-12-21
+Family weekly,Selangor,Peninsular Malaysia,152.10,9,8.56,2026-09-28,2026-12-21
+Family weekly,Negeri Sembilan,Peninsular Malaysia,152.64,10,9.10,2026-09-28,2026-12-21
+Family weekly,W.P. Kuala Lumpur,Peninsular Malaysia,156.92,11,13.38,2026-09-28,2026-12-21
+Family weekly,W.P. Putrajaya,Peninsular Malaysia,160.52,12,16.98,2026-09-28,2026-12-21
+Nasi Lemak,Kedah,Peninsular Malaysia,21.43,1,0.00,2026-09-28,2026-12-21
+Nasi Lemak,Perlis,Peninsular Malaysia,21.65,2,0.22,2026-09-28,2026-12-21
+Nasi Lemak,Johor,Peninsular Malaysia,22.01,3,0.58,2026-09-28,2026-12-21
+Nasi Lemak,Perak,Peninsular Malaysia,22.01,4,0.58,2026-09-28,2026-12-21
+Nasi Lemak,Melaka,Peninsular Malaysia,22.13,5,0.70,2026-09-28,2026-12-21
+Nasi Lemak,Pahang,Peninsular Malaysia,22.14,6,0.71,2026-09-28,2026-12-21
+Nasi Lemak,Pulau Pinang,Peninsular Malaysia,22.31,7,0.88,2026-09-28,2026-12-21
+Nasi Lemak,Selangor,Peninsular Malaysia,22.45,8,1.02,2026-09-28,2026-12-21
+Nasi Lemak,Terengganu,Peninsular Malaysia,22.48,9,1.05,2026-09-28,2026-12-21
+Nasi Lemak,Kelantan,Peninsular Malaysia,22.62,10,1.19,2026-09-28,2026-12-21
+Nasi Lemak,Negeri Sembilan,Peninsular Malaysia,22.65,11,1.22,2026-09-28,2026-12-21
+Nasi Lemak,W.P. Kuala Lumpur,Peninsular Malaysia,23.80,12,2.37,2026-09-28,2026-12-21
+Nasi Lemak,W.P. Putrajaya,Peninsular Malaysia,24.00,13,2.57,2026-09-28,2026-12-21
+Student weekly,Melaka,Peninsular Malaysia,56.91,1,0.00,2026-09-28,2026-12-21
+Student weekly,Perak,Peninsular Malaysia,56.99,2,0.08,2026-09-28,2026-12-21
+Student weekly,Kedah,Peninsular Malaysia,57.25,3,0.34,2026-09-28,2026-12-21
+Student weekly,Johor,Peninsular Malaysia,57.46,4,0.55,2026-09-28,2026-12-21
+Student weekly,Pulau Pinang,Peninsular Malaysia,57.56,5,0.65,2026-09-28,2026-12-21
+Student weekly,Selangor,Peninsular Malaysia,58.28,6,1.37,2026-09-28,2026-12-21
+Student weekly,Perlis,Peninsular Malaysia,58.57,7,1.66,2026-09-28,2026-12-21
+Student weekly,Pahang,Peninsular Malaysia,58.60,8,1.69,2026-09-28,2026-12-21
+Student weekly,Kelantan,Peninsular Malaysia,58.82,9,1.91,2026-09-28,2026-12-21
+Student weekly,Negeri Sembilan,Peninsular Malaysia,58.87,10,1.96,2026-09-28,2026-12-21
+Student weekly,Terengganu,Peninsular Malaysia,59.51,11,2.60,2026-09-28,2026-12-21
+Student weekly,W.P. Kuala Lumpur,Peninsular Malaysia,59.63,12,2.72,2026-09-28,2026-12-21
+Student weekly,W.P. Putrajaya,Peninsular Malaysia,60.95,13,4.04,2026-09-28,2026-12-21
