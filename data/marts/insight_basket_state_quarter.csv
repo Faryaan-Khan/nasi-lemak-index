@@ -2,7 +2,7 @@ basket,state,region,basket_cost,rank_cheapest,rm_above_cheapest,first_week,last_
 Family weekly,Kedah,Peninsular Malaysia,143.54,1,0.00,2026-09-28,2026-12-21
 Family weekly,Perak,Peninsular Malaysia,143.59,2,0.05,2026-09-28,2026-12-21
 Family weekly,Pulau Pinang,Peninsular Malaysia,146.32,3,2.78,2026-09-28,2026-12-21
-Family weekly,Melaka,Peninsular Malaysia,147.22,4,3.68,2026-09-28,2026-12-21
+Family weekly,Melaka,Peninsular Malaysia,147.30,4,3.76,2026-09-28,2026-12-21
 Family weekly,Kelantan,Peninsular Malaysia,148.54,5,5.00,2026-09-28,2026-12-21
 Family weekly,Johor,Peninsular Malaysia,149.50,6,5.96,2026-09-28,2026-12-21
 Family weekly,Pahang,Peninsular Malaysia,150.64,7,7.10,2026-09-28,2026-12-21
@@ -24,16 +24,16 @@ Nasi Lemak,Kelantan,Peninsular Malaysia,22.62,10,1.19,2026-09-28,2026-12-21
 Nasi Lemak,Negeri Sembilan,Peninsular Malaysia,22.65,11,1.22,2026-09-28,2026-12-21
 Nasi Lemak,W.P. Kuala Lumpur,Peninsular Malaysia,23.80,12,2.37,2026-09-28,2026-12-21
 Nasi Lemak,W.P. Putrajaya,Peninsular Malaysia,24.00,13,2.57,2026-09-28,2026-12-21
-Student weekly,Melaka,Peninsular Malaysia,56.91,1,0.00,2026-09-28,2026-12-21
-Student weekly,Perak,Peninsular Malaysia,56.99,2,0.08,2026-09-28,2026-12-21
-Student weekly,Kedah,Peninsular Malaysia,57.25,3,0.34,2026-09-28,2026-12-21
-Student weekly,Johor,Peninsular Malaysia,57.46,4,0.55,2026-09-28,2026-12-21
-Student weekly,Pulau Pinang,Peninsular Malaysia,57.56,5,0.65,2026-09-28,2026-12-21
-Student weekly,Selangor,Peninsular Malaysia,58.28,6,1.37,2026-09-28,2026-12-21
-Student weekly,Perlis,Peninsular Malaysia,58.57,7,1.66,2026-09-28,2026-12-21
-Student weekly,Pahang,Peninsular Malaysia,58.60,8,1.69,2026-09-28,2026-12-21
-Student weekly,Kelantan,Peninsular Malaysia,58.82,9,1.91,2026-09-28,2026-12-21
-Student weekly,Negeri Sembilan,Peninsular Malaysia,58.87,10,1.96,2026-09-28,2026-12-21
-Student weekly,Terengganu,Peninsular Malaysia,59.51,11,2.60,2026-09-28,2026-12-21
-Student weekly,W.P. Kuala Lumpur,Peninsular Malaysia,59.63,12,2.72,2026-09-28,2026-12-21
-Student weekly,W.P. Putrajaya,Peninsular Malaysia,60.95,13,4.04,2026-09-28,2026-12-21
+Student weekly,Melaka,Peninsular Malaysia,56.95,1,0.00,2026-09-28,2026-12-21
+Student weekly,Perak,Peninsular Malaysia,56.99,2,0.04,2026-09-28,2026-12-21
+Student weekly,Kedah,Peninsular Malaysia,57.25,3,0.30,2026-09-28,2026-12-21
+Student weekly,Johor,Peninsular Malaysia,57.46,4,0.51,2026-09-28,2026-12-21
+Student weekly,Pulau Pinang,Peninsular Malaysia,57.56,5,0.61,2026-09-28,2026-12-21
+Student weekly,Selangor,Peninsular Malaysia,58.28,6,1.33,2026-09-28,2026-12-21
+Student weekly,Perlis,Peninsular Malaysia,58.57,7,1.62,2026-09-28,2026-12-21
+Student weekly,Pahang,Peninsular Malaysia,58.60,8,1.65,2026-09-28,2026-12-21
+Student weekly,Kelantan,Peninsular Malaysia,58.82,9,1.87,2026-09-28,2026-12-21
+Student weekly,Negeri Sembilan,Peninsular Malaysia,58.87,10,1.92,2026-09-28,2026-12-21
+Student weekly,Terengganu,Peninsular Malaysia,59.51,11,2.56,2026-09-28,2026-12-21
+Student weekly,W.P. Kuala Lumpur,Peninsular Malaysia,59.63,12,2.68,2026-09-28,2026-12-21
+Student weekly,W.P. Putrajaya,Peninsular Malaysia,60.95,13,4.00,2026-09-28,2026-12-21
