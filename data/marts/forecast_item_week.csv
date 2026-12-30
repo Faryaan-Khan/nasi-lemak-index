@@ -164,7 +164,7 @@ item_code,item,week_start,kind,model,price,low_80,high_80,is_best
 1110,"Eggs, grade B (30)",2027-01-11,forecast,holt_winters,10.68,9.89,11.98,False
 1110,"Eggs, grade B (30)",2027-01-18,forecast,holt_winters,10.46,9.4,12.11,False
 1110,"Eggs, grade B (30)",2027-01-25,forecast,holt_winters,10.28,9.09,12.65,False
-1110,"Eggs, grade B (30)",2027-02-01,forecast,holt_winters,10.1,8.65,12.52,False
+1110,"Eggs, grade B (30)",2027-02-01,forecast,holt_winters,10.11,8.65,12.52,False
 1110,"Eggs, grade B (30)",2027-02-08,forecast,holt_winters,10.05,8.38,12.25,False
 1110,"Eggs, grade B (30)",2027-02-15,forecast,holt_winters,9.99,8.13,12.44,False
 904,"Rice, Cap Rambutan 5% (10 kg)",2026-01-05,actual,,36.5,,,
@@ -240,9 +240,9 @@ item_code,item,week_start,kind,model,price,low_80,high_80,is_best
 904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-04,forecast,holt_winters,35.55,34.94,36.05,False
 904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-11,forecast,holt_winters,35.76,35.16,36.43,False
 904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-18,forecast,holt_winters,35.67,34.99,36.5,False
-904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-25,forecast,holt_winters,35.44,34.42,36.12,False
+904,"Rice, Cap Rambutan 5% (10 kg)",2027-01-25,forecast,holt_winters,35.44,34.43,36.12,False
 904,"Rice, Cap Rambutan 5% (10 kg)",2027-02-01,forecast,holt_winters,35.56,34.76,36.26,False
-904,"Rice, Cap Rambutan 5% (10 kg)",2027-02-08,forecast,holt_winters,35.68,34.63,36.54,False
+904,"Rice, Cap Rambutan 5% (10 kg)",2027-02-08,forecast,holt_winters,35.68,34.63,36.55,False
 904,"Rice, Cap Rambutan 5% (10 kg)",2027-02-15,forecast,holt_winters,35.55,34.31,36.58,False
 1440,"Big onion, India (1 kg)",2025-12-29,actual,,3.39,,,
 1440,"Big onion, India (1 kg)",2026-01-05,actual,,3.8,,,
